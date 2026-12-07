@@ -1,0 +1,7 @@
+---
+const { v } = Astro.props;
+---
+<a class="card" href={`https://www.youtube.com/watch?v=${v.id}`} rel="noopener">
+  <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+  <div class="c"><h3 style="font-size:16px">{v.title.replace(/#shorts/i, '').trim()}</h3></div>
+</a>

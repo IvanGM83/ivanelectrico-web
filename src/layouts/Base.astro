@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/site';
+interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; }
+const { titulo, descripcion = SITE.descripcion, imagen = '/brand/avatar.png', tipo = 'website', jsonld = [] } = Astro.props;
+const t = titulo ? `${titulo} · ${SITE.nombre}` : `${SITE.nombre} — Tesla y coche eléctrico en España`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const img = new URL(imagen, SITE.url).href;
+const ruta = Astro.url.pathname;
+const nav = [
+  ['/publicaciones/', 'Publicaciones'], ['/noticias/', 'Noticias'], ['/videos/', 'Vídeos'],
+  ['/servicios/voltregist/', 'VoltRegist'], ['/sobre/', 'Sobre'],
+];
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: SITE.nombre, url: SITE.url,
+  logo: new URL('/brand/avatar.png', SITE.url).href, email: SITE.email,
+  sameAs: Object.values(SITE.redes),
+};
+const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nombre, url: SITE.url, inLanguage: 'es-ES' };
+---
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{t}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#030B0C" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Iván Eléctrico" href="/rss.xml" />
+  <meta property="og:type" content={tipo} />
+  <meta property="og:site_name" content={SITE.nombre} />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content={titulo ?? t} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={img} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Ivan_Electrico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  {[org, web, ...jsonld].map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Iván Eléctrico, inicio"><img src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="144" height="40" /></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" onclick="const n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menú</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        {nav.map(([h, l]) => <a href={h} aria-current={ruta.startsWith(h) ? 'page' : undefined}>{l}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="contenido"><slot /></main>
+  <footer>
+    <div class="wrap cols">
+      <div>
+        <img src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="160" height="44" style="height:44px;width:auto;margin-bottom:12px" />
+        <p>Tesla y coche eléctrico en España con datos reales. Los vídeos los presenta PULSE, el copiloto de IA del canal; su voz es sintética. Cada cifra lleva su fuente.</p>
+        <p>Contacto y colaboraciones: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>{nav.map(([h, l]) => <li><a href={h}>{l}</a></li>)}<li><a href="/rss.xml">RSS</a></li></ul>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <ul>
+          <li><a href={SITE.redes.youtube} rel="me">YouTube</a></li>
+          <li><a href={SITE.redes.tiktok} rel="me">TikTok</a></li>
+          <li><a href={SITE.redes.instagram} rel="me">Instagram</a></li>
+          <li><a href={SITE.redes.x} rel="me">X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:24px">© {new Date().getFullYear()} Iván Eléctrico. Web independiente, sin relación con Tesla, Inc.</div>
+  </footer>
+</body>
+</html>

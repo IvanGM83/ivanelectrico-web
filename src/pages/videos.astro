@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import CardVideo from '../components/CardVideo.astro';
+import { videos } from '../lib/youtube';
+import { SITE } from '../lib/site';
+const { largos, shorts } = await videos();
+---
+<Base titulo="Vídeos" descripcion="Todos los vídeos del canal Iván Eléctrico en YouTube: Tesla, FSD, costes reales, ayudas y movilidad eléctrica en España.">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:10px">
+      <h1 class="display">Vídeos</h1>
+      <p>Lo último del canal de YouTube. <a href={SITE.redes.youtube}>Suscríbete</a> para no perderte nada.</p>
+    </section>
+    <section><h2>Vídeos</h2><div class="grid v">{largos.map((v) => <CardVideo v={v} />)}</div></section>
+    {shorts.length > 0 && <section><h2>Shorts</h2><div class="grid v">{shorts.map((v) => <CardVideo v={v} />)}</div></section>}
+  </div>
+</Base>

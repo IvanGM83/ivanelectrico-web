@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'VoltRegist',
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'iOS, Android',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  url: SITE.voltregist.web, publisher: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
+}];
+---
+<Base titulo="VoltRegist, la app para saber lo que te cuesta tu coche eléctrico" descripcion="VoltRegist registra tus recargas y calcula tu consumo real, el coste por kilómetro y el ahorro frente a gasolina o gasóleo. Gratis, sin publicidad ni rastreadores." jsonld={jsonld}>
+  <article class="art">
+    <header>
+      <span class="chip">Servicio de Iván Eléctrico</span>
+      <h1 style="margin-top:12px">VoltRegist: el coste real de tu coche eléctrico</h1>
+      <p class="lead">No lo que dice el fabricante ni una media de internet: lo tuyo, con tu consumo, tus cargas y los precios que pagas.</p>
+    </header>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+      <a class="btn" href={SITE.voltregist.ios} rel="noopener">Descargar para iPhone</a>
+      <a class="btn sec" href={SITE.voltregist.android} rel="noopener">Descargar para Android</a>
+    </div>
+    <div class="prosa">
+      <h2>Cómo funciona</h2>
+      <p>En cada carga apuntas tres cosas: los kilómetros que marca el coche, los kWh que has metido y el precio. Desde la segunda carga, VoltRegist te enseña:</p>
+      <ul>
+        <li>Tu <strong>consumo real</strong> en kWh/100 km, con el frío, la autopista y tu forma de conducir incluidos.</li>
+        <li>Lo que te cuesta <strong>cada kilómetro</strong>.</li>
+        <li>Cuánto te habrías gastado con un coche de <strong>gasolina o gasóleo</strong>.</li>
+        <li>El <strong>ahorro acumulado</strong>, en euros.</li>
+      </ul>
+      <p>La comparación con combustible usa los precios por provincia del servicio público de datos de carburantes del Ministerio para la Transición Ecológica y el Reto Demográfico (<a href="https://geoportalgasolineras.es" rel="noopener">geoportalgasolineras.es</a>), así que sube y baja con el mercado real. VoltRegist es una app independiente: no representa a ese ministerio ni a ninguna entidad pública.</p>
+      <h2>Por qué existe</h2>
+      <p>VoltRegist nació de una hoja de cálculo: la que usaba Iván para apuntar el coste de cada carga de su coche. Con ella sale, por ejemplo, el dato del vídeo <a href="/publicaciones/ahorro-real-coche-electrico-2055-euros/">2.055 € ahorrados en 405 días</a>.</p>
+      <h2>Sin letra pequeña</h2>
+      <p>Gratis, sin publicidad, sin rastreadores y sin analítica. Tus datos se guardan en servidores de la Unión Europea, los exportas cuando quieras y puedes borrar la cuenta desde la propia app.</p>
+      <p>Soporte, preguntas frecuentes y política de privacidad en <a href={SITE.voltregist.web}>voltregist.com</a>.</p>
+    </div>
+  </article>
+</Base>

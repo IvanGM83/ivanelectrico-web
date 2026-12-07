@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardPub from '../../components/CardPub.astro';
+import { getCollection } from 'astro:content';
+const pubs = (await getCollection('publicaciones')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const cats = [...new Set(pubs.map((p) => p.data.categoria))];
+---
+<Base titulo="Publicaciones" descripcion="Todo lo publicado en el canal Iván Eléctrico, explicado por escrito con datos, fuentes y preguntas frecuentes.">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:10px">
+      <h1 class="display">Publicaciones</h1>
+      <p>Cada vídeo del canal, desarrollado por escrito: los datos, las fuentes y las respuestas a lo que más se pregunta.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap">{cats.map((c) => <span class="chip">{c}</span>)}</p>
+    </section>
+    <section><div class="grid">{pubs.map((p) => <CardPub p={p} />)}</div></section>
+  </div>
+</Base>

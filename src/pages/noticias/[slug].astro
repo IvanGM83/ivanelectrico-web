@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import ItemNoticia from '../../components/ItemNoticia.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE, fmtFecha } from '../../lib/site';
+export async function getStaticPaths() {
+  const ns = await getCollection('noticias');
+  return ns.map((n) => ({ params: { slug: n.id }, props: { n, todas: ns } }));
+}
+const { n, todas } = Astro.props;
+const { Content } = await render(n);
+const d = n.data;
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.titulo, description: d.resumen,
+  datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(), inLanguage: 'es-ES',
+  mainEntityOfPage: new URL(`/noticias/${n.id}/`, SITE.url).href,
+  author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
+  citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
+}];
+const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
+---
+<Base titulo={d.titulo} descripcion={d.resumen} tipo="article" jsonld={jsonld}>
+  <article class="art">
+    <header>
+      <p><a href="/noticias/">← Noticias</a></p>
+      <h1>{d.titulo}</h1>
+      <div class="meta"><span class="chip">{d.categoria}</span><time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>{d.actualizado && <span>· Actualizado el {fmtFecha(d.actualizado)}</span>}</div>
+      <p class="lead">{d.resumen}</p>
+    </header>
+    {d.claves.length > 0 && <aside class="claves"><h2>Claves</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
+    <div class="prosa"><Content /></div>
+    {d.video && <YouTube id={d.video} titulo={d.titulo} />}
+    <section><h2 style="font-size:22px">Fuentes</h2><ul class="fuentes">{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ul></section>
+    <p class="aviso">Información a la fecha indicada. En ayudas, impuestos y normativa, confirma siempre en la fuente oficial.</p>
+  </article>
+  {otras.length > 0 && <div class="wrap"><section><div class="sec-head"><h2>Más noticias</h2></div><div class="lista-noticias">{otras.map((o) => <ItemNoticia n={o} />)}</div></section></div>}
+</Base>

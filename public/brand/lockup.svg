@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1612" height="450" viewBox="30 55 1075 300"><defs>
+ <radialGradient id="dbg" cx="0.30" cy="0.20" r="1.02">
+   <stop offset="0" stop-color="#123B33"/><stop offset="0.52" stop-color="#07201C"/><stop offset="1" stop-color="#030B0C"/></radialGradient>
+ <linearGradient id="dpt" x1="0.10" y1="0" x2="0.85" y2="1">
+   <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.42" stop-color="#E8EEF1"/><stop offset="0.70" stop-color="#A9B6BF"/><stop offset="1" stop-color="#F1F5F7"/></linearGradient>
+ <linearGradient id="dtl" x1="0.20" y1="0" x2="0.80" y2="1">
+   <stop offset="0" stop-color="#6DF7D8"/><stop offset="0.45" stop-color="#16DCB8"/><stop offset="1" stop-color="#02A188"/></linearGradient>
+ <filter id="dgl" x="-60%" y="-60%" width="220%" height="220%">
+   <feGaussianBlur stdDeviation="24" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g transform="translate(-120,-90) scale(0.62)">
+ <path d="M 296 340 H 356 V 660 H 296 Z M 258 340 H 394 V 362 H 258 Z M 258 638 H 394 V 660 H 258 Z" fill="url(#dpt)"/><path d="M 622 340 H 682 V 660 H 622 Z M 622 340 H 812 V 366 H 622 Z M 806 340 H 812 V 392 H 806 Z M 622 487 H 776 V 511 H 622 Z M 622 634 H 818 V 660 H 622 Z M 812 608 H 818 V 660 H 812 Z" fill="url(#dpt)"/><path d="M 540 262 L 442 508 H 508 L 470 742 L 580 470 H 516 Z" fill="url(#dtl)"/></g>
+<line x1="440" y1="88" x2="440" y2="330" stroke="rgba(232,240,244,.26)" stroke-width="3"/>
+<text x="510" y="215" font-family="Didot,'Playfair Display',Georgia,serif" font-size="150" fill="url(#dpt)" letter-spacing="6">IVÁN</text>
+<text x="514" y="300" font-family="Helvetica,Arial,sans-serif" font-size="58" letter-spacing="27" fill="#16DCB8">ELÉCTRICO</text></svg>

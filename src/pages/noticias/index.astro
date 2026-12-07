@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemNoticia from '../../components/ItemNoticia.astro';
+import { getCollection } from 'astro:content';
+const nots = (await getCollection('noticias')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+---
+<Base titulo="Noticias" descripcion="Noticias de Tesla, ayudas, recarga y conducción autónoma en España y Europa, con fuentes enlazadas.">
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:10px">
+      <h1 class="display">Noticias</h1>
+      <p>Tesla, ayudas, recarga y conducción autónoma en España y Europa. Breves, fechadas y con la fuente enlazada.</p>
+    </section>
+    <section>{nots.length ? <div class="lista-noticias">{nots.map((n) => <ItemNoticia n={n} />)}</div> : <p class="vacio">Aún no hay noticias publicadas.</p>}</section>
+  </div>
+</Base>

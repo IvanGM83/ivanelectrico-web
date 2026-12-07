@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import CardPub from '../components/CardPub.astro';
+import ItemNoticia from '../components/ItemNoticia.astro';
+import CardVideo from '../components/CardVideo.astro';
+import BandaVoltRegist from '../components/BandaVoltRegist.astro';
+import { getCollection } from 'astro:content';
+import { videos } from '../lib/youtube';
+import { SITE } from '../lib/site';
+const pubs = (await getCollection('publicaciones')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const nots = (await getCollection('noticias')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const { largos, shorts } = await videos();
+---
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <span class="chip">Tesla · coche eléctrico · España</span>
+      <h1 class="display" style="margin-top:14px">El coche eléctrico, <span>con datos reales</span></h1>
+      <p>Experiencias de uso, consejos, ayudas y noticias de Tesla y de movilidad eléctrica en Europa. Sin humo: cada cifra lleva su fuente y los costes salen de cargas reales.</p>
+      <div class="acciones">
+        <a class="btn" href="/publicaciones/">Ver publicaciones</a>
+        <a class="btn sec" href={SITE.redes.youtube} rel="noopener">Canal de YouTube</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Últimas publicaciones</h2><a href="/publicaciones/">Todas →</a></div>
+      <div class="grid">{pubs.slice(0, 6).map((p) => <CardPub p={p} />)}</div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>Noticias de movilidad eléctrica</h2><a href="/noticias/">Todas →</a></div>
+      {nots.length ? <div class="lista-noticias">{nots.slice(0, 4).map((n) => <ItemNoticia n={n} />)}</div>
+        : <p class="vacio">Muy pronto, noticias de Tesla y de movilidad eléctrica en Europa.</p>}
+    </section>
+
+    <section><BandaVoltRegist /></section>
+
+    <section>
+      <div class="sec-head"><h2>Últimos vídeos</h2><a href="/videos/">Todos →</a></div>
+      <div class="grid v">{largos.slice(0, 4).map((v) => <CardVideo v={v} />)}</div>
+      {shorts.length > 0 && <>
+        <h3 style="margin-top:28px">Shorts</h3>
+        <div class="grid v">{shorts.slice(0, 4).map((v) => <CardVideo v={v} />)}</div>
+      </>}
+    </section>
+  </div>
+</Base>

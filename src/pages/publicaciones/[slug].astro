@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import YouTube from '../../components/YouTube.astro';
+import CardPub from '../../components/CardPub.astro';
+import BandaVoltRegist from '../../components/BandaVoltRegist.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE, fmtFecha } from '../../lib/site';
+export async function getStaticPaths() {
+  const pubs = await getCollection('publicaciones');
+  return pubs.map((p) => ({ params: { slug: p.id }, props: { p, todas: pubs } }));
+}
+const { p, todas } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+const url = new URL(`/publicaciones/${p.id}/`, SITE.url).href;
+const imagen = d.imagen ?? (d.youtube ? `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg` : undefined);
+const jsonld: object[] = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.resumen,
+  datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(),
+  inLanguage: 'es-ES', mainEntityOfPage: url, image: imagen ? new URL(imagen, SITE.url).href : undefined,
+  author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
+  citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
+}];
+if (d.youtube) jsonld.push({
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: d.titulo, description: d.resumen,
+  thumbnailUrl: `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg`, uploadDate: d.fecha.toISOString(),
+  embedUrl: `https://www.youtube.com/embed/${d.youtube}`, contentUrl: `https://www.youtube.com/watch?v=${d.youtube}`,
+});
+if (d.faq.length) jsonld.push({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
+});
+const relacionadas = todas.filter((x) => x.id !== p.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
+---
+<Base titulo={d.titulo} descripcion={d.resumen} imagen={imagen} tipo="article" jsonld={jsonld}>
+  <article class="art">
+    <header>
+      <p><a href="/publicaciones/">← Publicaciones</a></p>
+      <h1>{d.titulo}</h1>
+      <div class="meta">
+        <span class="chip">{d.categoria}</span>
+        {d.datosPropios && <span class="chip amarillo">Datos propios</span>}
+        <time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>
+        {d.actualizado && <span>· Actualizado el {fmtFecha(d.actualizado)}</span>}
+      </div>
+      <p class="lead">{d.resumen}</p>
+    </header>
+    {d.youtube && <YouTube id={d.youtube} titulo={d.titulo} />}
+    {d.claves.length > 0 && <aside class="claves"><h2>En resumen</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
+    <div class="prosa"><Content /></div>
+    {d.faq.length > 0 && <section class="faq"><h2>Preguntas frecuentes</h2>{d.faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}</section>}
+    {d.fuentes.length > 0 && <section><h2 style="font-size:22px">Fuentes</h2><ul class="fuentes">{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ul></section>}
+    <p class="aviso">Los vídeos del canal los presenta PULSE, un copiloto de IA con voz sintética. Información orientativa: en ayudas, impuestos y normativa, confirma siempre en la fuente oficial. {d.youtube && <>¿Te ha servido? <a href={SITE.redes.youtube}>Suscríbete al canal</a>.</>}</p>
+  </article>
+  <div class="wrap">
+    <section><BandaVoltRegist /></section>
+    {relacionadas.length > 0 && <section><div class="sec-head"><h2>Sigue leyendo</h2></div><div class="grid">{relacionadas.map((r) => <CardPub p={r} />)}</div></section>}
+  </div>
+</Base>
