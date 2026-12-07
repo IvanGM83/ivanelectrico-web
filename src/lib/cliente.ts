@@ -153,7 +153,21 @@ function boletin() {
   });
 }
 
+let tabbarListo = false;
+function tabbar() {
+  if (tabbarListo) return; tabbarListo = true;
+  let ultimo = scrollY, acum = 0;
+  addEventListener('scroll', () => {
+    const t = document.querySelector('.tabbar'); if (!t) return;
+    const y = scrollY, d = y - ultimo; ultimo = y;
+    acum = Math.sign(d) === Math.sign(acum) ? acum + d : d;
+    if (y < 80 || acum < -24) t.classList.remove('oculta');
+    else if (acum > 48) t.classList.add('oculta');
+  }, { passive: true });
+}
+
 export function initGlobal() {
+  tabbar();
   document.addEventListener('astro:page-load', () => {
     busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin();
   });

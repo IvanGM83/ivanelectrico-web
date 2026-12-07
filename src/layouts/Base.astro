@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../lib/site';
-import { I } from '../lib/iconos';
+import { I, T } from '../lib/iconos';
 import { organizacion, persona, sitio, grafo } from '../lib/schema';
 interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; publicado?: Date; modificado?: Date; seccion?: string; etiquetas?: string[]; markdown?: string; }
 const { titulo, descripcion = SITE.descripcion, imagen = '/img/og-default.jpg', tipo = 'website', jsonld = [], publicado, modificado, seccion, etiquetas = [], markdown } = Astro.props;
@@ -83,11 +83,11 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
     </div>
   </footer>
   <nav class="tabbar" aria-label="Navegación rápida">
-    <a href="/" aria-current={activo('/')}><Fragment set:html={I.inicio} />Inicio</a>
-    <a href="/noticias/" aria-current={activo('/noticias/')}><Fragment set:html={I.noticias} />Noticias</a>
-    <a href="/videos/" aria-current={activo('/videos/')}><Fragment set:html={I.videos} />Vídeos</a>
-    <a href="/calculadora/" aria-current={activo('/calculadora/')}><Fragment set:html={I.rayo} />Ahorro</a>
-    <button type="button" data-abrir-busca><Fragment set:html={I.buscar} />Buscar</button>
+    <a href="/" aria-current={activo('/')}><Fragment set:html={T.inicio} /><span>Inicio</span></a>
+    <a href="/noticias/" aria-current={activo('/noticias/')}><Fragment set:html={T.noticias} /><span>Noticias</span></a>
+    <a href="/videos/" aria-current={activo('/videos/')}><Fragment set:html={T.videos} /><span>Vídeos</span></a>
+    <a href="/calculadora/" aria-current={activo('/calculadora/')}><Fragment set:html={T.ahorro} /><span>Ahorro</span></a>
+    <button type="button" data-abrir-busca><Fragment set:html={T.buscar} /><span>Buscar</span></button>
   </nav>
   <dialog class="busca" id="busca" aria-label="Buscar">
     <div class="busca-in"><Fragment set:html={I.buscar} /><input type="search" placeholder="Busca FSD, ayudas, invierno, Supercharger…" aria-label="Buscar" autocomplete="off" /><kbd>Esc</kbd></div>
