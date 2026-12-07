@@ -131,8 +131,14 @@ function calculadora() {
   calc();
 }
 
+function copiarCodigos() {
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar-codigo]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copiarCodigo!); b.textContent = 'Código copiado'; setTimeout(() => (b.textContent = 'Copiar código'), 2200); } catch {}
+  }));
+}
+
 export function initGlobal() {
   document.addEventListener('astro:page-load', () => {
-    busqueda(); filtros(); railes(); lectura(); calculadora();
+    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos();
   });
 }

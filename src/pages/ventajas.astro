@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { ventajas } from '../data/ventajas';
+import { fmtFecha } from '../lib/site';
+import { I } from '../lib/iconos';
+const faq = [
+  { p: '¿Me cuesta algo usar estos códigos?', r: 'No. Pagas lo mismo que sin código; la ventaja la pone la empresa.' },
+  { p: '¿Por qué aparecen aquí?', r: 'Porque son servicios que se usan de verdad con un eléctrico en España y el código te da algo a cambio de nada. Ninguna empresa paga por salir en esta página.' },
+  { p: '¿Qué pasa si un código deja de funcionar?', r: 'Se revisan periódicamente y se retiran los que caducan. Cada tarjeta indica la fecha de la última comprobación.' },
+];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }];
+---
+<Base titulo="Ventajas para ahorrar con tu coche eléctrico" descripcion="Códigos de recomendación de operadoras de recarga y marcas que usamos, con lo que consigues, cómo se usan y sus condiciones." jsonld={jsonld}>
+  <div class="wrap pag-cab">
+    <h1>Ventajas</h1>
+    <p class="sub">Códigos de servicios que usamos con nuestro eléctrico y que a ti te dan algo por empezar. Te contamos qué consigues, qué recibimos nosotros y la letra pequeña.</p>
+  </div>
+
+  <section class="sec wrap" style="padding-top:32px">
+    <div class="transp">
+      <Fragment set:html={I.rayo} />
+      <p><strong>Cómo funciona esta página.</strong> Si usas uno de estos códigos, tú no pagas más y nosotros recibimos una pequeña recompensa de la propia empresa. Así se sostiene la web sin publicidad. Ninguna marca paga por aparecer aquí ni revisa lo que contamos de ella.</p>
+    </div>
+
+    <div class="ventajas">
+      {ventajas.map((v) => (
+        <article class="ventaja" id={v.id}>
+          <header>
+            <span class="marca">{v.marca}</span>
+            <span class="ambito">{v.ambito}</span>
+          </header>
+          <h2>{v.titulo}</h2>
+          <dl class="recibe">
+            <div><dt>Tú consigues</dt><dd>{v.consigues}</dd></div>
+            <div><dt>Nosotros recibimos</dt><dd>{v.recibo}</dd></div>
+          </dl>
+          {v.codigo && (
+            <div class="codigo">
+              <code>{v.codigo}</code>
+              <button type="button" class="btn btn-p" data-copiar-codigo={v.codigo}>Copiar código</button>
+            </div>
+          )}
+          <h3>Cómo se usa</h3>
+          <ol class="pasos">{v.pasos.map((p) => <li>{p}</li>)}</ol>
+          <details class="letra">
+            <summary>Condiciones</summary>
+            <ul>{v.condiciones.map((c) => <li>{c}</li>)}</ul>
+            {v.info && <p><a class="enlace" href={v.info.url} rel="noopener nofollow">{v.info.texto}</a></p>}
+          </details>
+          <footer>
+            <span>Comprobado el {fmtFecha(new Date(v.comprobado))}</span>
+            {v.enlace && <a class="btn btn-s" href={v.enlace.url} rel="noopener sponsored">{v.enlace.texto}</a>}
+            {v.tiendas && <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-s" href={v.tiendas.ios} rel="noopener"><Fragment set:html={I.apple} />App Store</a><a class="btn btn-s" href={v.tiendas.android} rel="noopener"><Fragment set:html={I.android} />Google Play</a></span>}
+          </footer>
+        </article>
+      ))}
+    </div>
+
+    <section class="faq" style="max-width:760px">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}
+    </section>
+    <p class="sub" style="margin-top:32px;font-size:15px">¿Conoces una operadora o servicio con un programa así que merezca la pena? Escríbenos a través de la página <a class="enlace" href="/sobre/">Sobre</a>.</p>
+  </section>
+</Base>

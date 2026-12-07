@@ -6,6 +6,7 @@ import Lateral from '../../components/Lateral.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
 import { minutos } from '../../lib/contenido';
+import { I } from '../../lib/iconos';
 export async function getStaticPaths() {
   const ns = await getCollection('noticias');
   return ns.map((n) => ({ params: { slug: n.id }, props: { n, todas: ns } }));
@@ -45,6 +46,7 @@ const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - 
           {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
           <div class="prosa"><Content /></div>
           {d.video && <div style="margin-top:40px"><h2 style="font-size:22px;margin-bottom:14px">Te lo explicamos en vídeo</h2><YouTube id={d.video} titulo={d.titulo} /></div>}
+          {['Recarga', 'Ayudas'].includes(d.categoria) && <a class="pista" href="/ventajas/"><Fragment set:html={I.rayo} /><span>¿Cargas fuera de casa? Hay operadoras que dan saldo o puntos por empezar. <span class="enlace">Ver ventajas al cargar</span></span></a>}
           <section class="fuentes"><h2>Fuentes</h2><ol>{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ol></section>
           <p class="aviso">Información a la fecha indicada. En ayudas, impuestos y normativa, confirma siempre en la fuente oficial.</p>
         </div>
