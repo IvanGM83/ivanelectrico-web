@@ -8,7 +8,8 @@ Cada ejecución publica **una** noticia: la más viral del momento sobre **Tesla
 2. Busca lo publicado en las **últimas 24 h** (si no hay nada sólido, hasta 48 h) sobre: Tesla (producto, FSD/Assisted Driving en Europa, software, precios, ventas, Supercharger), coche eléctrico en España y Europa (ayudas, matriculaciones, recarga, normativa, nuevos modelos), conducción autónoma (Waymo, robotaxis, DGT, UE) y nuevas tecnologías (baterías, carga).
 3. **Viralidad**, en este orden: número de medios distintos que la cubren en 24 h · conversación en X, Reddit (r/teslamotors, r/electricvehicles, r/SpainEV) y YouTube · presencia en Google News España. A igualdad, gana la que más afecta a un conductor en España.
 4. Descarta rumores sin fuente primaria o con un solo medio, contenido de pago y notas de prensa sin hecho noticioso.
-5. Si nada pasa el filtro, **no se publica** y se informa del motivo. No hay calendario que cumplir.
+5. **Variedad:** la web no es solo de Tesla. Mira las categorías de las 3 últimas noticias: si dos o más son de Tesla, prioriza movilidad eléctrica general (Mercado, Ayudas, Recarga, Conducción autónoma, Tecnología) siempre que haya una candidata con viralidad comparable.
+6. Si nada pasa el filtro, **no se publica** y se informa del motivo. No hay calendario que cumplir.
 
 ## 2. Verificar
 
