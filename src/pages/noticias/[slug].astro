@@ -17,11 +17,12 @@ const jsonld = [{
   mainEntityOfPage: new URL(`/noticias/${n.id}/`, SITE.url).href,
   author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
   publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
+  image: d.imagen ? new URL(d.imagen, SITE.url).href : undefined,
   citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
 }];
 const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
 ---
-<Base titulo={d.titulo} descripcion={d.resumen} tipo="article" jsonld={jsonld}>
+<Base titulo={d.titulo} descripcion={d.resumen} imagen={d.imagen} tipo="article" jsonld={jsonld}>
   <article class="art">
     <header>
       <p><a href="/noticias/">← Noticias</a></p>
@@ -29,6 +30,7 @@ const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - 
       <div class="meta"><span class="chip">{d.categoria}</span><time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>{d.actualizado && <span>· Actualizado el {fmtFecha(d.actualizado)}</span>}</div>
       <p class="lead">{d.resumen}</p>
     </header>
+    {d.imagen && <img src={d.imagen} alt={d.imagenAlt ?? d.titulo} width="1280" height="720" style="border-radius:14px;border:1px solid var(--borde);margin-bottom:28px" />}
     {d.claves.length > 0 && <aside class="claves"><h2>Claves</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
     <div class="prosa"><Content /></div>
     {d.video && <YouTube id={d.video} titulo={d.titulo} />}

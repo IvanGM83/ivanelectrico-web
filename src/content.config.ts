@@ -33,6 +33,8 @@ const noticias = defineCollection({
     claves: z.array(z.string()).default([]),
     fuentes: z.array(fuente).min(1),
     video: z.string().optional(),
+    imagen: z.string().optional(),
+    imagenAlt: z.string().optional(),
   }),
 });
 

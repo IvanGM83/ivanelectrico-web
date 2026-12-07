@@ -4,6 +4,8 @@ resumen: "Los 350 millones del Plan Auto+ para particulares están comprometidos
 fecha: 2026-12-07
 categoria: Ayudas
 video: 8vp4dz6evP0
+imagen: /img/noticias/plan-auto-agotado-ayudas-diciembre-2026.jpg
+imagenAlt: "Portada de Iván Eléctrico: Plan Auto+ agotado, qué ayudas quedan en diciembre"
 claves:
   - "La línea de 350 millones para particulares se agotó a mediados de noviembre y pasó a lista de espera."
   - "Se recibieron 113.268 solicitudes por valor de 358 millones de euros."

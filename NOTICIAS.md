@@ -1,0 +1,68 @@
+# Noticia diaria de ivanelectrico.com — procedimiento
+
+Cada ejecución publica **una** noticia: la más viral del momento sobre **Tesla o movilidad eléctrica**, con portada propia. Español de España.
+
+## 1. Elegir la noticia
+
+1. Lee los títulos ya publicados en `src/content/noticias/` y `src/content/publicaciones/`: no se repite un tema salvo que haya un hecho nuevo (se cita como actualización).
+2. Busca lo publicado en las **últimas 24 h** (si no hay nada sólido, hasta 48 h) sobre: Tesla (producto, FSD/Assisted Driving en Europa, software, precios, ventas, Supercharger), coche eléctrico en España y Europa (ayudas, matriculaciones, recarga, normativa, nuevos modelos), conducción autónoma (Waymo, robotaxis, DGT, UE) y nuevas tecnologías (baterías, carga).
+3. **Viralidad**, en este orden: número de medios distintos que la cubren en 24 h · conversación en X, Reddit (r/teslamotors, r/electricvehicles, r/SpainEV) y YouTube · presencia en Google News España. A igualdad, gana la que más afecta a un conductor en España.
+4. Descarta rumores sin fuente primaria o con un solo medio, contenido de pago y notas de prensa sin hecho noticioso.
+5. Si nada pasa el filtro, **no se publica** y se informa del motivo. No hay calendario que cumplir.
+
+## 2. Verificar
+
+- Mínimo **dos fuentes independientes**, y la primaria siempre que exista (BOE, ministerio, DGT, UE, RDW, Tesla, ANFAC, comunicado oficial).
+- Cada cifra, fecha y precio en el texto debe aparecer en una fuente enlazada. Lo calculado se marca `[estimación]`.
+- Ayudas, impuestos, normativa y seguros: se informa y se cita; no se aconseja. Termina con la indicación de confirmar en la fuente oficial (ya la añade la plantilla).
+
+## 3. Redactar
+
+Archivo `src/content/noticias/AAAA-MM-DD-slug-corto.md` (slug en minúsculas, sin tildes, guiones):
+
+```markdown
+---
+titulo: "Titular claro con la palabra clave al principio (≤ 75 caracteres)"
+resumen: "Dos frases: qué ha pasado y por qué importa en España."
+fecha: AAAA-MM-DD
+categoria: Tesla | Ayudas | Mercado | Conducción autónoma | Recarga | Tecnología
+imagen: /img/noticias/AAAA-MM-DD-slug-corto.jpg
+imagenAlt: "Portada de Iván Eléctrico: <titular>"
+video: ID_YOUTUBE   # solo si hay un vídeo del canal sobre el tema (src/data/videos.json o el feed)
+claves:
+  - "3 a 5 claves con los datos principales"
+fuentes:
+  - { nombre: "Medio u organismo: título (DD/MM/AAAA)", url: "https://..." }
+---
+
+Cuerpo de 250 a 450 palabras con subtítulos `##`:
+qué ha pasado · contexto · qué cambia para un conductor en España · qué falta por saber.
+```
+
+- Todo con palabras propias: nada de copiar párrafos; como mucho una cita textual de menos de 15 palabras por fuente.
+- Tono informativo y directo. No atribuir opiniones a Iván. Si hay valoración, que sea del medio o de PULSE y quede claro.
+- Sin fotos de prensa ni imágenes de terceros: la única imagen es la portada generada.
+- Enlaza, si existe, una publicación relacionada de `/publicaciones/`.
+
+## 4. Portada (obligatoria)
+
+```bash
+pip install pillow --break-system-packages -q 2>/dev/null
+python3 scripts/portada/portada.py --titulo "Titular corto, 4-9 palabras" --categoria "<categoría>" \
+  [--dato "+49,9 %"] --salida public/img/noticias/AAAA-MM-DD-slug-corto.jpg
+```
+
+`--dato` solo con una cifra verificada de la noticia (≤ 10 caracteres). Abre la imagen y comprueba que el texto se lee entero y no pisa a PULSE.
+
+## 5. Publicar
+
+```bash
+npm ci && npm run build          # debe terminar sin errores
+git add -A && git commit -m "Noticia: <titular>" && git push origin main
+```
+
+Cloudflare Pages publica solo en 1-3 minutos. Comprueba que `https://ivanelectrico.com/noticias/<slug>/` responde 200 y muestra la portada.
+
+## 6. Informe final
+
+Titular, enlace publicado, por qué se eligió (señales de viralidad) y fuentes. Si no se publicó, el motivo.

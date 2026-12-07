@@ -3,7 +3,7 @@ import { fmtFecha } from '../lib/site';
 const { n } = Astro.props;
 ---
 <a class="noticia" href={`/noticias/${n.id}/`}>
-  <div><span class="chip">{n.data.categoria}</span></div>
+  <div>{n.data.imagen ? <img src={n.data.imagen} alt="" loading="lazy" width="320" height="180" style="border-radius:10px;aspect-ratio:16/9;object-fit:cover" /> : null}<span class="chip" style="margin-top:8px">{n.data.categoria}</span></div>
   <div>
     <time datetime={n.data.fecha.toISOString()}>{fmtFecha(n.data.fecha)}</time>
     <h3>{n.data.titulo}</h3>

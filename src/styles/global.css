@@ -63,7 +63,7 @@ section{padding:36px 0}
 .card p{margin:0;color:var(--acero);font-size:15px}
 .card time{font-size:13px;color:var(--acero)}
 .lista-noticias{display:grid;gap:14px}
-.noticia{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px;border:1px solid var(--borde);border-radius:var(--r);background:var(--tarjeta);text-decoration:none;color:inherit}
+.noticia{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:18px;border:1px solid var(--borde);border-radius:var(--r);background:var(--tarjeta);text-decoration:none;color:inherit}
 .noticia:hover{border-color:var(--menta);color:inherit}
 .noticia time{font-size:13px;color:var(--acero)}
 .noticia h3{font-size:19px;margin:6px 0}
