@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { fmtFecha } from '../../lib/site';
+import { superchargers } from '../../lib/superchargers';
+const guias = (await getCollection('guias')).sort((a, b) => a.data.orden - b.data.orden);
+const sc = await superchargers();
+const items = [
+  ...guias.map((g) => ({ url: `/guias/${g.id}/`, titulo: g.data.titulo, resumen: g.data.resumen, act: g.data.actualizado })),
+  { url: '/guias/superchargers-espana/', titulo: 'Superchargers en España: abiertos, en obra y últimas aperturas', resumen: 'Cuántos Supercharger de Tesla hay en España, cuáles están en obra y cuánto llevan esperando. Se actualiza solo cada día.', act: new Date(sc.consultado) },
+];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Guías de Iván Eléctrico', url: 'https://ivanelectrico.com/guias/', inLanguage: 'es-ES', mainEntity: { '@type': 'ItemList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://ivanelectrico.com${x.url}`, name: x.titulo })) } }];
+---
+<Base titulo="Guías actualizadas del coche eléctrico en España" descripcion="Páginas de referencia que se mantienen al día: FSD en España, coste de cargar, ayudas en vigor y red de Superchargers." jsonld={jsonld}>
+  <div class="wrap pag-cab">
+    <h1>Guías</h1>
+    <p class="sub">Páginas de referencia que mantenemos al día. Cada una indica cuándo se actualizó por última vez y qué ha cambiado.</p>
+  </div>
+  <section class="sec wrap" style="padding-top:32px">
+    <div class="guias">
+      {items.map((g) => (
+        <a class="guia" href={g.url}>
+          <span class="act">Actualizada el {fmtFecha(g.act)}</span>
+          <h2>{g.titulo}</h2>
+          <p>{g.resumen}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -38,4 +38,20 @@ const noticias = defineCollection({
   }),
 });
 
-export const collections = { publicaciones, noticias };
+const guias = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guias' }),
+  schema: z.object({
+    titulo: z.string(),
+    resumen: z.string(),
+    publicado: z.coerce.date(),
+    actualizado: z.coerce.date(),
+    orden: z.number().default(9),
+    icono: z.string().default('rayo'),
+    claves: z.array(z.string()).default([]),
+    faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),
+    fuentes: z.array(fuente).default([]),
+    cambios: z.array(z.object({ fecha: z.coerce.date(), texto: z.string() })).default([]),
+  }),
+});
+
+export const collections = { publicaciones, noticias, guias };

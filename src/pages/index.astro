@@ -8,6 +8,7 @@ import BandaVoltRegist from '../components/BandaVoltRegist.astro';
 import { getCollection } from 'astro:content';
 import { videos } from '../lib/youtube';
 import { todo, haceCuanto } from '../lib/contenido';
+const guias = (await getCollection('guias')).sort((a, b) => a.data.orden - b.data.orden);
 const entradas = await todo();
 const [prin, ...resto] = entradas;
 const pubs = (await getCollection('publicaciones')).sort((a, b) => +b.data.fecha - +a.data.fecha);
@@ -37,6 +38,14 @@ const cinta = entradas.slice(0, 8);
           <li><a href={e.url}><img src={e.imagen} alt="" loading="lazy" width="176" height="99" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
         ))}</ol>
       </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="t-guias" style="padding-top:8px;padding-bottom:24px">
+    <div class="sec-cab"><div><h2 class="t-sec" id="t-guias">Guías al día</h2><p class="sub">Lo que necesitas saber ahora mismo, actualizado cuando cambia algo.</p></div><a class="btn btn-s" href="/guias/">Todas las guías</a></div>
+    <div class="guias">
+      {guias.map((g) => <a class="guia" href={`/guias/${g.id}/`}><span class="act">Actualizada el {g.data.actualizado.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}</span><h2>{g.data.titulo}</h2></a>)}
+      <a class="guia" href="/guias/superchargers-espana/"><span class="act">Se actualiza cada día</span><h2>Superchargers en España: abiertos, en obra y últimas aperturas</h2></a>
     </div>
   </section>
 

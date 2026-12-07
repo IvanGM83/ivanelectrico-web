@@ -337,3 +337,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .ventaja footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--suave)}
 .pista{display:flex;gap:14px;align-items:center;padding:16px 20px;border-radius:var(--r-m);border:1px solid var(--linea);margin-top:36px;font-size:15px;color:#C7D3D4}
 .pista svg{flex:none;width:20px;height:20px;color:var(--ambar)}
+
+/* ——— Guías ——— */
+.guias{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.guia{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:var(--r-l);background:var(--noche-2);border:1px solid var(--linea);transition:border-color .2s}
+.guia:hover{border-color:var(--menta)}
+.guia .act{font-size:13px;font-weight:700;color:var(--ambar)}
+.guia h2{font-size:clamp(20px,2vw,24px)}
+.guia p{margin:0;color:var(--suave)}

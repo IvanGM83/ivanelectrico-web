@@ -78,6 +78,15 @@ scripts/indexnow.sh https://ivanelectrico.com/noticias/<slug>/ https://ivanelect
 - Subtítulos `##` en forma de pregunta cuando encaje («¿Qué cambia para ti?»).
 - Enlaza al menos una pieza relacionada de la web y cita la fuente primaria.
 
-## 6. Informe final
+## 6. Guías vivas (`src/content/guias/`)
+
+Las guías son páginas de referencia que deben estar siempre al día: `fsd-espana`, `cuanto-cuesta-cargar-coche-electrico`, `ayudas-coche-electrico`. Además, `/guias/superchargers-espana/` se genera sola con los datos de supercharge.info en cada publicación.
+
+- Si la noticia del día cambia algo de una guía (votación del FSD, nuevas ayudas o su prórroga, cambios de precio de la luz o de la carga…), **actualiza esa guía en el mismo commit**: `claves`, el cuerpo afectado, `actualizado:` con la fecha de hoy, una línea nueva en `cambios:` y las fuentes.
+- Una vez al mes, revisa el precio medio del PVPC del mes anterior y actualiza la guía de coste de carga.
+- **Aunque no publiques noticia**, haz un commit vacío para que la web se regenere y se refresquen los vídeos y los datos de Superchargers:
+  `git commit --allow-empty -m "Actualización diaria de datos" && git push origin main`
+
+## 7. Informe final
 
 Titular, enlace publicado, por qué se eligió (señales de viralidad) y fuentes. Si no se publicó, el motivo.

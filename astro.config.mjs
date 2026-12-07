@@ -5,7 +5,7 @@ import path from 'node:path';
 
 // Fecha real de cada pieza para <lastmod> del sitemap.
 const fechas = {};
-for (const col of ['publicaciones', 'noticias']) {
+for (const col of ['publicaciones', 'noticias', 'guias']) {
   const dir = `./src/content/${col}`;
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md'))) {
     const fm = fs.readFileSync(path.join(dir, f), 'utf8').split('---')[1] ?? '';
@@ -23,7 +23,7 @@ export default defineConfig({
     filter: (p) => !p.includes('/404'),
     serialize(item) {
       const ruta = new URL(item.url).pathname;
-      const f = fechas[ruta] ?? (['/', '/noticias/', '/publicaciones/', '/videos/'].includes(ruta) ? ultima : undefined);
+      const f = fechas[ruta] ?? (['/', '/noticias/', '/publicaciones/', '/videos/', '/guias/', '/guias/superchargers-espana/'].includes(ruta) ? ultima : undefined);
       if (f) item.lastmod = new Date(f).toISOString();
       return item;
     },

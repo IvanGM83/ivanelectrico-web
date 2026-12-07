@@ -1,0 +1,53 @@
+---
+titulo: "Cuánto cuesta cargar un coche eléctrico en España"
+resumen: "Precio por kWh y por cada 100 km cargando en casa, en un Supercharger o en otras redes rápidas, con datos actualizados y el coste real de un Model 3 en Galicia tras 85 cargas."
+publicado: 2026-12-07
+actualizado: 2026-12-07
+orden: 2
+claves:
+  - "En casa con PVPC, la energía costó de media 21,09 céntimos/kWh sin impuestos en noviembre de 2026."
+  - "En Supercharger, los Tesla pagan entre 0,35 y 0,42 €/kWh según estación; el resto de eléctricos, entre 0,47 y 0,52 €/kWh sin suscripción."
+  - "Con 15 kWh/100 km, eso son unos 3,2 € cada 100 km en casa y unos 5,3-6,3 € en Supercharger [estimación]."
+  - "Coste real medido en un Model 3 tras 85 cargas mezclando casa, trabajo y Supercharger: 0,19 €/kWh y 2,9 céntimos/km."
+faq:
+  - p: "¿Cuánto cuesta cargar un coche eléctrico en casa?"
+    r: "Depende de tu tarifa. Con la tarifa regulada PVPC, la energía costó de media 21,09 céntimos/kWh sin impuestos en noviembre de 2026; con 15 kWh/100 km son unos 3,2 € cada 100 km, más impuestos [estimación]."
+  - p: "¿Cuánto cuesta cargar en un Supercharger de Tesla en España?"
+    r: "En 2026, entre 0,35 y 0,42 €/kWh para coches Tesla según la estación, y entre 0,47 y 0,52 €/kWh para otras marcas sin suscripción. El precio exacto se ve en la app de Tesla antes de cargar."
+  - p: "¿Cuánto cuesta el kilómetro en un coche eléctrico?"
+    r: "En el caso real de un Model 3 en Galicia, 2,9 céntimos por km de media en 31.109 km, combinando carga en casa, en el trabajo y en Supercharger."
+  - p: "¿Cómo puedo saber mi coste real?"
+    r: "Apuntando cada carga. La app gratuita VoltRegist calcula tu consumo, tu coste por kilómetro y lo que te habrías gastado con gasolina o gasóleo."
+fuentes:
+  - { nombre: "Selectra / Red Eléctrica: PVPC medio de noviembre de 2026", url: "https://tarifaluzhora.es/noticias/factura-luz-2026-noviembre-pvpc-coste-final" }
+  - { nombre: "OCU: la factura eléctrica roza los 100 euros (02/12/2026)", url: "https://www.ocu.org/vivienda-y-energia/gas-luz/notas-de-prensa/luza100" }
+  - { nombre: "Electromovilidad24: precio del kWh en Supercharger y otras redes en 2026", url: "https://www.electromovilidad24.com/articulos/precio-kwh-supercharger-tesla-redes-carga-espana-2026.html" }
+  - { nombre: "Datos propios: 85 cargas en 405 días registradas en VoltRegist" }
+cambios:
+  - { fecha: 2026-12-07, texto: "Creación de la guía con precios de noviembre de 2026." }
+---
+
+## La respuesta corta
+
+Cargar en casa es lo más barato y la carga rápida en ruta lo más caro. En un caso real, mezclando ambas, el kilómetro salió a **2,9 céntimos**.
+
+| Dónde cargas | Precio de la energía | Coste cada 100 km [estimación con 15 kWh/100 km] |
+|---|---|---|
+| Casa, tarifa regulada PVPC (media de noviembre de 2026, sin impuestos) | 0,21 €/kWh | ~3,2 € + impuestos |
+| Supercharger, coche Tesla | 0,35–0,42 €/kWh | ~5,3–6,3 € |
+| Supercharger, otras marcas sin suscripción | 0,47–0,52 €/kWh | ~7,1–7,8 € |
+| Caso real Model 3 (casa, trabajo y Supercharger) | 0,19 €/kWh de media | ~2,9 € |
+
+Calcula el tuyo con tus kilómetros y tus precios en la [calculadora de ahorro](/calculadora/).
+
+## En casa
+
+La electricidad de casa depende de tu contrato. Con la tarifa regulada PVPC, la energía costó de media **21,09 céntimos/kWh sin impuestos** en noviembre de 2026, el noviembre más caro desde 2021 según los datos de Red Eléctrica que recoge Selectra. Con tarifas de discriminación horaria y cargando de madrugada, el precio puede bajar bastante.
+
+## En ruta
+
+Los **Supercharger** de Tesla cobran por kWh y el precio cambia según la estación y la hora. En 2026, los propietarios de Tesla pagan entre **0,35 y 0,42 €/kWh**, y los conductores de otras marcas, entre **0,47 y 0,52 €/kWh** si no tienen suscripción. Otras redes rápidas ofrecen cuotas mensuales que rebajan el kWh: compáralas en [Ventajas al cargar](/ventajas/).
+
+## El dato real
+
+Tras **85 cargas en 405 días y 31.109 km** con un Model 3 en Galicia, el precio medio de la energía fue de **0,19 €/kWh** y el coste por kilómetro de **2,9 céntimos**. El 29,2 % del gasto fue en Supercharger. Lo contamos en detalle en [2.055 € ahorrados con mi eléctrico en 405 días](/publicaciones/ahorro-real-coche-electrico-2055-euros/).

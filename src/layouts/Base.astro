@@ -10,7 +10,7 @@ const t = titulo ? `${titulo} | ${SITE.nombre}` : `${SITE.nombre}: Tesla y coche
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const img = new URL(imagen, SITE.url).href;
 const ruta = Astro.url.pathname;
-const nav: [string, string][] = [['/noticias/', 'Noticias'], ['/publicaciones/', 'Publicaciones'], ['/videos/', 'Vídeos'], ['/calculadora/', 'Calculadora'], ['/ventajas/', 'Ventajas'], ['/servicios/voltregist/', 'VoltRegist']];
+const nav: [string, string][] = [['/noticias/', 'Noticias'], ['/guias/', 'Guías'], ['/publicaciones/', 'Publicaciones'], ['/videos/', 'Vídeos'], ['/calculadora/', 'Calculadora'], ['/ventajas/', 'Ventajas'], ['/servicios/voltregist/', 'VoltRegist']];
 const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 'page' : undefined;
 ---
 <!doctype html>
@@ -75,7 +75,7 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
           <img src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="150" height="42" style="height:42px;width:auto;margin-bottom:16px" />
           <p style="max-width:44ch;margin:0">Tesla y coche eléctrico en España con datos reales. Los vídeos los presenta PULSE, el copiloto de IA del canal, con voz sintética. Cada cifra lleva su fuente.</p>
         </div>
-        <div><h2>Leer</h2><ul><li><a href="/noticias/">Noticias</a></li><li><a href="/publicaciones/">Publicaciones</a></li><li><a href="/videos/">Vídeos</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
+        <div><h2>Leer</h2><ul><li><a href="/noticias/">Noticias</a></li><li><a href="/guias/">Guías</a></li><li><a href="/publicaciones/">Publicaciones</a></li><li><a href="/videos/">Vídeos</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
         <div><h2>Herramientas</h2><ul><li><a href="/calculadora/">Calculadora de ahorro</a></li><li><a href="/ventajas/">Ventajas al cargar</a></li><li><a href="/servicios/voltregist/">VoltRegist</a></li><li><a href="/sobre/">Sobre el proyecto</a></li><li><a href={`mailto:${SITE.email}`}>Colaboraciones</a></li></ul></div>
         <div><h2>Síguenos</h2><ul><li><a href={SITE.redes.youtube} rel="me noopener">YouTube</a></li><li><a href={SITE.redes.tiktok} rel="me noopener">TikTok</a></li><li><a href={SITE.redes.instagram} rel="me noopener">Instagram</a></li><li><a href={SITE.redes.x} rel="me noopener">X</a></li></ul></div>
       </div>
