@@ -1,0 +1,19 @@
+---
+import { I } from '../lib/iconos';
+import { SITE } from '../lib/site';
+interface Props { titulo: string; url: string; indice: { depth: number; slug: string; text: string }[]; }
+const { titulo, url, indice } = Astro.props;
+const abs = new URL(url, SITE.url).href;
+const h2 = indice.filter((h) => h.depth === 2);
+---
+<aside class="lateral">
+  {h2.length > 1 && <nav class="indice" aria-label="En esta página"><h2>En esta página</h2><ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>}
+  <div>
+    <h2>Compártelo</h2>
+    <div class="compartir">
+      <a href={`https://wa.me/?text=${encodeURIComponent(titulo + ' ' + abs)}`} rel="noopener" aria-label="Compartir por WhatsApp"><Fragment set:html={I.whatsapp} /></a>
+      <a href={`https://x.com/intent/post?text=${encodeURIComponent(titulo)}&url=${encodeURIComponent(abs)}&via=Ivan_Electrico`} rel="noopener" aria-label="Compartir en X"><Fragment set:html={I.x} /></a>
+      <button type="button" data-copiar aria-label="Copiar enlace"><Fragment set:html={I.enlace} /></button>
+    </div>
+  </div>
+</aside>

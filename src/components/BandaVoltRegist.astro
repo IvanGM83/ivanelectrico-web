@@ -1,19 +1,25 @@
 ---
 import { SITE } from '../lib/site';
+import { I } from '../lib/iconos';
 ---
-<div class="banda">
+<div class="vr">
   <div>
-    <span class="chip">Servicio de Iván Eléctrico</span>
-    <h2 style="margin-top:12px">VoltRegist: lo que te cuesta de verdad tu coche eléctrico</h2>
-    <p class="muted">Apuntas kilómetros, kWh y precio de cada carga. La app calcula tu consumo real, el coste por kilómetro y lo que te habrías gastado con gasolina o gasóleo según los precios oficiales de tu provincia. Gratis, sin publicidad y sin rastreadores.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-      <a class="btn" href={SITE.voltregist.ios} rel="noopener">Descargar para iPhone</a>
-      <a class="btn sec" href={SITE.voltregist.android} rel="noopener">Descargar para Android</a>
-      <a class="btn sec" href="/servicios/voltregist/">Más información</a>
+    <span class="etiqueta">Una app de Iván Eléctrico</span>
+    <h2>Apunta cada carga y descubre lo que te cuesta de verdad tu eléctrico</h2>
+    <p class="sub">VoltRegist hace las cuentas por ti: consumo real, coste por kilómetro y lo que te habrías gastado con gasolina o gasóleo, con los precios oficiales de tu provincia.</p>
+    <ul><li>Gratis, sin publicidad y sin rastreadores</li><li>Datos guardados en la Unión Europea, exportables cuando quieras</li><li>Para cualquier coche eléctrico, no solo Tesla</li></ul>
+    <div class="tienda">
+      <a class="btn btn-p" href={SITE.voltregist.ios} rel="noopener"><Fragment set:html={I.apple} />Descargar en App Store</a>
+      <a class="btn btn-s" href={SITE.voltregist.android} rel="noopener"><Fragment set:html={I.android} />Descargar en Google Play</a>
     </div>
   </div>
-  <div style="text-align:center">
-    <div class="cifra">2.055 €</div>
-    <p class="muted" style="margin:6px 0 0">ahorrados frente al diésel anterior en 405 días, con cada carga apuntada en VoltRegist</p>
+  <div class="tablero" aria-label="Datos reales registrados con VoltRegist">
+    <dl>
+      <div><dt>Ahorro acumulado</dt><dd class="ok num">2.055 €</dd></div>
+      <div><dt>Días registrados</dt><dd class="num">405</dd></div>
+      <div><dt>Kilómetros</dt><dd class="num">31.109</dd></div>
+      <div><dt>Coste por km</dt><dd class="num">2,9 c€</dd></div>
+    </dl>
+    <p>Datos reales del Model 3 de Iván Eléctrico, 85 cargas apuntadas en Galicia. <a class="enlace" href="/publicaciones/ahorro-real-coche-electrico-2055-euros/">Ver el análisis</a></p>
   </div>
 </div>

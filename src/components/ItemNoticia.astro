@@ -1,12 +1,13 @@
 ---
 import { fmtFecha } from '../lib/site';
 const { n } = Astro.props;
+const d = n.data;
 ---
-<a class="noticia" href={`/noticias/${n.id}/`}>
-  <div>{n.data.imagen ? <img src={n.data.imagen} alt="" loading="lazy" width="320" height="180" style="border-radius:10px;aspect-ratio:16/9;object-fit:cover" /> : null}<span class="chip" style="margin-top:8px">{n.data.categoria}</span></div>
+<a class="noticia" href={`/noticias/${n.id}/`} data-cat={d.categoria}>
+  {d.imagen ? <img src={d.imagen} alt="" loading="lazy" width="640" height="360" transition:name={`img-${n.id}`} /> : <span></span>}
   <div>
-    <time datetime={n.data.fecha.toISOString()}>{fmtFecha(n.data.fecha)}</time>
-    <h3>{n.data.titulo}</h3>
-    <p>{n.data.resumen}</p>
+    <div class="meta"><span class="cat">{d.categoria}</span> <time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time></div>
+    <h3>{d.titulo}</h3>
+    <p>{d.resumen}</p>
   </div>
 </a>

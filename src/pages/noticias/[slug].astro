@@ -2,40 +2,55 @@
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import ItemNoticia from '../../components/ItemNoticia.astro';
+import Lateral from '../../components/Lateral.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
+import { minutos } from '../../lib/contenido';
 export async function getStaticPaths() {
   const ns = await getCollection('noticias');
   return ns.map((n) => ({ params: { slug: n.id }, props: { n, todas: ns } }));
 }
 const { n, todas } = Astro.props;
-const { Content } = await render(n);
+const { Content, headings } = await render(n);
 const d = n.data;
+const url = `/noticias/${n.id}/`;
+const min = minutos(n.body);
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.titulo, description: d.resumen,
   datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(), inLanguage: 'es-ES',
-  mainEntityOfPage: new URL(`/noticias/${n.id}/`, SITE.url).href,
+  mainEntityOfPage: new URL(url, SITE.url).href, image: d.imagen ? new URL(d.imagen, SITE.url).href : undefined,
   author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
   publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
-  image: d.imagen ? new URL(d.imagen, SITE.url).href : undefined,
   citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
 }];
 const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
 ---
 <Base titulo={d.titulo} descripcion={d.resumen} imagen={d.imagen} tipo="article" jsonld={jsonld}>
-  <article class="art">
-    <header>
-      <p><a href="/noticias/">← Noticias</a></p>
+  <div class="carga-lectura" aria-hidden="true"><i></i></div>
+  <article data-lectura>
+    <header class="wrap art-cab">
+      <nav class="migas" aria-label="Migas de pan"><a href="/noticias/">Noticias</a><span aria-hidden="true">/</span><span class="cat">{d.categoria}</span></nav>
       <h1>{d.titulo}</h1>
-      <div class="meta"><span class="chip">{d.categoria}</span><time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>{d.actualizado && <span>· Actualizado el {fmtFecha(d.actualizado)}</span>}</div>
-      <p class="lead">{d.resumen}</p>
+      <p class="entradilla">{d.resumen}</p>
+      <div class="art-meta">
+        <time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>
+        {d.actualizado && <span>Actualizado el {fmtFecha(d.actualizado)}</span>}
+        <span class="bateria"><span><i style={`width:${Math.min(100, min * 12)}%`}></i></span>{min} min de lectura</span>
+      </div>
     </header>
-    {d.imagen && <img src={d.imagen} alt={d.imagenAlt ?? d.titulo} width="1280" height="720" style="border-radius:14px;border:1px solid var(--borde);margin-bottom:28px" />}
-    {d.claves.length > 0 && <aside class="claves"><h2>Claves</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
-    <div class="prosa"><Content /></div>
-    {d.video && <YouTube id={d.video} titulo={d.titulo} />}
-    <section><h2 style="font-size:22px">Fuentes</h2><ul class="fuentes">{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ul></section>
-    <p class="aviso">Información a la fecha indicada. En ayudas, impuestos y normativa, confirma siempre en la fuente oficial.</p>
+    <div class="wrap">
+      {d.imagen && <div class="art-media"><img src={d.imagen} alt={d.imagenAlt ?? ''} width="1280" height="720" transition:name={`img-${n.id}`} /></div>}
+      <div class="art-grid">
+        <div class="art-cuerpo">
+          {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
+          <div class="prosa"><Content /></div>
+          {d.video && <div style="margin-top:40px"><h2 style="font-size:22px;margin-bottom:14px">Te lo explicamos en vídeo</h2><YouTube id={d.video} titulo={d.titulo} /></div>}
+          <section class="fuentes"><h2>Fuentes</h2><ol>{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ol></section>
+          <p class="aviso">Información a la fecha indicada. En ayudas, impuestos y normativa, confirma siempre en la fuente oficial.</p>
+        </div>
+        <Lateral titulo={d.titulo} url={url} indice={headings} />
+      </div>
+    </div>
   </article>
-  {otras.length > 0 && <div class="wrap"><section><div class="sec-head"><h2>Más noticias</h2></div><div class="lista-noticias">{otras.map((o) => <ItemNoticia n={o} />)}</div></section></div>}
+  {otras.length > 0 && <section class="sec wrap"><div class="sec-cab"><h2 class="t-sec">Más noticias</h2></div><div class="noticias">{otras.map((o) => <ItemNoticia n={o} />)}</div></section>}
 </Base>

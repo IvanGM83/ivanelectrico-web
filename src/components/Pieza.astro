@@ -1,0 +1,16 @@
+---
+import { fmtFecha } from '../lib/site';
+interface Props { p: any; xl?: boolean; }
+const { p, xl = false } = Astro.props;
+const d = p.data;
+const img = d.imagen ?? (d.youtube ? `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg` : '/brand/avatar.png');
+---
+<a class:list={['pieza', { xl }]} href={`/publicaciones/${p.id}/`} data-cat={d.categoria}>
+  <div class="img">
+    <img src={img} alt="" loading={xl ? 'eager' : 'lazy'} width="1280" height="720" transition:name={`img-${p.id}`} />
+    {d.youtube && <span class="play" aria-label="Incluye vídeo"></span>}
+  </div>
+  <div class="meta"><span class="cat">{d.categoria}</span>{d.datosPropios && <span class="propios">Datos propios</span>}<time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time></div>
+  <h3>{d.titulo}</h3>
+  {xl && <p>{d.resumen}</p>}
+</a>

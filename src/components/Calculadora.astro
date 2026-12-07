@@ -1,0 +1,38 @@
+---
+interface Props { completa?: boolean; }
+const { completa = false } = Astro.props;
+---
+<form class="calc" data-calc onsubmit="return false">
+  <fieldset>
+    <legend class="sr">Tus datos</legend>
+    <div class="campo">
+      <label for="km">Kilómetros al año <output data-o="km" class="num">15.000 km</output></label>
+      <div class="carretera"><div class="asfalto"></div><div class="recorrido"></div><input id="km" name="km" type="range" min="5000" max="50000" step="500" value="15000" /></div>
+      <div class="hitos"><span>5.000</span><span>15.000</span><span>25.000</span><span>35.000</span><span>50.000</span></div>
+    </div>
+    <div class="duo">
+      <div class="campo"><label for="ce">Consumo eléctrico</label><input id="ce" name="consumoE" type="number" step="0.1" min="8" max="35" value="15.1" inputmode="decimal" /><small>kWh cada 100 km</small></div>
+      <div class="campo"><label for="pe">Precio de la luz</label><input id="pe" name="precioE" type="number" step="0.01" min="0" max="1" value="0.19" inputmode="decimal" /><small>€ por kWh, de media</small></div>
+    </div>
+    <div class="duo">
+      <div class="campo"><label for="cc">Consumo de tu coche actual</label><input id="cc" name="consumoC" type="number" step="0.1" min="3" max="15" value="5.8" inputmode="decimal" /><small>litros cada 100 km</small></div>
+      <div class="campo"><label for="pc">Precio del combustible</label><input id="pc" name="precioC" type="number" step="0.01" min="0.5" max="3" value="1.92" inputmode="decimal" /><small>€ por litro</small></div>
+    </div>
+    {completa && <p class="sub" style="font-size:14px;margin:0">Los valores de partida son reales: 15,1 kWh/100 km y 0,19 €/kWh salen de 85 cargas registradas en VoltRegist (31.109 km); 5,8 L/100 km y 1,92 €/L, del diésel anterior y del precio medio del gasóleo A en A Coruña en noviembre de 2026. Cámbialos por los tuyos.</p>}
+  </fieldset>
+  <div class="resultado" aria-live="polite">
+    <div style="font-weight:700;color:var(--suave);font-size:15px">Te ahorrarías al año</div>
+    <div class="grande"><span data-o="ahorro">1.240</span><small>€</small></div>
+    <div class="comp">
+      <div class="barra e"><span>Eléctrico</span><span class="b"><i></i></span><strong data-o="gE">–</strong></div>
+      <div class="barra c"><span>Combustión</span><span class="b"><i></i></span><strong data-o="gC">–</strong></div>
+    </div>
+    <div class="cinco">
+      <div>Al mes<b data-o="mes">–</b></div>
+      <div>En 5 años<b data-o="cinco">–</b></div>
+      <div>Eléctrico<b data-o="kmE">–</b></div>
+      <div>Combustión<b data-o="kmC">–</b></div>
+    </div>
+    <p class="nota" style="margin-top:16px">Estimación de gasto en energía. No incluye mantenimiento, seguro, impuestos ni ayudas.</p>
+  </div>
+</form>

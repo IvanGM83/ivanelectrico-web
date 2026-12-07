@@ -1,0 +1,15 @@
+---
+interface Props { titulo: string; videos: { id: string; title: string }[]; cortos?: boolean; }
+const { titulo, videos, cortos = false } = Astro.props;
+---
+<div data-rail>
+  <div class="rail-cab"><h3>{titulo}</h3><div class="flechas"><button type="button" data-dir="-1" aria-label="Anteriores">‹</button><button type="button" data-dir="1" aria-label="Siguientes">›</button></div></div>
+  <div class:list={['rail', { cortos }]}>
+    {videos.map((v) => (
+      <a href={cortos ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`} rel="noopener">
+        <img src={`https://i.ytimg.com/vi/${v.id}/${cortos ? 'hq2' : 'hqdefault'}.jpg`} alt="" loading="lazy" width="480" height="360" />
+        <h3>{v.title.replace(/#shorts/i, '').trim()}</h3>
+      </a>
+    ))}
+  </div>
+</div>

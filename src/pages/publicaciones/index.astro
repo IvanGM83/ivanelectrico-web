@@ -1,17 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CardPub from '../../components/CardPub.astro';
+import Pieza from '../../components/Pieza.astro';
 import { getCollection } from 'astro:content';
 const pubs = (await getCollection('publicaciones')).sort((a, b) => +b.data.fecha - +a.data.fecha);
 const cats = [...new Set(pubs.map((p) => p.data.categoria))];
 ---
 <Base titulo="Publicaciones" descripcion="Todo lo publicado en el canal Iván Eléctrico, explicado por escrito con datos, fuentes y preguntas frecuentes.">
-  <div class="wrap">
-    <section class="hero" style="padding-bottom:10px">
-      <h1 class="display">Publicaciones</h1>
-      <p>Cada vídeo del canal, desarrollado por escrito: los datos, las fuentes y las respuestas a lo que más se pregunta.</p>
-      <p style="display:flex;gap:8px;flex-wrap:wrap">{cats.map((c) => <span class="chip">{c}</span>)}</p>
-    </section>
-    <section><div class="grid">{pubs.map((p) => <CardPub p={p} />)}</div></section>
+  <div class="wrap pag-cab">
+    <h1>Publicaciones</h1>
+    <p class="sub">Cada vídeo del canal, desarrollado por escrito: los datos, las fuentes y las respuestas a lo que más se pregunta.</p>
   </div>
+  <section class="sec wrap" style="padding-top:32px">
+    <div class="filtros" data-filtros="#rejilla" role="group" aria-label="Filtrar por tema" style="margin-bottom:28px">
+      <button type="button" aria-pressed="true">Todo</button>
+      {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+    </div>
+    <div class="edit" id="rejilla">{pubs.map((p, n) => <Pieza p={p} xl={n === 0} />)}</div>
+  </section>
 </Base>

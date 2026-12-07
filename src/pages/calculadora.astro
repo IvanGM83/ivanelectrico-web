@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculadora from '../components/Calculadora.astro';
+import BandaVoltRegist from '../components/BandaVoltRegist.astro';
+---
+<Base titulo="Calculadora de ahorro: coche eléctrico frente a gasolina o diésel" descripcion="Calcula cuánto te ahorrarías al año con un coche eléctrico frente a uno de gasolina o diésel, con tus kilómetros, tu consumo y tus precios.">
+  <div class="wrap pag-cab"><h1>Calculadora</h1><p class="sub">Cuánto gastarías en energía con un eléctrico frente a tu coche de gasolina o diésel, con tus propios números.</p></div>
+  <section class="sec plata" style="margin-top:32px"><div class="wrap"><Calculadora completa /></div></section>
+  <section class="sec wrap"><BandaVoltRegist /></section>
+</Base>

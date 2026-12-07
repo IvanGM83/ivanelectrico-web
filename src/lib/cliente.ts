@@ -1,0 +1,138 @@
+type Item = { t: string; d: string; u: string; k: string; i: string; x: string };
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+let indice: Item[] | null = null;
+let globalListo = false;
+
+async function cargarIndice() {
+  if (!indice) indice = await fetch('/buscar.json').then((r) => r.json()).catch(() => []);
+  return indice!;
+}
+
+function busqueda() {
+  const dlg = document.getElementById('busca') as HTMLDialogElement | null;
+  if (!dlg) return;
+  const input = dlg.querySelector('input')!;
+  const lista = dlg.querySelector('.busca-res')!;
+  let sel = 0;
+  const pintar = async () => {
+    const q = norm(input.value.trim());
+    const todo = await cargarIndice();
+    const palabras = q.split(/\s+/).filter(Boolean);
+    const res = (palabras.length
+      ? todo.map((it) => {
+          const h = norm(`${it.t} ${it.d} ${it.x} ${it.k}`), ti = norm(it.t);
+          if (!palabras.every((p) => h.includes(p))) return null;
+          return { it, s: palabras.reduce((a, p) => a + (ti.includes(p) ? 3 : 1), 0) };
+        }).filter(Boolean).sort((a: any, b: any) => b.s - a.s).map((r: any) => r.it)
+      : todo).slice(0, 8);
+    sel = 0;
+    lista.innerHTML = res.length
+      ? res.map((r, n) => `<li><a href="${r.u}" role="option" aria-selected="${n === 0}"${r.u.startsWith('http') ? ' rel="noopener"' : ''}>${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : '<span></span>'}<span><b>${r.t}</b><small>${r.k}</small></span></a></li>`).join('')
+      : `<li class="busca-vacio">No hay resultados para «${input.value}». Prueba con FSD, ayudas, invierno o Supercharger.</li>`;
+  };
+  const abrir = () => { if (!dlg.open) { dlg.showModal(); input.value = ''; pintar(); input.focus(); } };
+  document.querySelectorAll('[data-abrir-busca]').forEach((b) => b.addEventListener('click', abrir));
+  input.oninput = pintar;
+  input.onkeydown = (e) => {
+    const as = [...lista.querySelectorAll('a')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
+      as.forEach((a, n) => a.setAttribute('aria-selected', String(n === sel)));
+      as[sel]?.scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter' && as[sel]) { e.preventDefault(); as[sel].click(); }
+  };
+  lista.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) dlg.close(); });
+  dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
+  if (!globalListo) {
+    globalListo = true;
+    document.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLElement;
+      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !/INPUT|TEXTAREA/.test(t.tagName))) {
+        e.preventDefault();
+        (document.querySelector('[data-abrir-busca]') as HTMLElement)?.click();
+      }
+    });
+  }
+}
+
+function filtros() {
+  document.querySelectorAll<HTMLElement>('[data-filtros]').forEach((grupo) => {
+    const objetivo = document.querySelector(grupo.dataset.filtros!);
+    if (!objetivo) return;
+    grupo.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      grupo.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const c = b.dataset.cat;
+      const aplicar = () => objetivo.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => el.toggleAttribute('data-oculto', !!c && el.dataset.cat !== c));
+      (document as any).startViewTransition ? (document as any).startViewTransition(aplicar) : aplicar();
+    }));
+  });
+}
+
+function railes() {
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach((cont) => {
+    const rail = cont.querySelector<HTMLElement>('.rail')!;
+    cont.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) => b.addEventListener('click', () =>
+      rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.85, behavior: 'smooth' })));
+  });
+}
+
+function lectura() {
+  const art = document.querySelector<HTMLElement>('[data-lectura]');
+  const barra = document.querySelector<HTMLElement>('.carga-lectura i');
+  if (!art || !barra) return;
+  const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')];
+  const titulos = enlaces.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  const alScroll = () => {
+    const r = art.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight * 0.6)));
+    barra.style.width = p * 100 + '%';
+    let actual = 0;
+    titulos.forEach((h, n) => { if (h.getBoundingClientRect().top < 140) actual = n; });
+    enlaces.forEach((a, n) => a.classList.toggle('activo', n === actual));
+  };
+  addEventListener('scroll', alScroll, { passive: true });
+  document.addEventListener('astro:before-swap', () => removeEventListener('scroll', alScroll), { once: true });
+  alScroll();
+  document.querySelector('[data-copiar]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLElement;
+    try { await navigator.clipboard.writeText(location.href); b.setAttribute('aria-label', 'Enlace copiado'); b.style.color = 'var(--menta)'; } catch {}
+  });
+}
+
+const eur = (n: number, d = 0) => {
+  const [e, f] = Math.abs(n).toFixed(d).split('.');
+  return (n < 0 ? '−' : '') + e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (f ? ',' + f : '');
+};
+
+function calculadora() {
+  const f = document.querySelector<HTMLFormElement>('[data-calc]');
+  if (!f) return;
+  const v = (n: string) => Number((f.elements.namedItem(n) as HTMLInputElement).value.replace(',', '.')) || 0;
+  const set = (sel: string, txt: string) => f.querySelectorAll(sel).forEach((el) => (el.textContent = txt));
+  const calc = () => {
+    const km = v('km'), ce = v('consumoE'), pe = v('precioE'), cc = v('consumoC'), pc = v('precioC');
+    const rango = f.querySelector<HTMLInputElement>('input[name=km]')!;
+    f.querySelector<HTMLElement>('.carretera')!.style.setProperty('--p', ((km - +rango.min) / (+rango.max - +rango.min)) * 100 + '%');
+    const gE = (km * ce / 100) * pe, gC = (km * cc / 100) * pc, ah = gC - gE;
+    set('[data-o=km]', eur(km) + ' km');
+    set('[data-o=ahorro]', eur(Math.max(0, ah)));
+    set('[data-o=gE]', eur(gE) + ' €');
+    set('[data-o=gC]', eur(gC) + ' €');
+    set('[data-o=kmE]', eur(km ? gE / km * 100 : 0, 1) + ' c€/km');
+    set('[data-o=kmC]', eur(km ? gC / km * 100 : 0, 1) + ' c€/km');
+    set('[data-o=cinco]', eur(Math.max(0, ah) * 5) + ' €');
+    set('[data-o=mes]', eur(Math.max(0, ah) / 12) + ' €');
+    const max = Math.max(gE, gC, 1);
+    f.querySelector<HTMLElement>('.barra.e i')!.style.width = (gE / max) * 100 + '%';
+    f.querySelector<HTMLElement>('.barra.c i')!.style.width = (gC / max) * 100 + '%';
+  };
+  f.addEventListener('input', calc);
+  calc();
+}
+
+export function initGlobal() {
+  document.addEventListener('astro:page-load', () => {
+    busqueda(); filtros(); railes(); lectura(); calculadora();
+  });
+}

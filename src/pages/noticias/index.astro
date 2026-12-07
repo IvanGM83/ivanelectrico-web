@@ -3,13 +3,17 @@ import Base from '../../layouts/Base.astro';
 import ItemNoticia from '../../components/ItemNoticia.astro';
 import { getCollection } from 'astro:content';
 const nots = (await getCollection('noticias')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const cats = [...new Set(nots.map((n) => n.data.categoria))];
 ---
 <Base titulo="Noticias" descripcion="Noticias de Tesla, ayudas, recarga y conducción autónoma en España y Europa, con fuentes enlazadas.">
-  <div class="wrap">
-    <section class="hero" style="padding-bottom:10px">
-      <h1 class="display">Noticias</h1>
-      <p>Tesla, ayudas, recarga y conducción autónoma en España y Europa. Breves, fechadas y con la fuente enlazada.</p>
-    </section>
-    <section>{nots.length ? <div class="lista-noticias">{nots.map((n) => <ItemNoticia n={n} />)}</div> : <p class="vacio">Aún no hay noticias publicadas.</p>}</section>
+  <div class="wrap pag-cab">
+    <h1>Noticias</h1>
+    <p class="sub">Tesla, ayudas, recarga y conducción autónoma en España y Europa. Una al día, fechada y con sus fuentes.</p>
   </div>
+  <section class="sec wrap" style="padding-top:32px">
+    {cats.length > 1 && <div class="filtros" data-filtros="#lista" role="group" aria-label="Filtrar por tema" style="margin-bottom:28px">
+      <button type="button" aria-pressed="true">Todo</button>{cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
+    </div>}
+    {nots.length ? <div class="noticias" id="lista">{nots.map((n) => <ItemNoticia n={n} />)}</div> : <p class="vacio">Todavía no hay noticias. La primera llega mañana a primera hora.</p>}
+  </section>
 </Base>

@@ -1,60 +1,62 @@
 ---
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
-import CardPub from '../../components/CardPub.astro';
+import Pieza from '../../components/Pieza.astro';
+import Lateral from '../../components/Lateral.astro';
 import BandaVoltRegist from '../../components/BandaVoltRegist.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
+import { minutos } from '../../lib/contenido';
 export async function getStaticPaths() {
   const pubs = await getCollection('publicaciones');
   return pubs.map((p) => ({ params: { slug: p.id }, props: { p, todas: pubs } }));
 }
 const { p, todas } = Astro.props;
-const { Content } = await render(p);
+const { Content, headings } = await render(p);
 const d = p.data;
-const url = new URL(`/publicaciones/${p.id}/`, SITE.url).href;
+const url = `/publicaciones/${p.id}/`;
 const imagen = d.imagen ?? (d.youtube ? `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg` : undefined);
+const min = minutos(p.body);
 const jsonld: object[] = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.resumen,
-  datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(),
-  inLanguage: 'es-ES', mainEntityOfPage: url, image: imagen ? new URL(imagen, SITE.url).href : undefined,
+  datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(), inLanguage: 'es-ES',
+  mainEntityOfPage: new URL(url, SITE.url).href, image: imagen ? new URL(imagen, SITE.url).href : undefined,
   author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
   publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
   citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
 }];
-if (d.youtube) jsonld.push({
-  '@context': 'https://schema.org', '@type': 'VideoObject', name: d.titulo, description: d.resumen,
-  thumbnailUrl: `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg`, uploadDate: d.fecha.toISOString(),
-  embedUrl: `https://www.youtube.com/embed/${d.youtube}`, contentUrl: `https://www.youtube.com/watch?v=${d.youtube}`,
-});
-if (d.faq.length) jsonld.push({
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })),
-});
-const relacionadas = todas.filter((x) => x.id !== p.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
+if (d.youtube) jsonld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: d.titulo, description: d.resumen, thumbnailUrl: `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg`, uploadDate: d.fecha.toISOString(), embedUrl: `https://www.youtube.com/embed/${d.youtube}`, contentUrl: `https://www.youtube.com/watch?v=${d.youtube}` });
+if (d.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) });
+const rel = todas.filter((x) => x.id !== p.id).sort((a, b) => (+(b.data.categoria === d.categoria) - +(a.data.categoria === d.categoria)) || +b.data.fecha - +a.data.fecha).slice(0, 3);
 ---
 <Base titulo={d.titulo} descripcion={d.resumen} imagen={imagen} tipo="article" jsonld={jsonld}>
-  <article class="art">
-    <header>
-      <p><a href="/publicaciones/">← Publicaciones</a></p>
+  <div class="carga-lectura" aria-hidden="true"><i></i></div>
+  <article data-lectura>
+    <header class="wrap art-cab">
+      <nav class="migas" aria-label="Migas de pan"><a href="/publicaciones/">Publicaciones</a><span aria-hidden="true">/</span><span class="cat">{d.categoria}</span></nav>
       <h1>{d.titulo}</h1>
-      <div class="meta">
-        <span class="chip">{d.categoria}</span>
-        {d.datosPropios && <span class="chip amarillo">Datos propios</span>}
+      <p class="entradilla">{d.resumen}</p>
+      <div class="art-meta">
         <time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>
-        {d.actualizado && <span>· Actualizado el {fmtFecha(d.actualizado)}</span>}
+        {d.actualizado && <span>Actualizado el {fmtFecha(d.actualizado)}</span>}
+        <span class="bateria"><span><i style={`width:${Math.min(100, min * 12)}%`}></i></span>{min} min de lectura</span>
+        {d.datosPropios && <span class="propios">Con datos propios</span>}
       </div>
-      <p class="lead">{d.resumen}</p>
     </header>
-    {d.youtube && <YouTube id={d.youtube} titulo={d.titulo} />}
-    {d.claves.length > 0 && <aside class="claves"><h2>En resumen</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
-    <div class="prosa"><Content /></div>
-    {d.faq.length > 0 && <section class="faq"><h2>Preguntas frecuentes</h2>{d.faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}</section>}
-    {d.fuentes.length > 0 && <section><h2 style="font-size:22px">Fuentes</h2><ul class="fuentes">{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ul></section>}
-    <p class="aviso">Los vídeos del canal los presenta PULSE, un copiloto de IA con voz sintética. Información orientativa: en ayudas, impuestos y normativa, confirma siempre en la fuente oficial. {d.youtube && <>¿Te ha servido? <a href={SITE.redes.youtube}>Suscríbete al canal</a>.</>}</p>
+    <div class="wrap">
+      {d.youtube ? <YouTube id={d.youtube} titulo={d.titulo} /> : imagen && <div class="art-media"><img src={imagen} alt="" width="1280" height="720" transition:name={`img-${p.id}`} /></div>}
+      <div class="art-grid">
+        <div class="art-cuerpo">
+          {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
+          <div class="prosa"><Content /></div>
+          {d.faq.length > 0 && <section class="faq"><h2>Preguntas frecuentes</h2>{d.faq.map((f) => <details><summary>{f.p}</summary><p>{f.r}</p></details>)}</section>}
+          {d.fuentes.length > 0 && <section class="fuentes"><h2>Fuentes</h2><ol>{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ol></section>}
+          <p class="aviso">Los vídeos del canal los presenta PULSE, un copiloto de IA con voz sintética. En ayudas, impuestos y normativa, confirma siempre en la fuente oficial.</p>
+        </div>
+        <Lateral titulo={d.titulo} url={url} indice={headings} />
+      </div>
+    </div>
   </article>
-  <div class="wrap">
-    <section><BandaVoltRegist /></section>
-    {relacionadas.length > 0 && <section><div class="sec-head"><h2>Sigue leyendo</h2></div><div class="grid">{relacionadas.map((r) => <CardPub p={r} />)}</div></section>}
-  </div>
+  <section class="sec wrap" aria-labelledby="t-sigue"><div class="sec-cab"><h2 class="t-sec" id="t-sigue">Sigue leyendo</h2></div><div class="edit">{rel.map((r) => <Pieza p={r} />)}</div></section>
+  <section class="sec wrap" style="padding-top:0" aria-label="VoltRegist"><BandaVoltRegist /></section>
 </Base>

@@ -3,20 +3,21 @@ interface Props { id: string; titulo: string; }
 const { id, titulo } = Astro.props;
 ---
 <div class="yt">
-  <button type="button" aria-label={`Reproducir: ${titulo}`} data-yt={id}>
-    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
-    <span></span>
+  <button type="button" aria-label={`Reproducir el vídeo: ${titulo}`} data-yt={id}>
+    <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'`} alt="" loading="lazy" width="1280" height="720" />
+    <span>Ver el vídeo</span>
   </button>
 </div>
 <script>
-  document.querySelectorAll<HTMLButtonElement>('button[data-yt]').forEach((b) =>
-    b.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
-      f.title = b.getAttribute('aria-label') ?? 'Vídeo';
-      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen = true;
-      b.replaceWith(f);
-    }, { once: true })
-  );
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('button[data-yt]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+        f.title = b.getAttribute('aria-label') ?? 'Vídeo';
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      }, { once: true }));
+  });
 </script>

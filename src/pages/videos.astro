@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import CardVideo from '../components/CardVideo.astro';
+import Rail from '../components/Rail.astro';
 import { videos } from '../lib/youtube';
 import { SITE } from '../lib/site';
 const { largos, shorts } = await videos();
 ---
 <Base titulo="Vídeos" descripcion="Todos los vídeos del canal Iván Eléctrico en YouTube: Tesla, FSD, costes reales, ayudas y movilidad eléctrica en España.">
-  <div class="wrap">
-    <section class="hero" style="padding-bottom:10px">
-      <h1 class="display">Vídeos</h1>
-      <p>Lo último del canal de YouTube. <a href={SITE.redes.youtube}>Suscríbete</a> para no perderte nada.</p>
-    </section>
-    <section><h2>Vídeos</h2><div class="grid v">{largos.map((v) => <CardVideo v={v} />)}</div></section>
-    {shorts.length > 0 && <section><h2>Shorts</h2><div class="grid v">{shorts.map((v) => <CardVideo v={v} />)}</div></section>}
+  <div class="wrap pag-cab">
+    <h1>Vídeos</h1>
+    <p class="sub">Todo el canal de YouTube en un sitio. <a class="enlace" href={SITE.redes.youtube} rel="noopener">Suscríbete</a> para ver los nuevos el primer día.</p>
   </div>
+  <section class="sec wrap" style="padding-top:32px">
+    <Rail titulo="Lo más reciente" videos={largos.slice(0, 10)} />
+    {shorts.length > 0 && <div style="margin-top:48px"><Rail titulo="Shorts" videos={shorts} cortos /></div>}
+    {largos.length > 10 && <div style="margin-top:48px"><Rail titulo="Archivo del canal" videos={largos.slice(10)} /></div>}
+  </section>
 </Base>
