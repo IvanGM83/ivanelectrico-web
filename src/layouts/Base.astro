@@ -47,9 +47,8 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
   <meta property="article:publisher" content={SITE.redes.youtube} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Ivan_Electrico" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400..800&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://i.ytimg.com" />
   <script type="application/ld+json" set:html={JSON.stringify(grafo(organizacion, persona, sitio))} />
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}

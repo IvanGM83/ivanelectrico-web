@@ -3,7 +3,7 @@ interface Props { src: string; alt?: string; width: number; height: number; size
 const { src, alt = '', width, height, sizes = '(max-width: 700px) 100vw, 640px', loading = 'lazy', prioridad = false, nombre } = Astro.props;
 const local = /^\/img\/.+\.jpe?g$/i.test(src);
 const base = src.replace(/\.jpe?g$/i, '');
-const set = (ext: string) => `${base}-640.${ext} 640w, ${base}-1280.${ext} 1280w`;
+const set = (ext: string) => `${base}-480.${ext} 480w, ${base}-800.${ext} 800w, ${base}-1280.${ext} 1280w`;
 ---
 {local ? (
   <picture>

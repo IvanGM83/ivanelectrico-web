@@ -16,6 +16,7 @@ for (const col of ['publicaciones', 'noticias', 'guias']) {
 const ultima = Object.values(fechas).sort().at(-1);
 
 export default defineConfig({
+  build: { inlineStylesheets: 'always' },
   site: 'https://ivanelectrico.com',
   trailingSlash: 'ignore',
   build: { format: 'directory' },

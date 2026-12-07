@@ -4,7 +4,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const raiz = 'public/img';
-const anchos = [640, 1280];
+const anchos = [480, 800, 1280];
 let hechas = 0;
 function recorrer(dir) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
