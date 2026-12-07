@@ -6,6 +6,7 @@ on:
     inputs:
       dry_run: { description: 'Solo generar, sin enviar', type: boolean, default: true }
       forzar: { description: 'Enviar aunque hoy no toque', type: boolean, default: false }
+      prueba: { description: 'Envío de prueba (no cuenta como resumen)', type: boolean, default: false }
 jobs:
   enviar:
     runs-on: ubuntu-latest
@@ -18,6 +19,7 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           FORZAR: ${{ inputs.forzar && '1' || '0' }}
+          PRUEBA: ${{ inputs.prueba && '1' || '0' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: resumen, path: dist-boletin/resumen.html, if-no-files-found: ignore }

@@ -35,8 +35,8 @@ async function brevo(ruta, opts = {}) {
 let desde = new Date(ahora - 7 * 864e5);
 if (KEY) {
   try {
-    const c = await brevo('/emailCampaigns?status=sent&limit=1&sort=desc');
-    const ult = c.campaigns?.[0]?.sentDate;
+    const c = await brevo('/emailCampaigns?status=sent&limit=20&sort=desc');
+    const ult = c.campaigns?.find((x) => x.name?.startsWith('Resumen'))?.sentDate;
     if (ult) desde = new Date(ult);
   } catch (e) { console.warn('No se pudo leer la última campaña:', e.message); }
 }
@@ -121,7 +121,7 @@ if (DRY || !KEY) { console.log('DRY_RUN: no se envía.'); process.exit(0); }
 
 const hoy = madrid.toISOString().slice(0, 10);
 const camp = await brevo('/emailCampaigns', { method: 'POST', body: JSON.stringify({
-  name: `Resumen ${hoy} (${nombreDia})`, subject: asunto, previewText: previa, sender: REMITENTE, replyTo: RESPONDER,
+  name: `${process.env.PRUEBA === '1' ? 'Prueba' : 'Resumen'} ${hoy} (${nombreDia})`, subject: (process.env.PRUEBA === '1' ? '[Prueba] ' : '') + asunto, previewText: previa, sender: REMITENTE, replyTo: RESPONDER,
   htmlContent: html.replace('{{ mirror }}', ''), recipients: { listIds: [LISTA] }, tag: `resumen-${nombreDia}`,
 }) });
 await brevo(`/emailCampaigns/${camp.id}/sendNow`, { method: 'POST' });
