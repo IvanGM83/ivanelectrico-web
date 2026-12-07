@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
+import { persona } from '../lib/schema';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { ...persona }, url: new URL('/sobre/', SITE.url).href, inLanguage: 'es-ES' }];
 ---
-<Base titulo="Sobre Iván Eléctrico" descripcion="Quién hay detrás de Iván Eléctrico, quién es PULSE y cómo se verifican los datos que publicamos.">
+<Base jsonld={jsonld} titulo="Sobre Iván Eléctrico" descripcion="Quién hay detrás de Iván Eléctrico, quién es PULSE y cómo se verifican los datos que publicamos.">
   <article class="wrap art-cab" style="max-width:860px">
     <header><h1>Sobre Iván Eléctrico</h1>
       <p class="entradilla">Un conductor de Tesla en Galicia que apunta cada carga y quiere que hablar de coches eléctricos en España sea hablar con datos.</p></header>

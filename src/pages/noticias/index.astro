@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import ItemNoticia from '../../components/ItemNoticia.astro';
 import { getCollection } from 'astro:content';
 const nots = (await getCollection('noticias')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Noticias de Iván Eléctrico', url: 'https://ivanelectrico.com/noticias/', inLanguage: 'es-ES', mainEntity: { '@type': 'ItemList', itemListElement: nots.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://ivanelectrico.com/noticias/${x.id}/`, name: x.data.titulo })) } }];
 const cats = [...new Set(nots.map((n) => n.data.categoria))];
 ---
-<Base titulo="Noticias" descripcion="Noticias de Tesla, ayudas, recarga y conducción autónoma en España y Europa, con fuentes enlazadas.">
+<Base jsonld={jsonld} titulo="Noticias" descripcion="Noticias de Tesla, ayudas, recarga y conducción autónoma en España y Europa, con fuentes enlazadas.">
   <div class="wrap pag-cab">
     <h1>Noticias</h1>
     <p class="sub">Tesla, ayudas, recarga y conducción autónoma en España y Europa. Una al día, fechada y con sus fuentes.</p>

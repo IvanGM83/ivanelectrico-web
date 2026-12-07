@@ -1,9 +1,31 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Fecha real de cada pieza para <lastmod> del sitemap.
+const fechas = {};
+for (const col of ['publicaciones', 'noticias']) {
+  const dir = `./src/content/${col}`;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.md'))) {
+    const fm = fs.readFileSync(path.join(dir, f), 'utf8').split('---')[1] ?? '';
+    const v = (k) => fm.match(new RegExp(`^${k}:\\s*(\\S+)`, 'm'))?.[1];
+    fechas[`/${col}/${f.replace(/\.md$/, '')}/`] = v('actualizado') ?? v('fecha');
+  }
+}
+const ultima = Object.values(fechas).sort().at(-1);
 
 export default defineConfig({
   site: 'https://ivanelectrico.com',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
   build: { format: 'directory' },
+  integrations: [sitemap({
+    filter: (p) => !p.includes('/404'),
+    serialize(item) {
+      const ruta = new URL(item.url).pathname;
+      const f = fechas[ruta] ?? (['/', '/noticias/', '/publicaciones/', '/videos/'].includes(ruta) ? ultima : undefined);
+      if (f) item.lastmod = new Date(f).toISOString();
+      return item;
+    },
+  })],
 });

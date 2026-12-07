@@ -64,6 +64,20 @@ git add -A && git commit -m "Noticia: <titular>" && git push origin main
 
 Cloudflare Pages publica solo en 1-3 minutos. Comprueba que `https://ivanelectrico.com/noticias/<slug>/` responde 200 y muestra la portada.
 
+Después avisa a los buscadores (Bing y los asistentes que tiran de Bing):
+
+```bash
+scripts/indexnow.sh https://ivanelectrico.com/noticias/<slug>/ https://ivanelectrico.com/noticias/ https://ivanelectrico.com/
+```
+
+## SEO y GEO de cada noticia
+
+- Titular con la entidad y la palabra clave al principio, como lo escribiría alguien en Google o le preguntaría a una IA.
+- La primera frase del cuerpo responde sola a la pregunta principal (qué, quién, cuándo, cifra clave): es la frase que citan los asistentes.
+- `claves` con 3-5 datos autocontenidos, cada uno con su cifra y fecha.
+- Subtítulos `##` en forma de pregunta cuando encaje («¿Qué cambia para ti?»).
+- Enlaza al menos una pieza relacionada de la web y cita la fuente primaria.
+
 ## 6. Informe final
 
 Titular, enlace publicado, por qué se eligió (señales de viralidad) y fuentes. Si no se publicó, el motivo.

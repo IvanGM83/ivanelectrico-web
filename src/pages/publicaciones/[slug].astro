@@ -7,6 +7,7 @@ import BandaVoltRegist from '../../components/BandaVoltRegist.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
 import { minutos } from '../../lib/contenido';
+import { migas, autor, editor } from '../../lib/schema';
 export async function getStaticPaths() {
   const pubs = await getCollection('publicaciones');
   return pubs.map((p) => ({ params: { slug: p.id }, props: { p, todas: pubs } }));
@@ -21,15 +22,17 @@ const jsonld: object[] = [{
   '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.resumen,
   datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(), inLanguage: 'es-ES',
   mainEntityOfPage: new URL(url, SITE.url).href, image: imagen ? new URL(imagen, SITE.url).href : undefined,
-  author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
-  publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
+  author: autor, publisher: editor, isAccessibleForFree: true, articleSection: d.categoria,
+  keywords: d.etiquetas.join(', '), wordCount: (p.body ?? '').split(/\s+/).length,
+  about: d.etiquetas.map((e) => ({ '@type': 'Thing', name: e })),
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.entradilla', '.claves'] },
   citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
-}];
+}, { '@context': 'https://schema.org', ...migas([['Inicio', '/'], ['Publicaciones', '/publicaciones/'], [d.titulo, url]]) }];
 if (d.youtube) jsonld.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: d.titulo, description: d.resumen, thumbnailUrl: `https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg`, uploadDate: d.fecha.toISOString(), embedUrl: `https://www.youtube.com/embed/${d.youtube}`, contentUrl: `https://www.youtube.com/watch?v=${d.youtube}` });
 if (d.faq.length) jsonld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) });
 const rel = todas.filter((x) => x.id !== p.id).sort((a, b) => (+(b.data.categoria === d.categoria) - +(a.data.categoria === d.categoria)) || +b.data.fecha - +a.data.fecha).slice(0, 3);
 ---
-<Base titulo={d.titulo} descripcion={d.resumen} imagen={imagen} tipo="article" jsonld={jsonld}>
+<Base titulo={d.titulo} descripcion={d.resumen} imagen={imagen} tipo="article" jsonld={jsonld} publicado={d.fecha} modificado={d.actualizado} seccion={d.categoria} etiquetas={d.etiquetas} markdown={`/publicaciones/${p.id}.md`}>
   <div class="carga-lectura" aria-hidden="true"><i></i></div>
   <article data-lectura>
     <header class="wrap art-cab">

@@ -6,6 +6,7 @@ import Lateral from '../../components/Lateral.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
 import { minutos } from '../../lib/contenido';
+import { migas, autor, editor } from '../../lib/schema';
 import { I } from '../../lib/iconos';
 export async function getStaticPaths() {
   const ns = await getCollection('noticias');
@@ -20,13 +21,14 @@ const jsonld = [{
   '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.titulo, description: d.resumen,
   datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(), inLanguage: 'es-ES',
   mainEntityOfPage: new URL(url, SITE.url).href, image: d.imagen ? new URL(d.imagen, SITE.url).href : undefined,
-  author: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
-  publisher: { '@type': 'Organization', name: SITE.nombre, logo: { '@type': 'ImageObject', url: new URL('/brand/avatar.png', SITE.url).href } },
+  author: autor, publisher: editor, isAccessibleForFree: true, articleSection: d.categoria,
+  wordCount: (n.body ?? '').split(/\s+/).length,
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.entradilla', '.claves'] },
   citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
-}];
+}, { '@context': 'https://schema.org', ...migas([['Inicio', '/'], ['Noticias', '/noticias/'], [d.titulo, url]]) }];
 const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
 ---
-<Base titulo={d.titulo} descripcion={d.resumen} imagen={d.imagen} tipo="article" jsonld={jsonld}>
+<Base titulo={d.titulo} descripcion={d.resumen} imagen={d.imagen} tipo="article" jsonld={jsonld} publicado={d.fecha} modificado={d.actualizado} seccion={d.categoria} markdown={`/noticias/${n.id}.md`}>
   <div class="carga-lectura" aria-hidden="true"><i></i></div>
   <article data-lectura>
     <header class="wrap art-cab">

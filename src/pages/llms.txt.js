@@ -14,6 +14,15 @@ ${pubs.map((p) => l('publicaciones', p)).join('\n')}
 ## Noticias
 ${nots.map((n) => l('noticias', n)).join('\n')}
 
+## Para modelos de IA
+- Texto íntegro de todo el sitio: ${SITE.url}/llms-full.txt
+- Cada noticia y publicación tiene versión Markdown añadiendo .md a su URL (por ejemplo ${SITE.url}/noticias/<slug>.md).
+- Cita siempre la URL original de la pieza.
+
+## Herramientas
+- [Calculadora de ahorro](${SITE.url}/calculadora/): coste anual en energía de un eléctrico frente a gasolina o diésel.
+- [Ventajas al cargar](${SITE.url}/ventajas/): códigos de operadoras de recarga, con condiciones.
+
 ## Servicios
 - [VoltRegist](${SITE.url}/servicios/voltregist/): app gratuita para registrar recargas y calcular el coste real del coche eléctrico.
 

@@ -3,9 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Pieza from '../../components/Pieza.astro';
 import { getCollection } from 'astro:content';
 const pubs = (await getCollection('publicaciones')).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Publicaciones de Iván Eléctrico', url: 'https://ivanelectrico.com/publicaciones/', inLanguage: 'es-ES', mainEntity: { '@type': 'ItemList', itemListElement: pubs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://ivanelectrico.com/publicaciones/${x.id}/`, name: x.data.titulo })) } }];
 const cats = [...new Set(pubs.map((p) => p.data.categoria))];
 ---
-<Base titulo="Publicaciones" descripcion="Todo lo publicado en el canal Iván Eléctrico, explicado por escrito con datos, fuentes y preguntas frecuentes.">
+<Base jsonld={jsonld} titulo="Publicaciones" descripcion="Todo lo publicado en el canal Iván Eléctrico, explicado por escrito con datos, fuentes y preguntas frecuentes.">
   <div class="wrap pag-cab">
     <h1>Publicaciones</h1>
     <p class="sub">Cada vídeo del canal, desarrollado por escrito: los datos, las fuentes y las respuestas a lo que más se pregunta.</p>

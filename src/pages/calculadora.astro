@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Calculadora from '../components/Calculadora.astro';
 import BandaVoltRegist from '../components/BandaVoltRegist.astro';
 import { I } from '../lib/iconos';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Calculadora de ahorro del coche eléctrico', url: 'https://ivanelectrico.com/calculadora/', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Cualquiera (web)', inLanguage: 'es-ES', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': 'https://ivanelectrico.com/#organizacion' }, description: 'Calcula el gasto anual en energía de un coche eléctrico frente a uno de gasolina o diésel con tus kilómetros, consumos y precios.' }];
 ---
-<Base titulo="Calculadora de ahorro: coche eléctrico frente a gasolina o diésel" descripcion="Calcula cuánto te ahorrarías al año con un coche eléctrico frente a uno de gasolina o diésel, con tus kilómetros, tu consumo y tus precios.">
+<Base jsonld={jsonld} titulo="Calculadora de ahorro: coche eléctrico frente a gasolina o diésel" descripcion="Calcula cuánto te ahorrarías al año con un coche eléctrico frente a uno de gasolina o diésel, con tus kilómetros, tu consumo y tus precios.">
   <div class="wrap pag-cab"><h1>Calculadora</h1><p class="sub">Cuánto gastarías en energía con un eléctrico frente a tu coche de gasolina o diésel, con tus propios números.</p></div>
   <section class="sec plata" style="margin-top:32px"><div class="wrap"><Calculadora completa /></div></section>
   <div class="wrap"><a class="pista" href="/ventajas/"><Fragment set:html={I.rayo} /><span>¿Quieres bajar aún más el precio por kWh? Mira las <span class="enlace">ventajas de operadoras de recarga</span> que usamos.</span></a></div>

@@ -3,16 +3,15 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../lib/site';
 import { I } from '../lib/iconos';
-interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; }
-const { titulo, descripcion = SITE.descripcion, imagen = '/brand/avatar.png', tipo = 'website', jsonld = [] } = Astro.props;
+import { organizacion, persona, sitio, grafo } from '../lib/schema';
+interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; publicado?: Date; modificado?: Date; seccion?: string; etiquetas?: string[]; markdown?: string; }
+const { titulo, descripcion = SITE.descripcion, imagen = '/img/og-default.jpg', tipo = 'website', jsonld = [], publicado, modificado, seccion, etiquetas = [], markdown } = Astro.props;
 const t = titulo ? `${titulo} | ${SITE.nombre}` : `${SITE.nombre}: Tesla y coche eléctrico en España, con datos reales`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const img = new URL(imagen, SITE.url).href;
 const ruta = Astro.url.pathname;
 const nav: [string, string][] = [['/noticias/', 'Noticias'], ['/publicaciones/', 'Publicaciones'], ['/videos/', 'Vídeos'], ['/calculadora/', 'Calculadora'], ['/ventajas/', 'Ventajas'], ['/servicios/voltregist/', 'VoltRegist']];
 const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 'page' : undefined;
-const org = { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.nombre, url: SITE.url, logo: new URL('/brand/avatar.png', SITE.url).href, email: SITE.email, sameAs: Object.values(SITE.redes) };
-const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.nombre, url: SITE.url, inLanguage: 'es-ES' };
 ---
 <!doctype html>
 <html lang="es-ES">
@@ -22,6 +21,13 @@ const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.n
   <title>{t}</title>
   <meta name="description" content={descripcion} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="es-ES" href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={canonical} />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="author" content="Iván Eléctrico" />
+  <meta name="msvalidate.01" content="6DE802FA877CE9E307FF1E0FC3E44839" />
+  {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Versión en Markdown" />}
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
   <meta name="theme-color" content="#0E1F23" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -33,13 +39,20 @@ const web = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.n
   <meta property="og:description" content={descripcion} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={img} />
+  <meta property="og:image:alt" content={titulo ?? SITE.nombre} />
+  {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+  {(modificado ?? publicado) && <meta property="article:modified_time" content={(modificado ?? publicado)!.toISOString()} />}
+  {seccion && <meta property="article:section" content={seccion} />}
+  {etiquetas.map((e) => <meta property="article:tag" content={e} />)}
+  <meta property="article:publisher" content={SITE.redes.youtube} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Ivan_Electrico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400..800&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://i.ytimg.com" />
-  {[org, web, ...jsonld].map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <script type="application/ld+json" set:html={JSON.stringify(grafo(organizacion, persona, sitio))} />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   <ClientRouter />
 </head>
 <body>
