@@ -20,7 +20,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [sitemap({
-    filter: (p) => !p.includes('/404'),
+    filter: (p) => !p.includes('/404') && !p.includes('/newsletter/confirmado'),
     serialize(item) {
       const ruta = new URL(item.url).pathname;
       const f = fechas[ruta] ?? (['/', '/noticias/', '/publicaciones/', '/videos/', '/guias/', '/guias/superchargers-espana/'].includes(ruta) ? ultima : undefined);

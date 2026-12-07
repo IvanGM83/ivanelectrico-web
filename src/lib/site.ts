@@ -1,6 +1,6 @@
 export const SITE = {
   // URL del formulario de Brevo (sibforms). Vacía = el bloque muestra el canal de YouTube en su lugar.
-  newsletter: '',
+  newsletter: 'https://5d7849bf.sibforms.com/v2/serve/MUIFAFLqtPzgISOC5Q8xABQHeFa9S99mD3rQbKT1Xu8ePQ72j80RG3aQVLv9q_wUS1h9a4Ik4Ku_IvKjfLcnPjV9z3ABO-hd_FjogLJHrN8cgHeRoQwP5YTuVD54vK4SsAaABRkGhGO-yZEw_SKguhu9qkIdVsLGq1TxSENMtxlpnQXHl9zieV4C7k805oA5UoeJDZIU6F-SlhG1WQ==',
   nombre: 'Iván Eléctrico',
   url: 'https://ivanelectrico.com',
   descripcion: 'Tesla y coche eléctrico en España con datos reales: experiencias, consejos, ayudas y noticias de movilidad eléctrica y conducción autónoma.',

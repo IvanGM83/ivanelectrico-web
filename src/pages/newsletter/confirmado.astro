@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+---
+<Base titulo="Suscripción confirmada" descripcion="Ya estás suscrito al boletín de Iván Eléctrico.">
+  <div class="wrap pag-cab"><h1>Confirmado</h1><p class="sub">Ya estás dentro. El primer resumen te llegará en el próximo envío.</p></div>
+  <section class="sec wrap" style="padding-top:32px">
+    <div class="guias">
+      <a class="guia" href="/guias/"><span class="act">Para empezar</span><h2>Guías al día: FSD, ayudas, coste de carga y Superchargers</h2></a>
+      <a class="guia" href="/calculadora/"><span class="act">Herramienta</span><h2>Calcula cuánto ahorras con un eléctrico</h2></a>
+      <a class="guia" href={SITE.redes.youtube} rel="noopener"><span class="act">Canal</span><h2>Vídeos en YouTube</h2></a>
+    </div>
+  </section>
+</Base>
