@@ -122,7 +122,7 @@ if (DRY || !KEY) { console.log('DRY_RUN: no se envía.'); process.exit(0); }
 const hoy = madrid.toISOString().slice(0, 10);
 const camp = await brevo('/emailCampaigns', { method: 'POST', body: JSON.stringify({
   name: `${process.env.PRUEBA === '1' ? 'Prueba' : 'Resumen'} ${hoy} (${nombreDia})`, subject: (process.env.PRUEBA === '1' ? '[Prueba] ' : '') + asunto, previewText: previa, sender: REMITENTE, replyTo: RESPONDER,
-  htmlContent: html.replace('{{ mirror }}', ''), recipients: { listIds: [LISTA] }, tag: `resumen-${nombreDia}`,
+  htmlContent: html.replace('{{ mirror }}', ''), recipients: { listIds: [LISTA] },
 }) });
 await brevo(`/emailCampaigns/${camp.id}/sendNow`, { method: 'POST' });
 console.log('Enviada la campaña', camp.id);
