@@ -21,7 +21,7 @@ for (const p of trabajos) {
   for (const w of anchos) {
     for (const [ext, opts] of [['avif', { quality: 50, effort: 4 }], ['webp', { quality: 72 }]]) {
       const out = `${base}-${w}.${ext}`;
-      if (fs.existsSync(out) && fs.statSync(out).mtimeMs >= orig) continue;
+      if (fs.existsSync(out)) continue;
       await sharp(p).resize({ width: w, withoutEnlargement: true })[ext](opts).toFile(out);
       hechas++;
     }
