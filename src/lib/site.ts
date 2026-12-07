@@ -1,4 +1,6 @@
 export const SITE = {
+  // URL del formulario de Brevo (sibforms). Vacía = el bloque muestra el canal de YouTube en su lugar.
+  newsletter: '',
   nombre: 'Iván Eléctrico',
   url: 'https://ivanelectrico.com',
   descripcion: 'Tesla y coche eléctrico en España con datos reales: experiencias, consejos, ayudas y noticias de movilidad eléctrica y conducción autónoma.',

@@ -1,0 +1,27 @@
+---
+import { SITE } from '../lib/site';
+interface Props { variante?: 'banda' | 'pagina' }
+const { variante = 'banda' } = Astro.props;
+const activo = Boolean(SITE.newsletter);
+---
+{(activo || variante === 'pagina') && <section class={`boletin boletin-${variante}`} aria-labelledby={`bol-${variante}`}>
+  <div class="boletin-txt">
+    <h2 id={`bol-${variante}`}>Lo importante, en tu correo</h2>
+    <p>Un resumen semanal con las noticias del coche eléctrico en España, los vídeos nuevos y lo que cambia en ayudas, FSD y recarga. Sin publicidad y te das de baja con un clic.</p>
+  </div>
+  {activo ? (
+    <form class="boletin-form" method="POST" action={SITE.newsletter} data-boletin>
+      <label class="vh" for={`em-${variante}`}>Tu correo electrónico</label>
+      <div class="boletin-fila">
+        <input id={`em-${variante}`} type="email" name="EMAIL" required autocomplete="email" placeholder="tu@correo.com" />
+        <button class="btn btn-p" type="submit">Suscribirme</button>
+      </div>
+      <label class="boletin-ok"><input type="checkbox" name="OPT_IN" value="1" required /><span>Acepto recibir el boletín y la <a href="/privacidad/">política de privacidad</a>.</span></label>
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true" />
+      <input type="hidden" name="locale" value="es" />
+      <p class="boletin-estado" role="status" aria-live="polite"></p>
+    </form>
+  ) : (
+    <div class="boletin-form"><p>Las altas se abren en unos días. Mientras tanto, <a href={SITE.redes.youtube} rel="noopener">suscríbete en YouTube</a>.</p></div>
+  )}
+</section>}

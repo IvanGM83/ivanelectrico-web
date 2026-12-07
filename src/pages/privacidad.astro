@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base titulo="Política de privacidad" descripcion="Qué datos trata ivanelectrico.com, para qué y cómo ejercer tus derechos.">
+  <div class="wrap pag-cab"><h1>Política de privacidad</h1><p class="sub">Última actualización: 7 de diciembre de 2026.</p></div>
+  <div class="wrap"><div class="prosa" style="max-width:72ch;padding-bottom:64px">
+    <h2>Quién es el responsable</h2>
+    <p>Iván Eléctrico, editor de ivanelectrico.com. Contacto: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <h2>Qué datos tratamos y para qué</h2>
+    <p><strong>Boletín por correo.</strong> Si te suscribes, guardamos tu dirección de correo para enviarte el boletín. La base legal es tu consentimiento, que confirmas dos veces: al marcar la casilla y al pulsar el enlace del correo de confirmación. Puedes retirarlo en cualquier momento con el enlace de baja de cada correo.</p>
+    <p><strong>Estadísticas de visitas.</strong> Usamos Cloudflare Web Analytics, que mide visitas de forma agregada, sin cookies y sin identificarte.</p>
+    <p>No usamos cookies publicitarias ni vendemos ni cedemos tus datos.</p>
+    <h2>Quién más los trata</h2>
+    <p>Brevo (Sendinblue SAS, Francia) gestiona el envío del boletín por cuenta nuestra, con los datos alojados en la Unión Europea. Cloudflare presta el alojamiento y las estadísticas de la web.</p>
+    <h2>Cuánto tiempo</h2>
+    <p>Tu correo se conserva mientras sigas suscrito. Al darte de baja se deja de usar y se elimina de la lista.</p>
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Si crees que no se han respetado, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+    <h2>Enlaces de recomendación</h2>
+    <p>Algunos enlaces de la sección Ventajas son códigos de invitación: si los usas, tú y nosotros podemos recibir un beneficio de la marca. No implica ningún coste para ti.</p>
+  </div></div>
+</Base>

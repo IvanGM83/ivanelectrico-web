@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+---
+<Base titulo="Boletín de Iván Eléctrico" descripcion="Un resumen semanal por correo con las noticias del coche eléctrico en España, los vídeos nuevos y los cambios en ayudas, FSD y recarga.">
+  <div class="wrap pag-cab"><h1>Boletín</h1><p class="sub">Para no perderte lo que cambia, sin tener que entrar cada día.</p></div>
+  <section class="sec wrap" style="padding-top:32px">
+    <Newsletter variante="pagina" />
+    <div class="prosa" style="max-width:72ch;margin-top:40px">
+      <h2>Qué recibes</h2>
+      <ul>
+        <li>Las noticias de la semana sobre coche eléctrico y Tesla en España, con su fuente.</li>
+        <li>Los vídeos nuevos del canal.</li>
+        <li>Los cambios en las <a href="/guias/">guías</a>: FSD, ayudas, coste de carga y Superchargers.</li>
+      </ul>
+      <p>Al suscribirte recibirás un correo para confirmar tu dirección. Te puedes dar de baja con un clic desde cualquier envío. Más detalles en la <a href="/privacidad/">política de privacidad</a>.</p>
+    </div>
+  </section>
+</Base>

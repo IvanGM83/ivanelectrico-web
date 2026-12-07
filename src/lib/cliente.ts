@@ -137,8 +137,24 @@ function copiarCodigos() {
   }));
 }
 
+function boletin() {
+  document.querySelectorAll<HTMLFormElement>('form[data-boletin]').forEach((f) => {
+    if (f.dataset.listo) return; f.dataset.listo = '1';
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const est = f.querySelector('.boletin-estado') as HTMLElement; const b = f.querySelector('button') as HTMLButtonElement;
+      b.disabled = true; est.className = 'boletin-estado'; est.textContent = 'Enviando…';
+      try {
+        await fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' });
+        f.reset(); est.textContent = 'Listo. Revisa tu correo y confirma la suscripción.';
+      } catch { est.className = 'boletin-estado mal'; est.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un momento.'; }
+      b.disabled = false;
+    });
+  });
+}
+
 export function initGlobal() {
   document.addEventListener('astro:page-load', () => {
-    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos();
+    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin();
   });
 }

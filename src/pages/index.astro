@@ -5,6 +5,7 @@ import ItemNoticia from '../components/ItemNoticia.astro';
 import Rail from '../components/Rail.astro';
 import Calculadora from '../components/Calculadora.astro';
 import BandaVoltRegist from '../components/BandaVoltRegist.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { getCollection } from 'astro:content';
 import { videos } from '../lib/youtube';
 import { todo, haceCuanto } from '../lib/contenido';
@@ -79,5 +80,6 @@ const cinta = entradas.slice(0, 8);
     <div class="noticias">{nots.slice(0, 4).map((n) => <ItemNoticia n={n} />)}</div>
   </section>}
 
+  <div class="sec wrap" style="padding-top:0"><Newsletter /></div>
   <section class="sec wrap" aria-label="VoltRegist" style="padding-top:0"><BandaVoltRegist /></section>
 </Base>

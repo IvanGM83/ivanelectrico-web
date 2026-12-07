@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import Pieza from '../../components/Pieza.astro';
 import Lateral from '../../components/Lateral.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import BandaVoltRegist from '../../components/BandaVoltRegist.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
@@ -60,6 +61,7 @@ const rel = todas.filter((x) => x.id !== p.id).sort((a, b) => (+(b.data.categori
       </div>
     </div>
   </article>
+  <div class="wrap" style="padding-top:48px"><Newsletter /></div>
   <section class="sec wrap" aria-labelledby="t-sigue"><div class="sec-cab"><h2 class="t-sec" id="t-sigue">Sigue leyendo</h2></div><div class="edit">{rel.map((r) => <Pieza p={r} />)}</div></section>
   <section class="sec wrap" style="padding-top:0" aria-label="VoltRegist"><BandaVoltRegist /></section>
 </Base>

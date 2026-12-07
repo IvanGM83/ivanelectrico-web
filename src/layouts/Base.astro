@@ -63,7 +63,7 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
       <nav class="nav" aria-label="Principal">{nav.map(([h, l]) => <a href={h} aria-current={activo(h)}>{l}</a>)}</nav>
       <div class="acc">
         <button class="buscar-btn" data-abrir-busca type="button"><Fragment set:html={I.buscar} />Buscar en la web<kbd>⌘K</kbd></button>
-        <a class="btn btn-p" href={SITE.redes.youtube} rel="noopener">Suscríbete</a>
+        <a class="btn btn-p" href={SITE.newsletter ? '/newsletter/' : SITE.redes.youtube} rel={SITE.newsletter ? undefined : 'noopener'}>Suscríbete</a>
       </div>
     </div>
   </header>
@@ -76,7 +76,7 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
           <p style="max-width:44ch;margin:0">Tesla y coche eléctrico en España con datos reales. Los vídeos los presenta PULSE, el copiloto de IA del canal, con voz sintética. Cada cifra lleva su fuente.</p>
         </div>
         <div><h2>Leer</h2><ul><li><a href="/noticias/">Noticias</a></li><li><a href="/guias/">Guías</a></li><li><a href="/publicaciones/">Publicaciones</a></li><li><a href="/videos/">Vídeos</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
-        <div><h2>Herramientas</h2><ul><li><a href="/calculadora/">Calculadora de ahorro</a></li><li><a href="/ventajas/">Ventajas al cargar</a></li><li><a href="/servicios/voltregist/">VoltRegist</a></li><li><a href="/sobre/">Sobre el proyecto</a></li><li><a href={`mailto:${SITE.email}`}>Colaboraciones</a></li></ul></div>
+        <div><h2>Herramientas</h2><ul><li><a href="/calculadora/">Calculadora de ahorro</a></li><li><a href="/ventajas/">Ventajas al cargar</a></li><li><a href="/servicios/voltregist/">VoltRegist</a></li><li><a href="/sobre/">Sobre el proyecto</a></li><li><a href={`mailto:${SITE.email}`}>Colaboraciones</a></li><li><a href="/newsletter/">Boletín</a></li><li><a href="/privacidad/">Privacidad</a></li></ul></div>
         <div><h2>Síguenos</h2><ul><li><a href={SITE.redes.youtube} rel="me noopener">YouTube</a></li><li><a href={SITE.redes.tiktok} rel="me noopener">TikTok</a></li><li><a href={SITE.redes.instagram} rel="me noopener">Instagram</a></li><li><a href={SITE.redes.x} rel="me noopener">X</a></li></ul></div>
       </div>
       <div class="legal"><span>© {new Date().getFullYear()} Iván Eléctrico</span><span>Web independiente, sin relación con Tesla, Inc.</span></div>

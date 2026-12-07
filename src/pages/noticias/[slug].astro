@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import ItemNoticia from '../../components/ItemNoticia.astro';
 import Lateral from '../../components/Lateral.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
 import { minutos } from '../../lib/contenido';
@@ -56,5 +57,6 @@ const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - 
       </div>
     </div>
   </article>
+  <div class="wrap" style="padding-top:48px"><Newsletter /></div>
   {otras.length > 0 && <section class="sec wrap"><div class="sec-cab"><h2 class="t-sec">Más noticias</h2></div><div class="noticias">{otras.map((o) => <ItemNoticia n={o} />)}</div></section>}
 </Base>
