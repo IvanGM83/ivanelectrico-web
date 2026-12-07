@@ -413,3 +413,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .claves li:first-child{font-size:1.06em;color:var(--texto);font-weight:600}
 @media (prefers-reduced-motion:reduce){.autonomia,.autonomia .bat i{transition:none}}
 .autonomia.en-lateral{position:static;justify-self:start;opacity:1;transform:none;box-shadow:none;background:var(--noche-2)}
+
+/* VoltRegist: capturas de la app */
+.capturas{list-style:none;margin:8px 0 12px;padding:6px 2px 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.capturas figure{margin:0}
+.capturas img{width:100%;height:auto;border-radius:20px;border:1px solid rgba(232,238,241,.10);box-shadow:0 18px 40px -18px rgba(0,0,0,.75),0 0 0 6px rgba(19,42,47,.9),0 0 32px -6px rgba(22,220,184,.18);transition:transform .45s var(--ease)}
+.capturas li:hover img{transform:translateY(-4px)}
+.capturas figcaption{margin-top:14px;font-size:13px;line-height:1.45;color:var(--suave)}
+@media(max-width:760px){.capturas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}
+  .capturas::-webkit-scrollbar{display:none}.capturas li{flex:0 0 62%;scroll-snap-align:center}}
+@media (prefers-reduced-motion:reduce){.capturas img{transition:none}}
