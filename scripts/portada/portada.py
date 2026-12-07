@@ -102,10 +102,10 @@ def main():
 
     if a.dato:
         tam_d = 120
-        while tam_d > 60 and d.textlength(a.dato, font=fuente("Anton-Regular.ttf", tam_d)) > ancho_txt:
+        while tam_d > 60 and d.textlength(a.dato.upper(), font=fuente("Anton-Regular.ttf", tam_d)) > ancho_txt:
             tam_d -= 6
         fd = fuente("Anton-Regular.ttf", tam_d)
-        d.text((margen, y + 10), a.dato, font=fd, fill=DATO)
+        d.text((margen, y + 10), a.dato.upper(), font=fd, fill=DATO)
 
     fm = fuente("Inter-Bold.ttf", 26)
     d.line([(margen, H - 70), (margen + 60, H - 70)], fill=MENTA, width=4)
