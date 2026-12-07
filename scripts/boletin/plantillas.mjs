@@ -49,7 +49,7 @@ const bienvenida = marco('Ya estás dentro. Esto es lo que más se consulta.', `
     `<a href="${SITE}/calculadora/?utm_source=bienvenida&utm_medium=email" style="color:${C.tinta};font-weight:700">Calculadora de ahorro</a>. Lo que ahorrarías tú con tus kilómetros.`,
   ])}
   ${boton('https://www.youtube.com/@IvanElectrico?sub_confirmation=1', 'Ver el canal en YouTube')}
-  <p style="margin:0">Si quieres contarme algo o proponer un tema, responde a este correo: lo leo yo.</p>`);
+  <p style="margin:0">¿Quieres proponer un tema o contar tu experiencia con tu eléctrico? Responde a este correo.</p>`);
 
 const plantillas = [
   { templateName: 'Boletín · confirmar suscripción', subject: 'Confirma tu suscripción al boletín de Iván Eléctrico', htmlContent: confirmar, tag: 'optin' },
