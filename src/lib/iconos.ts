@@ -21,3 +21,8 @@ export const T = {
   ahorro: t('<circle class="d" cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v1.6M12 19v1.6M3.4 12H5M19 12h1.6" opacity=".55"/><path class="r" d="m12.9 7.6-3.4 4.9h3l-1.1 3.9 3.6-5.2h-3l.9-3.6Z"/>'),
   buscar: t('<circle class="d" cx="10.6" cy="10.6" r="6.6"/><circle cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.6 4.6"/><path class="r" d="M8.2 8.6a3.2 3.2 0 0 1 2.4-1.3"/>'),
 };
+export const TEMA = {
+  sistema: t('<circle cx="12" cy="12" r="8.2"/><path class="r" d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor" stroke="none"/>'),
+  claro: t('<circle cx="12" cy="12" r="4"/><path class="r" d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/>'),
+  oscuro: t('<path d="M19.6 14.6A8.2 8.2 0 0 1 9.4 4.4a8.2 8.2 0 1 0 10.2 10.2Z"/>'),
+};

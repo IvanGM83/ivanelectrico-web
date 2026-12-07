@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../lib/site';
-import { I, T } from '../lib/iconos';
+import { I, T, TEMA } from '../lib/iconos';
 import { organizacion, persona, sitio, grafo } from '../lib/schema';
 interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; publicado?: Date; modificado?: Date; seccion?: string; etiquetas?: string[]; markdown?: string; }
 const { titulo, descripcion = SITE.descripcion, imagen = '/img/og-default.jpg', tipo = 'website', jsonld = [], publicado, modificado, seccion, etiquetas = [], markdown } = Astro.props;
@@ -47,6 +47,9 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
   <meta property="article:publisher" content={SITE.redes.youtube} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Ivan_Electrico" />
+  <script is:inline>(function(){try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t;}catch(e){}})();document.addEventListener('astro:after-swap',function(){try{var t=localStorage.getItem('tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t;else delete document.documentElement.dataset.tema;}catch(e){}});</script>
+  <meta name="theme-color" content="#0E1F23" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F2F6F7" media="(prefers-color-scheme: light)" />
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://i.ytimg.com" />
@@ -58,10 +61,11 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="cab">
     <div class="wrap">
-      <a class="logo" href="/" aria-label="Iván Eléctrico, inicio"><img src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="124" height="34" /></a>
+      <a class="logo" href="/" aria-label="Iván Eléctrico, inicio"><img class="solo-oscuro" src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="124" height="34" /><img class="solo-claro" src="/brand/bloque-claro.svg" alt="" width="124" height="34" /></a>
       <nav class="nav" aria-label="Principal">{nav.map(([h, l]) => <a href={h} aria-current={activo(h)}>{l}</a>)}</nav>
       <div class="acc">
         <button class="buscar-btn" data-abrir-busca type="button"><Fragment set:html={I.buscar} />Buscar en la web<kbd>⌘K</kbd></button>
+        <button class="tema-btn" type="button" data-tema-btn aria-label="Tema: según el sistema"><span data-i="sistema"><Fragment set:html={TEMA.sistema} /></span><span data-i="claro" hidden><Fragment set:html={TEMA.claro} /></span><span data-i="oscuro" hidden><Fragment set:html={TEMA.oscuro} /></span></button>
         <a class="btn btn-p" href={SITE.newsletter ? '/newsletter/' : SITE.redes.youtube} rel={SITE.newsletter ? undefined : 'noopener'}>Suscríbete</a>
       </div>
     </div>
@@ -71,14 +75,14 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
     <div class="wrap">
       <div class="pie-grid">
         <div>
-          <img src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="150" height="42" style="height:42px;width:auto;margin-bottom:16px" />
+          <img class="solo-oscuro" src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="150" height="42" style="height:42px;width:auto;margin-bottom:16px" /><img class="solo-claro" src="/brand/bloque-claro.svg" alt="" width="150" height="42" style="height:42px;width:auto;margin-bottom:16px" />
           <p style="max-width:44ch;margin:0">Tesla y coche eléctrico en España con datos reales. Los vídeos los presenta PULSE, el copiloto de IA del canal, con voz sintética. Cada cifra lleva su fuente.</p>
         </div>
         <div><h2>Leer</h2><ul><li><a href="/noticias/">Noticias</a></li><li><a href="/guias/">Guías</a></li><li><a href="/publicaciones/">Publicaciones</a></li><li><a href="/videos/">Vídeos</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
         <div><h2>Herramientas</h2><ul><li><a href="/calculadora/">Calculadora de ahorro</a></li><li><a href="/ventajas/">Ventajas al cargar</a></li><li><a href="/servicios/voltregist/">VoltRegist</a></li><li><a href="/sobre/">Sobre el proyecto</a></li><li><a href={`mailto:${SITE.email}`}>Colaboraciones</a></li><li><a href="/newsletter/">Boletín</a></li><li><a href="/privacidad/">Privacidad</a></li></ul></div>
         <div><h2>Síguenos</h2><ul><li><a href={SITE.redes.youtube} rel="me noopener">YouTube</a></li><li><a href={SITE.redes.tiktok} rel="me noopener">TikTok</a></li><li><a href={SITE.redes.instagram} rel="me noopener">Instagram</a></li><li><a href={SITE.redes.x} rel="me noopener">X</a></li></ul></div>
       </div>
-      <div class="legal"><span>© {new Date().getFullYear()} Iván Eléctrico</span><span>Web independiente, sin relación con Tesla, Inc.</span></div>
+      <div class="legal"><span>© {new Date().getFullYear()} Iván Eléctrico</span><div class="tema-sel" role="group" aria-label="Apariencia"><button type="button" data-tema-op="claro" aria-pressed="false">Claro</button><button type="button" data-tema-op="oscuro" aria-pressed="false">Oscuro</button><button type="button" data-tema-op="sistema" aria-pressed="true">Sistema</button></div><span>Web independiente, sin relación con Tesla, Inc.</span></div>
     </div>
   </footer>
   <nav class="tabbar" aria-label="Navegación rápida">

@@ -214,9 +214,38 @@ function brillo() {
   });
 }
 
+const ETIQ: Record<string, string> = { sistema: 'Tema: según el sistema', claro: 'Tema: claro', oscuro: 'Tema: oscuro' };
+function temaActual() { try { return localStorage.getItem('tema') || 'sistema'; } catch { return 'sistema'; } }
+function aplicarTema(t: string) {
+  const h = document.documentElement;
+  if (t === 'claro' || t === 'oscuro') h.dataset.tema = t; else delete h.dataset.tema;
+  try { t === 'sistema' ? localStorage.removeItem('tema') : localStorage.setItem('tema', t); } catch {}
+  pintarTema();
+}
+function pintarTema() {
+  const t = temaActual();
+  document.querySelectorAll<HTMLElement>('[data-tema-btn]').forEach((b) => {
+    b.setAttribute('aria-label', ETIQ[t] + '. Cambiar');
+    b.title = ETIQ[t];
+    b.querySelectorAll<HTMLElement>('[data-i]').forEach((i) => (i.hidden = i.dataset.i !== t));
+  });
+  document.querySelectorAll<HTMLElement>('[data-tema-op]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaOp === t)));
+}
+function tema() {
+  pintarTema();
+  document.querySelectorAll<HTMLElement>('[data-tema-btn]').forEach((b) => {
+    if (b.dataset.listo) return; b.dataset.listo = '1';
+    b.addEventListener('click', () => { const orden = ['sistema', 'claro', 'oscuro']; aplicarTema(orden[(orden.indexOf(temaActual()) + 1) % 3]); });
+  });
+  document.querySelectorAll<HTMLElement>('[data-tema-op]').forEach((b) => {
+    if (b.dataset.listo) return; b.dataset.listo = '1';
+    b.addEventListener('click', () => aplicarTema(b.dataset.temaOp!));
+  });
+}
+
 export function initGlobal() {
   tabbar();
   document.addEventListener('astro:page-load', () => {
-    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin(); contar(); brillo();
+    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin(); contar(); brillo(); tema();
   });
 }
