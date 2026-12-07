@@ -1,0 +1,23 @@
+name: Boletín semanal
+on:
+  schedule:
+    - cron: '0 8 * * 0,4'   # 9:00 en Madrid (horario de invierno) domingos y jueves; el script decide cuál toca
+  workflow_dispatch:
+    inputs:
+      dry_run: { description: 'Solo generar, sin enviar', type: boolean, default: true }
+      forzar: { description: 'Enviar aunque hoy no toque', type: boolean, default: false }
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/boletin/enviar.mjs
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          FORZAR: ${{ inputs.forzar && '1' || '0' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: resumen, path: dist-boletin/resumen.html, if-no-files-found: ignore }
