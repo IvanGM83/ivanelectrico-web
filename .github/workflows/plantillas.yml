@@ -1,0 +1,12 @@
+name: Plantillas del boletín
+on: workflow_dispatch
+jobs:
+  plantillas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/boletin/plantillas.mjs
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
