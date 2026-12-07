@@ -76,7 +76,7 @@ if (!noticias.length && !pubs.length && !videos.length) { console.log('Sin noved
 
 const esc = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const utm = (u) => `${u}${u.includes('?') ? '&' : '?'}utm_source=boletin&utm_medium=email&utm_campaign=resumen-${nombreDia}`;
-const C = { noche: '#0E1F23', plata: '#E8EEF1', menta: '#16DCB8', mentaO: '#02A188', tinta: '#0E1F23', suave: '#3d5257' };
+const C = { noche: '#0E1F23', plata: '#E8EEF1', menta: '#16DCB8', mentaO: '#017366', tinta: '#0E1F23', suave: '#3d5257' };
 const bloque = (img, titulo, resumen, url, etiqueta, grande = false) => grande ? `
 <tr><td style="padding:0 0 28px">
   ${img ? `<a href="${utm(url)}"><img src="${SITE}${img}" width="552" alt="" style="display:block;width:100%;max-width:552px;height:auto;border-radius:12px;border:0"></a>` : ''}

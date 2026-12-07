@@ -2,7 +2,7 @@
 const KEY = process.env.BREVO_API_KEY;
 const SITE = 'https://ivanelectrico.com';
 const sender = { name: 'Iván Eléctrico', email: 'boletin@ivanelectrico.com' };
-const C = { noche: '#0E1F23', plata: '#E8EEF1', menta: '#16DCB8', mentaO: '#02A188', tinta: '#0E1F23', suave: '#3d5257' };
+const C = { noche: '#0E1F23', plata: '#E8EEF1', menta: '#16DCB8', mentaO: '#017366', tinta: '#0E1F23', suave: '#3d5257' };
 
 async function brevo(ruta, opts = {}) {
   const r = await fetch(`https://api.brevo.com/v3${ruta}`, { ...opts, headers: { 'api-key': KEY, 'content-type': 'application/json', accept: 'application/json' } });

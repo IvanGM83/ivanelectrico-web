@@ -3,3 +3,7 @@ dist/
 .astro/
 .DS_Store
 dist-boletin
+public/img/**/*-640.avif
+public/img/**/*-1280.avif
+public/img/**/*-640.webp
+public/img/**/*-1280.webp

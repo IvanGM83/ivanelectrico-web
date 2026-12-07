@@ -1,4 +1,5 @@
 ---
+import Foto from '../../components/Foto.astro';
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import ItemNoticia from '../../components/ItemNoticia.astro';
@@ -43,7 +44,7 @@ const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - 
       </div>
     </header>
     <div class="wrap">
-      {d.imagen && <div class="art-media"><img src={d.imagen} alt={d.imagenAlt ?? ''} width="1280" height="720" transition:name={`img-${n.id}`} /></div>}
+      {d.imagen && <div class="art-media"><Foto src={d.imagen} alt={d.imagenAlt ?? ''} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 860px" nombre={`img-${n.id}`} /></div>}
       <div class="art-grid">
         <div class="art-cuerpo">
           {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}

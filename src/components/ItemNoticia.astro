@@ -1,10 +1,11 @@
 ---
+import Foto from '../components/Foto.astro';
 import { fmtFecha } from '../lib/site';
 const { n } = Astro.props;
 const d = n.data;
 ---
 <a class="noticia" href={`/noticias/${n.id}/`} data-cat={d.categoria}>
-  {d.imagen ? <img src={d.imagen} alt="" loading="lazy" width="640" height="360" transition:name={`img-${n.id}`} /> : <span></span>}
+  {d.imagen ? <Foto src={d.imagen} width={640} height={360} sizes="(max-width: 700px) 40vw, 240px" nombre={`img-${n.id}`} /> : <span></span>}
   <div>
     <div class="meta"><span class="cat">{d.categoria}</span> <time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time></div>
     <h3>{d.titulo}</h3>

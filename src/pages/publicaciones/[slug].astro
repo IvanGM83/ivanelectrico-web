@@ -1,4 +1,5 @@
 ---
+import Foto from '../../components/Foto.astro';
 import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import Pieza from '../../components/Pieza.astro';
@@ -48,7 +49,7 @@ const rel = todas.filter((x) => x.id !== p.id).sort((a, b) => (+(b.data.categori
       </div>
     </header>
     <div class="wrap">
-      {d.youtube ? <YouTube id={d.youtube} titulo={d.titulo} /> : imagen && <div class="art-media"><img src={imagen} alt="" width="1280" height="720" transition:name={`img-${p.id}`} /></div>}
+      {d.youtube ? <YouTube id={d.youtube} titulo={d.titulo} /> : imagen && <div class="art-media"><Foto src={imagen} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 860px" nombre={`img-${p.id}`} /></div>}
       <div class="art-grid">
         <div class="art-cuerpo">
           {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}

@@ -83,13 +83,28 @@ function lectura() {
   if (!art || !barra) return;
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')];
   const titulos = enlaces.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
+  const cuerpo = art.querySelector('.art-cuerpo') ?? art;
+  const total = Math.max(1, Math.round((cuerpo.textContent ?? '').trim().split(/\s+/).length / 210));
+  const chip = document.createElement('div');
+  chip.className = 'autonomia'; chip.setAttribute('aria-hidden', 'true');
+  chip.innerHTML = '<span class="bat"><i></i></span><b></b>';
+  const lat = document.querySelector('.lateral');
+  const enLateral = !!lat && matchMedia('(min-width: 1001px)').matches;
+  if (enLateral) { chip.classList.add('en-lateral', 'ver'); lat!.prepend(chip); } else document.body.append(chip);
+  const nivel = chip.querySelector('i') as HTMLElement, texto = chip.querySelector('b') as HTMLElement;
+  document.addEventListener('astro:before-swap', () => chip.remove(), { once: true });
   const alScroll = () => {
     const r = art.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight * 0.6)));
     barra.style.width = p * 100 + '%';
+    nivel.style.width = p * 100 + '%';
+    const quedan = Math.ceil(total * (1 - p));
+    chip.classList.toggle('llena', p > 0.98);
+    texto.textContent = p > 0.98 ? 'Leído' : quedan <= 1 ? 'Queda 1 min' : `Quedan ${quedan} min`;
+    if (!enLateral) chip.classList.toggle('ver', scrollY > 420 && p < 1);
     let actual = 0;
     titulos.forEach((h, n) => { if (h.getBoundingClientRect().top < 140) actual = n; });
-    enlaces.forEach((a, n) => a.classList.toggle('activo', n === actual));
+    enlaces.forEach((a, n) => { a.classList.toggle('activo', n === actual); a.classList.toggle('hecho', n < actual); });
   };
   addEventListener('scroll', alScroll, { passive: true });
   document.addEventListener('astro:before-swap', () => removeEventListener('scroll', alScroll), { once: true });
@@ -166,9 +181,42 @@ function tabbar() {
   }, { passive: true });
 }
 
+function contar() {
+  const nums = [...document.querySelectorAll<HTMLElement>('.tablero dd, [data-contar]')].filter((e) => /\d/.test(e.textContent ?? ''));
+  if (!nums.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target);
+    const el = en.target as HTMLElement, txt = el.textContent ?? '';
+    const m = txt.match(/[\d.]+(,\d+)?/); if (!m) return;
+    const dec = m[1] ? m[1].length - 1 : 0;
+    const fin = parseFloat(m[0].replace(/\./g, '').replace(',', '.'));
+    const t0 = performance.now(), dur = 1100;
+    const paso = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      const v = (fin * e).toFixed(dec).split('.');
+      el.textContent = txt.replace(m[0], v[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (v[1] ? ',' + v[1] : ''));
+      if (k < 1) requestAnimationFrame(paso); else el.textContent = txt;
+    };
+    requestAnimationFrame(paso);
+  }), { threshold: 0.6 });
+  nums.forEach((n) => io.observe(n));
+}
+
+function brillo() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll<HTMLElement>('.princ, .guia').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+}
+
 export function initGlobal() {
   tabbar();
   document.addEventListener('astro:page-load', () => {
-    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin();
+    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin(); contar(); brillo();
   });
 }

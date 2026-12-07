@@ -1,4 +1,5 @@
 ---
+import Foto from '../components/Foto.astro';
 import { fmtFecha } from '../lib/site';
 interface Props { p: any; xl?: boolean; }
 const { p, xl = false } = Astro.props;
@@ -7,7 +8,7 @@ const img = d.imagen ?? (d.youtube ? `https://i.ytimg.com/vi/${d.youtube}/hqdefa
 ---
 <a class:list={['pieza', { xl }]} href={`/publicaciones/${p.id}/`} data-cat={d.categoria}>
   <div class="img">
-    <img src={img} alt="" loading={xl ? 'eager' : 'lazy'} width="1280" height="720" transition:name={`img-${p.id}`} />
+    <Foto src={img} width={1280} height={720} loading={xl ? 'eager' : 'lazy'} sizes={xl ? '(max-width: 900px) 100vw, 760px' : '(max-width: 700px) 100vw, 420px'} nombre={`img-${p.id}`} />
     {d.youtube && <span class="play" aria-label="Incluye vídeo"></span>}
   </div>
   <div class="meta"><span class="cat">{d.categoria}</span>{d.datosPropios && <span class="propios">Datos propios</span>}<time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time></div>

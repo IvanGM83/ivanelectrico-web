@@ -1,4 +1,5 @@
 ---
+import Foto from '../components/Foto.astro';
 import Base from '../layouts/Base.astro';
 import Pieza from '../components/Pieza.astro';
 import ItemNoticia from '../components/ItemNoticia.astro';
@@ -26,7 +27,7 @@ const cinta = entradas.slice(0, 8);
   <section class="hoy wrap" aria-labelledby="titular">
     <div class="hoy-grid">
       <a class="princ" href={prin.url}>
-        <img src={prin.imagen} alt="" width="1280" height="720" fetchpriority="high" transition:name={`img-${prin.id}`} />
+        <Foto src={prin.imagen} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 760px" nombre={`img-${prin.id}`} />
         <div class="cuerpo">
           <span class="etiqueta"><span class="dot"></span>{prin.tipo === 'noticia' ? 'La noticia del día' : 'Lo último del canal'}</span>
           <h1 id="titular">{prin.titulo}</h1>
@@ -36,7 +37,7 @@ const cinta = entradas.slice(0, 8);
       <div class="ultimo">
         <h2>Lo último</h2>
         <ol>{resto.slice(0, 5).map((e) => (
-          <li><a href={e.url}><img src={e.imagen} alt="" loading="lazy" width="176" height="99" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
+          <li><a href={e.url}><Foto src={e.imagen} width={176} height={99} sizes="176px" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
         ))}</ol>
       </div>
     </div>

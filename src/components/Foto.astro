@@ -1,0 +1,16 @@
+---
+interface Props { src: string; alt?: string; width: number; height: number; sizes?: string; loading?: 'lazy' | 'eager'; prioridad?: boolean; nombre?: string; }
+const { src, alt = '', width, height, sizes = '(max-width: 700px) 100vw, 640px', loading = 'lazy', prioridad = false, nombre } = Astro.props;
+const local = /^\/img\/.+\.jpe?g$/i.test(src);
+const base = src.replace(/\.jpe?g$/i, '');
+const set = (ext: string) => `${base}-640.${ext} 640w, ${base}-1280.${ext} 1280w`;
+---
+{local ? (
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+    <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={prioridad ? 'high' : undefined} transition:name={nombre} />
+  </picture>
+) : (
+  <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" fetchpriority={prioridad ? 'high' : undefined} transition:name={nombre} />
+)}
