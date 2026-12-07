@@ -70,24 +70,36 @@ try {
   }
 } catch {}
 
+const yaEnWeb = new Set([...pubs.map((p) => p.youtube), ...noticias.map((n) => n.video)].filter(Boolean));
+videos = videos.filter((v) => !yaEnWeb.has(v.id));
 if (!noticias.length && !pubs.length && !videos.length) { console.log('Sin novedades desde', desde.toISOString()); process.exit(0); }
 
 const esc = (s = '') => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const utm = (u) => `${u}${u.includes('?') ? '&' : '?'}utm_source=boletin&utm_medium=email&utm_campaign=resumen-${nombreDia}`;
 const C = { noche: '#0E1F23', plata: '#E8EEF1', menta: '#16DCB8', mentaO: '#02A188', tinta: '#0E1F23', suave: '#3d5257' };
-const bloque = (img, titulo, resumen, url, etiqueta) => `
+const bloque = (img, titulo, resumen, url, etiqueta, grande = false) => grande ? `
 <tr><td style="padding:0 0 28px">
-  ${img ? `<a href="${utm(url)}"><img src="${SITE}${img}" width="560" alt="" style="display:block;width:100%;max-width:560px;height:auto;border-radius:12px;border:0"></a>` : ''}
+  ${img ? `<a href="${utm(url)}"><img src="${SITE}${img}" width="552" alt="" style="display:block;width:100%;max-width:552px;height:auto;border-radius:12px;border:0"></a>` : ''}
   <p style="margin:${img ? '14px' : '0'} 0 6px;font:700 12px/1.4 Arial,sans-serif;color:${C.mentaO};letter-spacing:.3px">${esc(etiqueta)}</p>
-  <h2 style="margin:0 0 8px;font:700 21px/1.25 Arial,sans-serif;color:${C.tinta}"><a href="${utm(url)}" style="color:${C.tinta};text-decoration:none">${esc(titulo)}</a></h2>
+  <h2 style="margin:0 0 8px;font:700 22px/1.25 Arial,sans-serif;color:${C.tinta}"><a href="${utm(url)}" style="color:${C.tinta};text-decoration:none">${esc(titulo)}</a></h2>
   ${resumen ? `<p style="margin:0 0 10px;font:16px/1.55 Arial,sans-serif;color:${C.suave}">${esc(resumen)}</p>` : ''}
-  <a href="${utm(url)}" style="font:700 15px/1 Arial,sans-serif;color:${C.mentaO}">Leer más</a>
+  <a href="${utm(url)}" style="font:700 15px/1 Arial,sans-serif;color:${C.mentaO}">Leer la noticia completa</a>
+</td></tr>` : `
+<tr><td style="padding:0 0 22px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+    ${img ? `<td valign="top" width="128" style="padding:2px 14px 0 0"><a href="${utm(url)}"><img src="${SITE}${img}" width="128" alt="" style="display:block;width:128px;height:auto;border-radius:8px;border:0"></a></td>` : ''}
+    <td valign="top">
+      <p style="margin:0 0 4px;font:700 12px/1.4 Arial,sans-serif;color:${C.mentaO}">${esc(etiqueta)}</p>
+      <h3 style="margin:0 0 6px;font:700 17px/1.3 Arial,sans-serif;color:${C.tinta}"><a href="${utm(url)}" style="color:${C.tinta};text-decoration:none">${esc(titulo)}</a></h3>
+      ${resumen ? `<p style="margin:0;font:15px/1.5 Arial,sans-serif;color:${C.suave}">${esc(resumen)}</p>` : ''}
+    </td>
+  </tr></table>
 </td></tr>`;
 const fecha = (d) => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
 
 const principal = noticias[0] || pubs[0];
 const secciones = [];
-if (noticias.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">NOTICIAS</td></tr><tr><td style="height:20px"></td></tr>` + noticias.map((n) => bloque(n.imagen, n.titulo, n.resumen, `${SITE}/noticias/${n.slug}/`, `${n.categoria || 'Noticia'} · ${fecha(n.fecha)}`)).join(''));
+if (noticias.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">NOTICIAS</td></tr><tr><td style="height:20px"></td></tr>` + noticias.map((n, i) => bloque(n.imagen, n.titulo, n.resumen, `${SITE}/noticias/${n.slug}/`, `${n.categoria || 'Noticia'} · ${fecha(n.fecha)}`, i === 0)).join(''));
 if (pubs.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">PUBLICACIONES</td></tr><tr><td style="height:20px"></td></tr>` + pubs.map((p) => bloque(p.imagen, p.titulo, p.resumen, `${SITE}/publicaciones/${p.slug}/`, p.categoria || 'Publicación')).join(''));
 if (videos.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">VÍDEOS NUEVOS</td></tr><tr><td style="height:20px"></td></tr>` + videos.map((v) => bloque(null, v.titulo, '', `https://www.youtube.com/watch?v=${v.id}`, 'YouTube')).join(''));
 if (guias.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">GUÍAS ACTUALIZADAS</td></tr><tr><td style="height:20px"></td></tr>` + guias.map((g) => bloque(null, g.titulo, '', `${SITE}/guias/${g.slug}/`, `Actualizada el ${fecha(g.actualizado)}`)).join(''));
@@ -105,6 +117,7 @@ const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta n
     <p style="margin:14px 0 0;font:15px/1.5 Arial,sans-serif;color:#c9d6d9">Lo importante del coche eléctrico en España, del ${fecha(desde)} al ${fecha(ahora)}.</p>
   </td></tr>
   <tr><td style="background:#ffffff;padding:28px 20px 8px;border-radius:0 0 16px 16px">
+    <p style="margin:0 0 22px;font:16px/1.6 Arial,sans-serif;color:${C.suave}">Hola. Esta semana hay ${total} novedad${total === 1 ? '' : 'es'} sobre el coche eléctrico en España${noticias.length ? `, y la más destacada es esta: ${esc(principal.titulo.charAt(0).toLowerCase() + principal.titulo.slice(1))}` : ''}. Aquí tienes el resumen, con enlace a cada artículo y sus fuentes.</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${secciones.join('<tr><td style="height:12px"></td></tr>')}</table>
   </td></tr>
   <tr><td style="padding:22px 8px;font:13px/1.6 Arial,sans-serif;color:${C.suave};text-align:center">
