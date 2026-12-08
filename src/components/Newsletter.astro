@@ -7,7 +7,7 @@ const activo = Boolean(SITE.newsletter);
 {(activo || variante === 'pagina') && <section class={`boletin boletin-${variante}`} aria-labelledby={`bol-${variante}`}>
   <div class="boletin-txt">
     <h2 id={`bol-${variante}`}>Lo importante, en tu correo</h2>
-    <p>Un resumen semanal con las noticias del coche eléctrico en España, los vídeos nuevos y lo que cambia en ayudas, FSD y recarga. Sin publicidad y te das de baja con un clic.</p>
+    <p>Cada semana: <strong>qué trae la última actualización de Tesla y qué llega a España</strong>, las noticias del coche eléctrico con su fuente, los vídeos nuevos y lo que cambia en ayudas, FSD y recarga. Sin publicidad y te das de baja con un clic.</p>
   </div>
   {activo ? (
     <form class="boletin-form" method="POST" action={SITE.newsletter} data-boletin>

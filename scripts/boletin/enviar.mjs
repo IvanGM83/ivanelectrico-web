@@ -60,7 +60,11 @@ const enRango = (d) => d && new Date(d) > desde && new Date(d) <= ahora;
 
 const noticias = leer('noticias').filter((n) => enRango(n.fecha)).sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
 const pubs = leer('publicaciones').filter((p) => enRango(p.fecha)).sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-const guias = leer('guias').filter((g) => enRango(g.actualizado) && g.actualizado !== g.publicado);
+const TESLA = 'actualizaciones-tesla';
+const guias = leer('guias').filter((g) => g.slug !== TESLA && enRango(g.actualizado) && g.actualizado !== g.publicado);
+// Cambios de la guía de actualizaciones de Tesla dentro del periodo: sección propia del resumen.
+const tesla = [...fs.readFileSync(`src/content/guias/${TESLA}.md`, 'utf8').matchAll(/-\s*\{\s*fecha:\s*([\d-]+),\s*texto:\s*"([^"]+)"\s*\}/g)]
+  .map((m) => ({ fecha: m[1], texto: m[2] })).filter((c) => enRango(c.fecha + 'T12:00:00Z'));
 
 let videos = [];
 try {
@@ -100,11 +104,12 @@ const fecha = (d) => new Date(d).toLocaleDateString('es-ES', { day: 'numeric', m
 const principal = noticias[0] || pubs[0];
 const secciones = [];
 if (noticias.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">NOTICIAS</td></tr><tr><td style="height:20px"></td></tr>` + noticias.map((n, i) => bloque(n.imagen, n.titulo, n.resumen, `${SITE}/noticias/${n.slug}/`, `${n.categoria || 'Noticia'} · ${fecha(n.fecha)}`, i === 0)).join(''));
+if (tesla.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">ACTUALIZACIONES DE TESLA</td></tr><tr><td style="height:20px"></td></tr>` + tesla.map((c) => bloque(null, c.texto, '', `${SITE}/guias/${TESLA}/`, `Actualizaciones de Tesla · ${fecha(c.fecha)}`)).join(''));
 if (pubs.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">PUBLICACIONES</td></tr><tr><td style="height:20px"></td></tr>` + pubs.map((p) => bloque(p.imagen, p.titulo, p.resumen, `${SITE}/publicaciones/${p.slug}/`, p.categoria || 'Publicación')).join(''));
 if (videos.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">VÍDEOS NUEVOS</td></tr><tr><td style="height:20px"></td></tr>` + videos.map((v) => bloque(null, v.titulo, '', `https://www.youtube.com/watch?v=${v.id}`, 'YouTube')).join(''));
 if (guias.length) secciones.push(`<tr><td style="padding:8px 0 18px;font:700 13px/1 Arial,sans-serif;color:${C.suave};border-bottom:1px solid #cfd9dd">GUÍAS ACTUALIZADAS</td></tr><tr><td style="height:20px"></td></tr>` + guias.map((g) => bloque(null, g.titulo, '', `${SITE}/guias/${g.slug}/`, `Actualizada el ${fecha(g.actualizado)}`)).join(''));
 
-const total = noticias.length + pubs.length + videos.length;
+const total = noticias.length + pubs.length + videos.length + tesla.length;
 const asunto = principal ? principal.titulo.slice(0, 90) : 'Lo importante de la semana';
 const previa = `${total} novedad${total === 1 ? '' : 'es'} del coche eléctrico en España`;
 const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(asunto)}</title></head>
@@ -129,7 +134,7 @@ const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta n
 
 fs.mkdirSync('dist-boletin', { recursive: true });
 fs.writeFileSync('dist-boletin/resumen.html', html.replace('{{ mirror }}', ''));
-console.log(`Asunto: ${asunto}\nNoticias ${noticias.length} · publicaciones ${pubs.length} · vídeos ${videos.length} · guías ${guias.length} · desde ${desde.toISOString()}`);
+console.log(`Asunto: ${asunto}\nNoticias ${noticias.length} · publicaciones ${pubs.length} · vídeos ${videos.length} · guías ${guias.length} · tesla ${tesla.length} · desde ${desde.toISOString()}`);
 if (DRY || !KEY) { console.log('DRY_RUN: no se envía.'); process.exit(0); }
 
 const hoy = madrid.toISOString().slice(0, 10);

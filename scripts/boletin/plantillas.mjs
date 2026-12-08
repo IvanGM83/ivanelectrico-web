@@ -33,6 +33,7 @@ const confirmar = marco('Un clic y estás dentro.', `
   ${boton('{{ doubleoptin }}', 'Sí, quiero recibirlo')}
   <p style="margin:0 0 6px;color:${C.tinta};font-weight:700">Esto es lo que te llegará:</p>
   ${lista([
+    'Las actualizaciones de Tesla de la semana y qué funciones llegan a España.',
     'Las noticias del coche eléctrico y Tesla en España, con su fuente.',
     'Los vídeos nuevos del canal, sin tener que buscarlos.',
     'Los cambios que te afectan: ayudas, FSD, precio de la recarga y nuevos Superchargers.',
@@ -44,6 +45,7 @@ const bienvenida = marco('Ya estás dentro. Esto es lo que más se consulta.', `
   ${h1('¡Bienvenido a bordo!')}
   <p style="margin:0 0 14px">Ya estás suscrito. El primer resumen te llegará en el próximo envío. Mientras tanto, esto es lo que más se consulta en la web:</p>
   ${lista([
+    `<a href="${SITE}/guias/actualizaciones-tesla/?utm_source=bienvenida&utm_medium=email" style="color:${C.tinta};font-weight:700">Actualizaciones de Tesla</a>. Qué trae la última versión y qué llega a España.`,
     `<a href="${SITE}/guias/fsd-espana/?utm_source=bienvenida&utm_medium=email" style="color:${C.tinta};font-weight:700">FSD en España: estado actualizado</a>. Qué falta para que llegue a tu Tesla.`,
     `<a href="${SITE}/guias/cuanto-cuesta-cargar-coche-electrico/?utm_source=bienvenida&utm_medium=email" style="color:${C.tinta};font-weight:700">Cuánto cuesta cargar un eléctrico</a>. En casa, en Supercharger y el dato real de 2,9 céntimos/km.`,
     `<a href="${SITE}/calculadora/?utm_source=bienvenida&utm_medium=email" style="color:${C.tinta};font-weight:700">Calculadora de ahorro</a>. Lo que ahorrarías tú con tus kilómetros.`,
