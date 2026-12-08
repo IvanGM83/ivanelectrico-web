@@ -29,6 +29,7 @@ fuentes:
   - { nombre: "Tesla Oracle: comienza el despliegue de FSD v15.0.2 (03/12/2026)", url: "https://www.teslaoracle.com/2026/12/03/tesla-begins-the-rollout-of-fsd-v15-0-2-official-release-notes-first-impressions/" }
   - { nombre: "Tesla Oracle: Musk sitúa FSD v15 en la actualización de Navidad (21/11/2026)", url: "https://www.teslaoracle.com/2026/11/21/tesla-fsd-v15-to-go-wide-release-with-the-2026-holiday-update-and-mind-bending-reality-renders-in-december-says-musk/" }
   - { nombre: "Híbridos y Eléctricos: Grok llega a los Tesla en España con la 2026.2.6", url: "https://www.hibridosyelectricos.com/coches/partir-ahora-tambien-en-espana-coches-electricos-tesla-seran-poco-mas-inteligentes-con-implementacion-esta-tecnologia_85241_102.html" }
+  - { nombre: "TeslaFi: versiones de software y despliegue en la flota", url: "https://www.teslafi.com/firmware.php" }
   - { nombre: "Tesla España: actualizaciones de software", url: "https://www.tesla.com/es_es/support/software-updates" }
 cambios:
   - { fecha: 2026-12-08, texto: "Creación de la guía con las versiones 2026.44.3.x, FSD v15.0.2 y la previa de la actualización de Navidad." }
