@@ -28,7 +28,7 @@ resumen: "Dos frases: qué ha pasado y por qué importa en España."
 fecha: AAAA-MM-DD
 categoria: Tesla | Ayudas | Mercado | Conducción autónoma | Recarga | Tecnología
 imagen: /img/noticias/AAAA-MM-DD-slug-corto.jpg
-imagenAlt: "Portada de Iván Eléctrico: <titular>"
+imagenAlt: "<titular>. <escena de la foto> (imagen generada con IA)"
 video: ID_YOUTUBE   # solo si hay un vídeo del canal sobre el tema (src/data/videos.json o el feed)
 claves:
   - "3 a 5 claves con los datos principales"
