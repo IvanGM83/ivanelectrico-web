@@ -22,7 +22,9 @@ let toca;
 if (ahora < FIN_PRUEBA) toca = semana % 2 === 0 ? 0 : 4;
 else toca = DIA_FIJO === 'jueves' ? 4 : 0;
 const nombreDia = toca === 0 ? 'domingo' : 'jueves';
-if (dow !== toca && process.env.FORZAR !== '1') { console.log(`Hoy no toca (toca ${nombreDia}).`); process.exit(0); }
+// GitHub a veces retrasa los cron muchas horas: se acepta también el día siguiente.
+const forzar = process.env.FORZAR === '1';
+if (!forzar && dow !== toca && dow !== (toca + 1) % 7) { console.log(`Hoy no toca (toca ${nombreDia}).`); process.exit(0); }
 
 async function brevo(ruta, opts = {}) {
   const r = await fetch(`https://api.brevo.com/v3${ruta}`, { ...opts, headers: { 'api-key': KEY, 'content-type': 'application/json', accept: 'application/json', ...(opts.headers || {}) } });
@@ -38,6 +40,7 @@ if (KEY) {
     const c = await brevo('/emailCampaigns?status=sent&limit=20&sort=desc');
     const ult = c.campaigns?.find((x) => x.name?.startsWith('Resumen'))?.sentDate;
     if (ult) desde = new Date(ult);
+    if (ult && !forzar && process.env.PRUEBA !== '1' && ahora - new Date(ult) < 2.5 * 864e5) { console.log('Ya se envió un resumen hace menos de 3 días.'); process.exit(0); }
   } catch (e) { console.warn('No se pudo leer la última campaña:', e.message); }
 }
 

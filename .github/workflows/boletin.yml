@@ -1,7 +1,7 @@
 name: Boletín semanal
 on:
   schedule:
-    - cron: '0 8 * * 0,4'   # 9:00 en Madrid (horario de invierno) domingos y jueves; el script decide cuál toca
+    - cron: '0 8 * * 0,1,4,5'   # 9:00 en Madrid; lunes y viernes son reserva si GitHub retrasa el envío. El script decide si toca
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Solo generar, sin enviar', type: boolean, default: true }
