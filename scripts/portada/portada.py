@@ -77,6 +77,7 @@ def main():
     ap.add_argument("--dato", default="")
     ap.add_argument("--pose", choices=POSES.keys())
     ap.add_argument("--fondo", help="Foto de fondo relacionada con la noticia")
+    ap.add_argument("--credito", default="", help="Autoría y licencia de una foto real, p. ej. 'Foto: Autor · Wikimedia Commons · CC BY 4.0'")
     ap.add_argument("--salida", required=True)
     a = ap.parse_args()
 
@@ -143,6 +144,11 @@ def componer(img, d, a):
     fm = fuente("Inter-Bold.ttf", 26)
     d.line([(margen, H - 70), (margen + 60, H - 70)], fill=MENTA, width=4)
     d.text((margen + 76, H - 70), "IVANELECTRICO.COM", font=fm, fill=PLATA, anchor="lm")
+    if a.credito:
+        fcr = fuente("Inter-Bold.ttf", 15)
+        tw = d.textlength(a.credito, font=fcr)
+        d.rounded_rectangle([W - tw - 40, H - 44, W - 16, H - 16], radius=6, fill=(3, 11, 12))
+        d.text((W - 28, H - 30), a.credito, font=fcr, fill=PLATA, anchor="rm")
 
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
     img.convert("RGB").save(a.salida, quality=86, optimize=True)

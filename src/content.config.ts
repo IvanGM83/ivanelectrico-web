@@ -35,6 +35,8 @@ const noticias = defineCollection({
     video: z.string().optional(),
     imagen: z.string().optional(),
     imagenAlt: z.string().optional(),
+    imagenCredito: z.string().optional(),
+    imagenCreditoUrl: z.string().url().optional(),
   }),
 });
 

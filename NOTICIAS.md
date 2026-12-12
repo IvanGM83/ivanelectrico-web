@@ -28,7 +28,8 @@ resumen: "Dos frases: qué ha pasado y por qué importa en España."
 fecha: AAAA-MM-DD
 categoria: Tesla | Ayudas | Mercado | Conducción autónoma | Recarga | Tecnología
 imagen: /img/noticias/AAAA-MM-DD-slug-corto.jpg
-imagenAlt: "<titular>. <escena de la foto> (imagen generada con IA)"
+imagenAlt: "<titular>. <escena de la foto>"
+# imagenCredito / imagenCreditoUrl: solo si la foto es real (sección 4)
 video: ID_YOUTUBE   # solo si hay un vídeo del canal sobre el tema (src/data/videos.json o el feed)
 claves:
   - "3 a 5 claves con los datos principales"
@@ -42,28 +43,38 @@ qué ha pasado · contexto · qué cambia para un conductor en España · qué f
 
 - Todo con palabras propias: nada de copiar párrafos; como mucho una cita textual de menos de 15 palabras por fuente.
 - Tono informativo y directo. No atribuir opiniones a Iván. Si hay valoración, que sea del medio o de PULSE y quede claro.
-- Sin fotos de prensa ni imágenes de terceros: la única imagen es la portada, con fondo generado con IA (sección 4).
+- Sin fotos de prensa ni de agencias: la única imagen es la portada (sección 4), con foto libre de Wikimedia Commons acreditada o generada con IA.
 - Enlaza, si existe, una publicación relacionada de `/publicaciones/`.
 
 ## 4. Portada (obligatoria)
 
-Cada portada lleva una **foto de fondo realista y relacionada con la noticia**, generada con el conector Magnific. PULSE ya no sale en las portadas nuevas.
+Cada portada lleva de fondo una **foto realista y muy relacionada con la noticia**: lo que se ve tiene que contar de qué va antes de leer el titular (el modelo concreto, el lugar, la tecnología o el dato del que se habla). Nada de fotos genéricas que valdrían para cualquier noticia.
 
-1. **Fondo.** Llama a `magnific_start` y después a `images_generate` con `aspectRatio: "16:9"` y un prompt en español así:
-   «Fotografía realista de <escena concreta de la noticia>. <Luz y lugar>. Encuadre panorámico con el motivo principal en el tercio derecho y el lado izquierdo despejado y más oscuro. Sin texto, sin logotipos legibles, sin personas reconocibles.»
-   - La escena tiene que ver con la noticia: el modelo o vehículo del que se habla, un Supercharger, una fábrica, una carretera española, un salpicadero con la pantalla, un robotaxi en una ciudad…
-   - Varía escena, luz y lugar respecto a las últimas portadas (mira `public/img/noticias/`). Que no se repita el mismo coche en la misma carretera.
-   - Nunca personas reales (Musk, políticos…), ni escenas que parezcan una foto real de un hecho concreto (un accidente, una reunión, un acto). Es una imagen ilustrativa.
-   - Espera con `creations_wait`, descarga la `url` con `curl -s -o /tmp/fondo.png "<url>"` y ábrela para comprobar que es realista, encaja y no tiene texto raro ni coches deformes. Si no vale, genera otra (máximo 2 intentos).
+1. **Fondo: elige la vía en este orden.**
+
+   **a) Foto real, solo si es buena y libre.** Busca en Wikimedia Commons con la API (no hace falta navegador):
+   `curl -s -A "ivanelectrico-bot/1.0 (https://ivanelectrico.com)" "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrsearch=<términos>&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|extmetadata|size"`
+   Úsala solo si se cumple todo:
+   - Licencia CC0, dominio público, CC BY o CC BY-SA (`LicenseShortName`). Nunca fotos de agencias, prensa, X, webs de marcas ni nada sin licencia clara.
+   - Muestra exactamente el tema (el Cybercab, la gigafactoría de Berlín, un Supercharger español…), con calidad buena (≥1280 px de ancho, nítida, bien expuesta).
+   - Sin personas reconocibles en primer plano ni logotipos ajenos destacados.
+   Descárgala con el mismo `-A` a `/tmp/fondo.jpg`, ábrela para comprobarla y pasa `--credito "Foto: <autor> · Wikimedia Commons · <licencia>"` al script. En el frontmatter añade `imagenCredito` con ese mismo texto e `imagenCreditoUrl` con la página del archivo en Commons. Si la licencia es CC BY-SA, el crédito lo dice y basta.
+
+   **b) Si no hay foto real que cumpla, genérala con Magnific.** `magnific_start` y luego `images_generate` con `aspectRatio: "16:9"` y un prompt en español así:
+   «Fotografía realista de <escena concreta y específica de la noticia>. <Luz, lugar y detalle que la sitúe>. Encuadre panorámico con el motivo principal en el tercio derecho y el lado izquierdo despejado y más oscuro. Pantallas y carteles sin texto, sin logotipos legibles, sin personas reconocibles.»
+   - **PULSE en la foto**: inclúyelo cuando aporte (noticias prácticas, de recarga, de software, de conducción autónoma, o cuando PULSE opina), más o menos una de cada tres portadas. Pasa `references: [{"type": "image", "identifier": "MBiElZPDCm"}]` (PULSE de referencia) y escribe en el prompt «el robot de la imagen de referencia, mismo diseño, colores y visor, <acción concreta en la escena>». PULSE en el tercio derecho, interactuando con la escena (mirando el cargador, junto al coche, ante la pantalla), no posando.
+   - Varía escena, luz y lugar respecto a las últimas portadas (mira `public/img/noticias/`).
+   - Nunca personas reales (Musk, políticos…) ni escenas que parezcan la foto real de un hecho concreto (un accidente, una reunión, un acto).
+   - Espera con `creations_wait`, descarga la `url` con `curl -s -o /tmp/fondo.png "<url>"` y ábrela. Recházala si no es realista, si no se entiende de qué va, si hay texto deformado o legible inventado, si PULSE no se parece a la referencia o si el coche está deformado. Máximo 2 intentos.
 2. **Portada:**
 
 ```bash
 pip install pillow numpy --break-system-packages -q 2>/dev/null
 python3 scripts/portada/portada.py --titulo "Titular corto, 4-9 palabras" --categoria "<categoría>" \
-  [--dato "+49,9 %"] --fondo /tmp/fondo.png --salida public/img/noticias/AAAA-MM-DD-slug-corto.jpg
+  [--dato "+49,9 %"] --fondo /tmp/fondo.png [--credito "Foto: …"] --salida public/img/noticias/AAAA-MM-DD-slug-corto.jpg
 ```
 
-3. En el frontmatter, `imagenAlt` describe la escena y termina en «(imagen generada con IA)».
+3. En el frontmatter, `imagenAlt` describe la escena. Si es generada, termina en «(imagen generada con IA)».
 4. Si Magnific falla o no quedan usos gratis del día, genera la portada sin `--fondo` (sale con PULSE) y dilo en el mensaje final.
 5. No cambies las portadas de noticias ya publicadas.
 

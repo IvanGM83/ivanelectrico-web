@@ -44,7 +44,7 @@ const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - 
       </div>
     </header>
     <div class="wrap">
-      {d.imagen && <div class="art-media"><Foto src={d.imagen} alt={d.imagenAlt ?? ''} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 860px" nombre={`img-${n.id}`} /></div>}
+      {d.imagen && <div class="art-media"><Foto src={d.imagen} alt={d.imagenAlt ?? ''} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 860px" nombre={`img-${n.id}`} />{d.imagenCredito && <p class="art-credito">{d.imagenCreditoUrl ? <a href={d.imagenCreditoUrl} rel="noopener license">{d.imagenCredito}</a> : d.imagenCredito}</p>}</div>}
       <div class="art-grid">
         <div class="art-cuerpo">
           {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}

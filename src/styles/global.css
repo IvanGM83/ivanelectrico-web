@@ -451,3 +451,5 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .tema-sel{display:inline-flex;gap:2px;padding:3px;border-radius:12px;border:1px solid var(--linea-f)}
 .tema-sel button{font:500 13px var(--texto-f);color:var(--suave);background:none;border:0;padding:7px 12px;border-radius:9px;cursor:pointer}
 .tema-sel button[aria-pressed=true]{background:var(--noche-3);color:var(--texto)}
+
+.art-credito{margin:8px 0 0;font-size:.78rem;color:var(--texto-2)}.art-credito a{color:inherit}
