@@ -3,7 +3,9 @@
 
 Uso:
   python3 scripts/portada/portada.py --titulo "Titular" --categoria Tesla \
-      [--dato "+49,9 %"] [--pose incredulidad|manos] --salida public/img/noticias/slug.jpg
+      [--dato "+49,9 %"] [--fondo foto.png] [--pose incredulidad|manos] --salida public/img/noticias/slug.jpg
+
+Con --fondo, la foto ocupa toda la portada y PULSE no aparece (salvo que se pida --pose).
 """
 import argparse, hashlib, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -33,6 +35,26 @@ def fondo():
     return img
 
 
+def fondo_foto(ruta):
+    f = Image.open(ruta).convert("RGB")
+    esc = max(W / f.width, H / f.height)
+    f = f.resize((round(f.width * esc), round(f.height * esc)), Image.LANCZOS)
+    x, y = (f.width - W) // 2, (f.height - H) // 2
+    f = f.crop((x, y, x + W, y + H))
+    oscuro = Image.new("RGB", (W, H), (3, 11, 12))
+    mascara = Image.new("L", (W, H), 0)
+    m = ImageDraw.Draw(mascara)
+    for i in range(W):
+        t = max(0.0, 1 - i / (W * 0.72))
+        m.line([(i, 0), (i, H)], fill=int(255 * (0.18 + 0.72 * t ** 1.3)))
+    abajo = Image.new("L", (W, H), 0)
+    a = ImageDraw.Draw(abajo)
+    for j in range(H - 200, H):
+        a.line([(0, j), (W, j)], fill=int(170 * (j - (H - 200)) / 200))
+    mascara = Image.fromarray(__import__("numpy").maximum(__import__("numpy").array(mascara), __import__("numpy").array(abajo)))
+    return Image.composite(oscuro, f, mascara)
+
+
 def envolver(texto, f, ancho, d):
     lineas, actual = [], ""
     for p in texto.split():
@@ -54,12 +76,20 @@ def main():
     ap.add_argument("--categoria", default="Noticia")
     ap.add_argument("--dato", default="")
     ap.add_argument("--pose", choices=POSES.keys())
+    ap.add_argument("--fondo", help="Foto de fondo relacionada con la noticia")
     ap.add_argument("--salida", required=True)
     a = ap.parse_args()
 
-    img = fondo()
+    img = fondo_foto(a.fondo) if a.fondo else fondo()
     d = ImageDraw.Draw(img)
 
+    if not a.fondo or a.pose:
+        pulse(img, a)
+    d = ImageDraw.Draw(img)
+    componer(img, d, a)
+
+
+def pulse(img, a):
     pose = a.pose or list(POSES)[int(hashlib.md5(a.titulo.encode()).hexdigest(), 16) % len(POSES)]
     p = Image.open(os.path.join(D, POSES[pose])).convert("RGBA")
     p = p.crop(p.getbbox())
@@ -77,13 +107,16 @@ def main():
     x = W - p.width + 40
     img.paste(brillo, (x, H - p.height), brillo)
     img.paste(p, (x, H - p.height), p)
-    d = ImageDraw.Draw(img)
 
+
+def componer(img, d, a):
     margen, ancho_txt = 64, 700
     fc = fuente("Inter-Black.ttf", 24)
     chip = a.categoria.upper()
     cw = d.textlength(chip, font=fc) + 36
     d.rounded_rectangle([margen, 60, margen + cw, 104], radius=22, fill=(8, 40, 34), outline=MENTA, width=2)
+    if a.fondo:
+        d.rounded_rectangle([margen, 60, margen + cw, 104], radius=22, fill=(3, 11, 12), outline=MENTA, width=2)
     d.text((margen + 18, 82), chip, font=fc, fill=MENTA, anchor="lm")
 
     texto = a.titulo.upper()

@@ -42,18 +42,32 @@ qué ha pasado · contexto · qué cambia para un conductor en España · qué f
 
 - Todo con palabras propias: nada de copiar párrafos; como mucho una cita textual de menos de 15 palabras por fuente.
 - Tono informativo y directo. No atribuir opiniones a Iván. Si hay valoración, que sea del medio o de PULSE y quede claro.
-- Sin fotos de prensa ni imágenes de terceros: la única imagen es la portada generada.
+- Sin fotos de prensa ni imágenes de terceros: la única imagen es la portada, con fondo generado con IA (sección 4).
 - Enlaza, si existe, una publicación relacionada de `/publicaciones/`.
 
 ## 4. Portada (obligatoria)
 
+Cada portada lleva una **foto de fondo realista y relacionada con la noticia**, generada con el conector Magnific. PULSE ya no sale en las portadas nuevas.
+
+1. **Fondo.** Llama a `magnific_start` y después a `images_generate` con `aspectRatio: "16:9"` y un prompt en español así:
+   «Fotografía realista de <escena concreta de la noticia>. <Luz y lugar>. Encuadre panorámico con el motivo principal en el tercio derecho y el lado izquierdo despejado y más oscuro. Sin texto, sin logotipos legibles, sin personas reconocibles.»
+   - La escena tiene que ver con la noticia: el modelo o vehículo del que se habla, un Supercharger, una fábrica, una carretera española, un salpicadero con la pantalla, un robotaxi en una ciudad…
+   - Varía escena, luz y lugar respecto a las últimas portadas (mira `public/img/noticias/`). Que no se repita el mismo coche en la misma carretera.
+   - Nunca personas reales (Musk, políticos…), ni escenas que parezcan una foto real de un hecho concreto (un accidente, una reunión, un acto). Es una imagen ilustrativa.
+   - Espera con `creations_wait`, descarga la `url` con `curl -s -o /tmp/fondo.png "<url>"` y ábrela para comprobar que es realista, encaja y no tiene texto raro ni coches deformes. Si no vale, genera otra (máximo 2 intentos).
+2. **Portada:**
+
 ```bash
-pip install pillow --break-system-packages -q 2>/dev/null
+pip install pillow numpy --break-system-packages -q 2>/dev/null
 python3 scripts/portada/portada.py --titulo "Titular corto, 4-9 palabras" --categoria "<categoría>" \
-  [--dato "+49,9 %"] --salida public/img/noticias/AAAA-MM-DD-slug-corto.jpg
+  [--dato "+49,9 %"] --fondo /tmp/fondo.png --salida public/img/noticias/AAAA-MM-DD-slug-corto.jpg
 ```
 
-`--dato` solo con una cifra verificada de la noticia (≤ 10 caracteres). Abre la imagen y comprueba que el texto se lee entero y no pisa a PULSE.
+3. En el frontmatter, `imagenAlt` describe la escena y termina en «(imagen generada con IA)».
+4. Si Magnific falla o no quedan usos gratis del día, genera la portada sin `--fondo` (sale con PULSE) y dilo en el mensaje final.
+5. No cambies las portadas de noticias ya publicadas.
+
+`--dato` solo con una cifra verificada de la noticia (≤ 10 caracteres). Abre la imagen y comprueba que el texto se lee entero y que el motivo de la foto no queda tapado por el titular.
 
 ## 5. Publicar
 
