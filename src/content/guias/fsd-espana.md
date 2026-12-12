@@ -2,17 +2,17 @@
 titulo: "FSD en España: estado actualizado"
 resumen: "Dónde está la conducción supervisada de Tesla (FSD, en Europa «Tesla Assisted Driving») para los coches matriculados en España: quién lo ha aprobado, qué se vota en la UE y qué faltaría después."
 publicado: 2026-12-07
-actualizado: 2026-12-07
+actualizado: 2026-12-12
 orden: 1
 claves:
-  - "A 7 de diciembre de 2026, el FSD no está disponible para coches matriculados en España."
-  - "La votación europea (comité TCMV) está fijada para el 15 de diciembre de 2026, tras varios aplazamientos."
+  - "A 12 de diciembre de 2026, el FSD no está disponible para coches matriculados en España."
+  - "La votación europea (comité TCMV) está fijada para el 15 de diciembre de 2026, tras varios aplazamientos. Francia votará a favor y Alemania ve buenas opciones de acuerdo (9 de diciembre de 2026)."
   - "Países Bajos lo aprobó el 10 de abril de 2026; 12 países lo reconocen y suman el 28,7 % de la población de la UE."
   - "Para aprobarse en toda la UE hace falta doble mayoría, con al menos el 65 % de la población."
   - "Aunque se apruebe, falta que Tesla lo despliegue en España y fije precio; la actualización aprobada es para HW4."
 faq:
   - p: "¿Está el FSD de Tesla disponible en España?"
-    r: "No a 7 de diciembre de 2026. Depende de la votación europea del 15 de diciembre de 2026 y, si sale adelante, de que Tesla lo despliegue en España."
+    r: "No a 12 de diciembre de 2026. Depende de la votación europea del 15 de diciembre de 2026 y, si sale adelante, de que Tesla lo despliegue en España."
   - p: "¿Qué se vota el 15 de diciembre?"
     r: "Si la aprobación neerlandesa del sistema de conducción supervisada de Tesla se extiende a toda la UE. Lo vota el Comité Técnico de Vehículos de Motor (TCMV), con doble mayoría de países y población."
   - p: "¿Qué pasa si la UE vota que no?"
@@ -28,12 +28,14 @@ fuentes:
   - { nombre: "Híbridos y Eléctricos: la Comisión decide en diciembre (27/11/2026)", url: "https://www.hibridosyelectricos.com/coches/la-comision-europea-decide-en-diciembre-si-le-da-a-tesla-la-oportunidad-que-suplica-elon-musk_90841_102.html" }
   - { nombre: "RDW: actualización del sistema de Tesla (HW4+)", url: "https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update" }
   - { nombre: "Philippe Tabarot: Francia votará a favor (04/12/2026)", url: "https://twitter.com/PhilippeTabarot/status/2128806633266413803" }
+  - { nombre: "Reuters vía MarketScreener: Alemania espera un acuerdo de la UE en los próximos días (09/12/2026)", url: "https://www.marketscreener.com/news/germany-expects-eu-agreement-on-tesla-assisted-driving-tech-in-coming-days-ce7850dbd880f626" }
   - { nombre: "DGT: marco de pruebas de vehículos automatizados", url: "https://www.dgt.es/muevete-con-seguridad/vehiculos-seguros/conduccion-automatizada/marco-pruebas-vehiculos-automatizados/" }
 cambios:
+  - { fecha: 2026-12-12, texto: "Alemania, por boca de su ministro de Transportes, ve buenas opciones de acuerdo europeo antes del voto del 15 de diciembre." }
   - { fecha: 2026-12-07, texto: "Creación de la guía. Votación europea fijada para el 15 de diciembre; Francia anuncia su voto a favor." }
 ---
 
-## Estado a 7 de diciembre de 2026
+## Estado a 12 de diciembre de 2026
 
 El sistema de conducción supervisada de Tesla, conocido como **FSD (Supervised)** en Estados Unidos y como **Tesla Assisted Driving** en Europa, **no está disponible para coches matriculados en España**. Su llegada depende de una votación europea y, después, de que Tesla lo active aquí.
 
@@ -48,7 +50,7 @@ El sistema de conducción supervisada de Tesla, conocido como **FSD (Supervised)
 
 ## Qué se decide el 15 de diciembre
 
-El Comité Técnico de Vehículos de Motor, donde están los reguladores de los Veintisiete, vota si la homologación neerlandesa vale para toda la Unión. La fecha ya se aplazó varias veces, así que conviene esperar a la confirmación oficial del resultado. Francia anunció el 4 de diciembre que votará a favor, lo que acerca, pero no garantiza, la mayoría de población.
+El Comité Técnico de Vehículos de Motor, donde están los reguladores de los Veintisiete, vota si la homologación neerlandesa vale para toda la Unión. La fecha ya se aplazó varias veces, así que conviene esperar a la confirmación oficial del resultado. Francia anunció el 4 de diciembre que votará a favor y, el 9 de diciembre, el ministro alemán de Transportes, Steffen Bilger, dijo a Reuters que ve buenas opciones de acuerdo en los próximos días. Alemania había objetado el nombre «Full Self-Driving» y el comportamiento del sistema con la velocidad. Ambos votos acercan, pero no garantizan, la mayoría de población. Más detalle en la [noticia del 12 de diciembre](/noticias/2026-12-12-fsd-europa-alemania-votacion-15-diciembre/).
 
 ## Si sale que sí: lo que quedaría
 
