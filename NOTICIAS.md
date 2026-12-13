@@ -37,8 +37,9 @@ fuentes:
   - { nombre: "Medio u organismo: título (DD/MM/AAAA)", url: "https://..." }
 ---
 
-Cuerpo de 250 a 450 palabras con subtítulos `##`:
-qué ha pasado · contexto · qué cambia para un conductor en España · qué falta por saber.
+Cuerpo de 500 a 750 palabras con 4-6 subtítulos `##`:
+qué ha pasado · contexto y antecedentes · datos y detalles verificados · qué cambia para un conductor o comprador en España · qué falta por saber.
+Desarrolla cada apartado con 2-3 párrafos: cifras con su fuente, comparación con otros mercados o versiones anteriores y consecuencias prácticas. Más largo no es meter relleno: cada párrafo aporta un dato o una explicación nueva.
 ```
 
 - Todo con palabras propias: nada de copiar párrafos; como mucho una cita textual de menos de 15 palabras por fuente.
