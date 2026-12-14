@@ -2,17 +2,17 @@
 titulo: "Actualizaciones de Tesla: qué trae cada versión y qué llega a España"
 resumen: "Las últimas actualizaciones de software de Tesla explicadas en español: novedades de cada versión, cuáles funcionan en los coches matriculados en España y qué trae la actualización de Navidad de 2026 (versión 2026.44.25), que empezó a llegar el 12 de diciembre."
 publicado: 2026-12-08
-actualizado: 2026-12-13
+actualizado: 2026-12-14
 orden: 2
 claves:
   - "La actualización de Navidad de 2026 es la versión 2026.44.25: empezó a desplegarse el 12 de diciembre y, según TeslaFi, hay coches europeos (Reino Unido, Portugal) en la primera tanda."
   - "Trae mensajes con Grok, bots de Grok, cámara trasera en pantalla, mandos de asientos y retrovisores, editor de vinilos, HBO Max, Disney+ y modo Papá Noel; varias funciones son solo para coches con procesador AMD."
-  - "La 2026.44.25 no incluye FSD v15, que sigue en una rama aparte, solo en Norteamérica y con HW4; en España el FSD no está disponible."
+  - "La 2026.44.25 no incluye FSD v15. El 13 de diciembre apareció la 2026.44.25.6, que une la actualización de Navidad con FSD v15.1.1, pero solo para Norteamérica y con HW4 (2 coches en TeslaFi a 14 de diciembre); en España el FSD no está disponible."
   - "Las funciones marcadas como «disponibles en todo el mundo» llegan también a España; las de conducción supervisada (FSD), no."
   - "Cada coche recibe la actualización por tandas: que salga una versión no significa que llegue a todos el mismo día."
 faq:
   - p: "¿Cuál es la última actualización de Tesla?"
-    r: "A 13 de diciembre de 2026, la más reciente es la 2026.44.25, la actualización de Navidad, que empezó a desplegarse por tandas el 12 de diciembre, también en Europa. La rama anterior más extendida es la 2026.44.3."
+    r: "A 14 de diciembre de 2026, la que se está desplegando en España y Europa es la 2026.44.25, la actualización de Navidad, que empezó a llegar por tandas el 12 de diciembre (291 coches en TeslaFi, el 2,4 % de su muestra). La 2026.44.25.6, del 13 de diciembre, añade FSD v15.1.1 y es para Norteamérica. La rama más extendida sigue siendo la 2026.44.3."
   - p: "¿Cuándo sale la actualización de Navidad de Tesla 2026?"
     r: "Tesla la anunció el 8 de diciembre de 2026 y empezó a enviarla el 12 de diciembre como versión 2026.44.25. Llega por tandas, con coches europeos en la primera oleada; Tesla no ha dado el ritmo del despliegue. No incluye el FSD v15, que sigue limitado a Norteamérica."
   - p: "¿Llegan a España todas las novedades?"
@@ -37,21 +37,25 @@ fuentes:
   - { nombre: "Híbridos y Eléctricos: Grok llega a los Tesla en España con la 2026.2.6", url: "https://www.hibridosyelectricos.com/coches/partir-ahora-tambien-en-espana-coches-electricos-tesla-seran-poco-mas-inteligentes-con-implementacion-esta-tecnologia_85241_102.html" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.5 (09/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.5/release-notes" }
   - { nombre: "TeslaFi: versiones de software y despliegue en la flota", url: "https://www.teslafi.com/firmware.php" }
+  - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.6 (FSD 15.1.1, 13/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.6/release-notes" }
+  - { nombre: "Not a Tesla App: versión 2026.46.3.2 (13/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.46.3.2/release-notes" }
+  - { nombre: "Not a Tesla App: notas de la versión 2026.38.300 (12/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.38.300/release-notes" }
   - { nombre: "Tesla España: actualizaciones de software", url: "https://www.tesla.com/es_es/support/software-updates" }
 cambios:
+  - { fecha: 2026-12-14, texto: "Nuevas versiones en el historial: 2026.44.25.6 (Navidad + FSD v15.1.1, Norteamérica), 2026.46.3.2 y 2026.38.300. Despliegue de la 2026.44.25 según TeslaFi." }
   - { fecha: 2026-12-13, texto: "La actualización de Navidad ya se despliega como 2026.44.25 (12 de diciembre), también en Europa: notas oficiales en lugar de lo anunciado, tabla de funciones por procesador y nueva fila en el historial. Sin FSD v15." }
   - { fecha: 2026-12-11, texto: "Nueva versión 2026.44.25.5 (9 de diciembre) en el historial, vista en Not a Tesla App y sin despliegue en la flota todavía." }
   - { fecha: 2026-12-09, texto: "Actualización de Navidad 2026 anunciada: las previsiones se sustituyen por la lista oficial. Nuevas versiones 2026.38.6.13 (FSD 15.0.3) y 2026.45.3.1 en el historial." }
   - { fecha: 2026-12-08, texto: "Creación de la guía con las versiones 2026.44.3.x, FSD v15.0.2 y la previa de la actualización de Navidad." }
 ---
 
-## Estado a 13 de diciembre de 2026
+## Estado a 14 de diciembre de 2026
 
 | | Versión | ¿En España? |
 |---|---|---|
-| Actualización de Navidad 2026 | **2026.44.25** (desde el 12 de diciembre) | Sí, por tandas; coches europeos en la primera oleada |
+| Actualización de Navidad 2026 | **2026.44.25** (desde el 12 de diciembre; 291 coches y 78 pendientes en TeslaFi a 14 de diciembre) | Sí, por tandas; coches europeos en la primera oleada |
 | Rama general anterior | **2026.44.3.x** (desde el 26 de noviembre) | Sí |
-| Conducción supervisada más reciente | **FSD v15.0.3** (2026.38.6.13, desde el 7 de diciembre) | No: solo Norteamérica y HW4 |
+| Conducción supervisada más reciente | **FSD v15.1.1** (2026.44.25.6, desde el 13 de diciembre; 2 coches en TeslaFi) | No: solo Norteamérica y HW4 |
 
 ## Lo nuevo que sí llega a España
 
@@ -103,6 +107,9 @@ TeslAnt indica que los coches europeos que van por la versión 2026.45.3.1 neces
 
 | Versión | Fecha | Lo más importante | ¿En España? |
 |---|---|---|---|
+| 2026.46.3.2 | 13 dic 2026 | Sin notas publicadas. Solo en Not a Tesla App; no aparece en TeslaFi | Sin confirmar |
+| 2026.44.25.6 | 13 dic 2026 | Actualización de Navidad + FSD v15.1.1 (Reality View, portabicicletas, frenado ante radares). En Not a Tesla App y TeslaFi (2 coches) | Solo las funciones de Navidad; el FSD, no |
+| 2026.38.300 | 12 dic 2026 | Ajustes de FSD v15 (intermitente más silencioso, aviso de «toma el control», modo Calma) y app Self-Driving en Model S y X antiguos. Solo en Not a Tesla App | No (rama FSD) |
 | 2026.44.25 | 12 dic 2026 | Actualización de Navidad: mensajes con Grok, cámara trasera en pantalla, mandos de asientos, editor de vinilos, HBO Max, Disney+, modo Papá Noel. Sin FSD v15. En Not a Tesla App y TeslaFi (vía TeslAnt) | Sí, por tandas |
 | 2026.44.25.5 | 9 dic 2026 | Botón de Grok en «buscar en la ruta», avisos de cámaras sucias más visibles en coches sin FSD y menú de Servicio rediseñado. Solo en Not a Tesla App, sin coches aún en TeslaFi; no confirmada como la de Navidad | Funciones mundiales, sin despliegue aún |
 | 2026.38.6.13 | 7 dic 2026 | FSD v15.0.3, correcciones (Norteamérica) | No |
