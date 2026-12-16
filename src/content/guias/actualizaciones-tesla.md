@@ -2,7 +2,7 @@
 titulo: "Actualizaciones de Tesla: qué trae cada versión y qué llega a España"
 resumen: "Las últimas actualizaciones de software de Tesla explicadas en español: novedades de cada versión, cuáles funcionan en los coches matriculados en España y qué trae la actualización de Navidad de 2026 (versión 2026.44.25), que empezó a llegar el 12 de diciembre."
 publicado: 2026-12-08
-actualizado: 2026-12-14
+actualizado: 2026-12-16
 orden: 2
 claves:
   - "La actualización de Navidad de 2026 es la versión 2026.44.25: empezó a desplegarse el 12 de diciembre y, según TeslaFi, hay coches europeos (Reino Unido, Portugal) en la primera tanda."
@@ -38,10 +38,12 @@ fuentes:
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.5 (09/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.5/release-notes" }
   - { nombre: "TeslaFi: versiones de software y despliegue en la flota", url: "https://www.teslafi.com/firmware.php" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.6 (FSD 15.1.1, 13/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.6/release-notes" }
+  - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.7 (FSD 15.1.2, 15/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.7/release-notes" }
   - { nombre: "Not a Tesla App: versión 2026.46.3.2 (13/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.46.3.2/release-notes" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.38.300 (12/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.38.300/release-notes" }
   - { nombre: "Tesla España: actualizaciones de software", url: "https://www.tesla.com/es_es/support/software-updates" }
 cambios:
+  - { fecha: 2026-12-16, texto: "Nueva versión 2026.44.25.7 (FSD v15.1.2, Norteamérica) en el historial, según Not a Tesla App; TeslaFi no cargó. Nota sobre la aprobación europea de Tesla Assisted Driving." }
   - { fecha: 2026-12-14, texto: "Nuevas versiones en el historial: 2026.44.25.6 (Navidad + FSD v15.1.1, Norteamérica), 2026.46.3.2 y 2026.38.300. Despliegue de la 2026.44.25 según TeslaFi." }
   - { fecha: 2026-12-13, texto: "La actualización de Navidad ya se despliega como 2026.44.25 (12 de diciembre), también en Europa: notas oficiales en lugar de lo anunciado, tabla de funciones por procesador y nueva fila en el historial. Sin FSD v15." }
   - { fecha: 2026-12-11, texto: "Nueva versión 2026.44.25.5 (9 de diciembre) en el historial, vista en Not a Tesla App y sin despliegue en la flota todavía." }
@@ -55,7 +57,7 @@ cambios:
 |---|---|---|
 | Actualización de Navidad 2026 | **2026.44.25** (desde el 12 de diciembre; 291 coches y 78 pendientes en TeslaFi a 14 de diciembre) | Sí, por tandas; coches europeos en la primera oleada |
 | Rama general anterior | **2026.44.3.x** (desde el 26 de noviembre) | Sí |
-| Conducción supervisada más reciente | **FSD v15.1.1** (2026.44.25.6, desde el 13 de diciembre; 2 coches en TeslaFi) | No: solo Norteamérica y HW4 |
+| Conducción supervisada más reciente | **FSD v15.1.2** (2026.44.25.7, desde el 15 de diciembre, según Not a Tesla App) | No: solo Norteamérica y HW4. La UE aprobó Tesla Assisted Driving el 15 de diciembre, pero aún no está activo en España |
 
 ## Lo nuevo que sí llega a España
 
@@ -107,6 +109,7 @@ TeslAnt indica que los coches europeos que van por la versión 2026.45.3.1 neces
 
 | Versión | Fecha | Lo más importante | ¿En España? |
 |---|---|---|---|
+| 2026.44.25.7 | 15 dic 2026 | Actualización de Navidad + FSD v15.1.2 (HW4). Corrección sobre la 2026.44.25.6: Not a Tesla App mantiene las mismas notas. Solo en Not a Tesla App | Solo las funciones de Navidad; el FSD, no |
 | 2026.46.3.2 | 13 dic 2026 | Sin notas publicadas. Solo en Not a Tesla App; no aparece en TeslaFi | Sin confirmar |
 | 2026.44.25.6 | 13 dic 2026 | Actualización de Navidad + FSD v15.1.1 (Reality View, portabicicletas, frenado ante radares). En Not a Tesla App y TeslaFi (2 coches) | Solo las funciones de Navidad; el FSD, no |
 | 2026.38.300 | 12 dic 2026 | Ajustes de FSD v15 (intermitente más silencioso, aviso de «toma el control», modo Calma) y app Self-Driving en Model S y X antiguos. Solo en Not a Tesla App | No (rama FSD) |
