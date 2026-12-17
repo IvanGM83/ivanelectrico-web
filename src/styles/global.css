@@ -453,3 +453,14 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .tema-sel button[aria-pressed=true]{background:var(--noche-3);color:var(--texto)}
 
 .art-credito{margin:8px 0 0;font-size:.78rem;color:var(--texto-2)}.art-credito a{color:inherit}
+
+/* ——— Escritorio ancho: más contenido y menos margen vacío ——— */
+@media(min-width:1500px){:root{--max:1400px}}
+.ultimo li:nth-child(n+6){display:none}
+@media(min-width:1200px){
+  .ultimo li:nth-child(n+6){display:block}
+  .guias{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .noticias{grid-template-columns:1fr 1fr;column-gap:40px}
+  .noticia{grid-template-columns:200px 1fr;gap:20px;align-items:start}
+  .noticia p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}

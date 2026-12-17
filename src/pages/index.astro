@@ -36,7 +36,7 @@ const cinta = entradas.slice(0, 8);
       </a>
       <div class="ultimo">
         <h2>Lo último</h2>
-        <ol>{resto.slice(0, 5).map((e) => (
+        <ol>{resto.slice(0, 7).map((e) => (
           <li><a href={e.url}><Foto src={e.imagen} width={176} height={99} sizes="176px" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
         ))}</ol>
       </div>
@@ -59,7 +59,7 @@ const cinta = entradas.slice(0, 8);
         {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
       </div>
     </div>
-    <div class="edit" id="rejilla">{pubs.slice(0, 7).map((p, n) => <Pieza p={p} xl={n === 0} />)}</div>
+    <div class="edit" id="rejilla">{pubs.slice(0, 6).map((p, n) => <Pieza p={p} xl={n === 0} />)}</div>
     <p style="margin-top:32px"><a class="btn btn-s" href="/publicaciones/">Ver todas las publicaciones</a></p>
   </section>
 
@@ -78,7 +78,7 @@ const cinta = entradas.slice(0, 8);
 
   {nots.length > 0 && <section class="sec wrap" aria-labelledby="t-not" style="padding-top:0">
     <div class="sec-cab"><div><h2 class="t-sec" id="t-not">Noticias</h2><p class="sub">Tesla y movilidad eléctrica, una al día y con fuentes.</p></div><a class="btn btn-s" href="/noticias/">Todas las noticias</a></div>
-    <div class="noticias">{nots.slice(0, 4).map((n) => <ItemNoticia n={n} />)}</div>
+    <div class="noticias">{nots.slice(0, 6).map((n) => <ItemNoticia n={n} />)}</div>
   </section>}
 
   <div class="sec wrap" style="padding-top:0"><Newsletter /></div>
