@@ -37,7 +37,7 @@ const cinta = entradas.slice(0, 8);
       <div class="ultimo">
         <h2>Lo último</h2>
         <ol>{resto.slice(0, 7).map((e) => (
-          <li><a href={e.url}><Foto src={e.imagen} width={176} height={99} sizes="176px" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
+          <li><a href={e.url}><Foto src={e.imagen} width={320} height={180} sizes="(min-width: 1200px) 156px, 88px" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
         ))}</ol>
       </div>
     </div>
