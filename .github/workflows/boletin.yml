@@ -1,7 +1,7 @@
 name: Boletín semanal
 on:
   schedule:
-    - cron: '0 8 * * 0,1,4,5'   # 9:00 en Madrid; lunes y viernes son reserva si GitHub retrasa el envío. El script decide si toca
+    - cron: '17 */3 * * *'   # cada 3 h: el script prepara el resumen el día antes y Brevo lo envía a las 9:00 en punto
   workflow_dispatch:
     inputs:
       dry_run: { description: 'Solo generar, sin enviar', type: boolean, default: true }

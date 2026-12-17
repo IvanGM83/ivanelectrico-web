@@ -5,9 +5,11 @@ export function GET() {
 
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 ${ia.map((b) => `User-agent: ${b}`).join('\n')}
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://ivanelectrico.com/sitemap-index.xml
 Sitemap: https://ivanelectrico.com/news-sitemap.xml

@@ -15,16 +15,34 @@ const KEY = process.env.BREVO_API_KEY;
 const DRY = process.env.DRY_RUN === '1';
 
 const ahora = new Date();
-const madrid = new Date(ahora.toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
-const dow = madrid.getDay(); // 0 domingo, 4 jueves
-const semana = Math.floor((ahora - INICIO) / (7 * 864e5));
-let toca;
-if (ahora < FIN_PRUEBA) toca = semana % 2 === 0 ? 0 : 4;
-else toca = DIA_FIJO === 'jueves' ? 4 : 0;
-const nombreDia = toca === 0 ? 'domingo' : 'jueves';
-// GitHub a veces retrasa los cron muchas horas: se acepta también el día siguiente.
 const forzar = process.env.FORZAR === '1';
-if (!forzar && dow !== toca && dow !== (toca + 1) % 7) { console.log(`Hoy no toca (toca ${nombreDia}).`); process.exit(0); }
+
+// Hora de Madrid -> instante UTC (maneja horario de verano).
+function madridAUtc(y, m, d, h) {
+  const guess = new Date(Date.UTC(y, m, d, h));
+  const enMadrid = new Date(guess.toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+  return new Date(guess - (enMadrid - guess));
+}
+function diaQueToca(fecha) {
+  const semana = Math.floor((fecha - INICIO) / (7 * 864e5));
+  if (fecha < FIN_PRUEBA) return semana % 2 === 0 ? 0 : 4;
+  return DIA_FIJO === 'jueves' ? 4 : 0;
+}
+// Próximo envío: el primer día (de hoy a 7 días) que coincide con el que toca esa semana, a las 9:00.
+// GitHub retrasa los cron horas, así que el workflow corre cada pocas horas y Brevo programa el envío exacto.
+let objetivo = null;
+for (let i = -1; i <= 7 && !objetivo; i++) {
+  const d = new Date(ahora.toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+  d.setDate(d.getDate() + i);
+  const t = madridAUtc(d.getFullYear(), d.getMonth(), d.getDate(), 9);
+  if (d.getDay() === diaQueToca(t) && ahora < new Date(+t + 14 * 36e5)) objetivo = t;
+}
+const toca = diaQueToca(objetivo);
+const nombreDia = toca === 0 ? 'domingo' : 'jueves';
+const fechaObjetivo = objetivo.toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' });
+const faltan = (objetivo - ahora) / 36e5;
+if (!forzar && faltan > 36) { console.log(`Próximo resumen: ${fechaObjetivo} (${nombreDia}) 9:00. Aún no toca prepararlo.`); process.exit(0); }
+const madrid = new Date(objetivo.toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
 
 async function brevo(ruta, opts = {}) {
   const r = await fetch(`https://api.brevo.com/v3${ruta}`, { ...opts, headers: { 'api-key': KEY, 'content-type': 'application/json', accept: 'application/json', ...(opts.headers || {}) } });
@@ -33,15 +51,20 @@ async function brevo(ruta, opts = {}) {
   return t ? JSON.parse(t) : {};
 }
 
-// Desde cuándo: último resumen enviado, o 7 días atrás.
+// Desde cuándo: último resumen enviado, o 7 días atrás. Si ya hay uno enviado o programado para esta fecha, no se repite.
 let desde = new Date(ahora - 7 * 864e5);
 if (KEY) {
   try {
-    const c = await brevo('/emailCampaigns?status=sent&limit=20&sort=desc');
-    const ult = c.campaigns?.find((x) => x.name?.startsWith('Resumen'))?.sentDate;
-    if (ult) desde = new Date(ult);
-    if (ult && !forzar && process.env.PRUEBA !== '1' && ahora - new Date(ult) < 2.5 * 864e5) { console.log('Ya se envió un resumen hace menos de 3 días.'); process.exit(0); }
-  } catch (e) { console.warn('No se pudo leer la última campaña:', e.message); }
+    const nombreRes = `Resumen ${fechaObjetivo}`;
+    for (const estado of ['queued', 'sent', 'inProcess']) {
+      const c = await brevo(`/emailCampaigns?status=${estado}&limit=20&sort=desc`);
+      if (!forzar && process.env.PRUEBA !== '1' && c.campaigns?.some((x) => x.name?.startsWith(nombreRes))) { console.log(`El resumen del ${fechaObjetivo} ya está ${estado === 'queued' ? 'programado' : 'enviado'}.`); process.exit(0); }
+      if (estado === 'sent') {
+        const ult = c.campaigns?.find((x) => x.name?.startsWith('Resumen'))?.sentDate;
+        if (ult) desde = new Date(ult);
+      }
+    }
+  } catch (e) { console.warn('No se pudo leer las campañas:', e.message); }
 }
 
 function frontmatter(f) {
@@ -122,7 +145,7 @@ const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta n
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
   <tr><td style="background:${C.noche};border-radius:16px 16px 0 0;padding:26px 20px">
     <a href="${utm(SITE)}" style="text-decoration:none"><img src="${SITE}/img/logo-email.png" width="170" alt="Iván Eléctrico" style="display:block;border:0;height:auto"></a>
-    <p style="margin:14px 0 0;font:15px/1.5 Arial,sans-serif;color:#c9d6d9">Lo importante del coche eléctrico en España, del ${fecha(desde)} al ${fecha(ahora)}.</p>
+    <p style="margin:14px 0 0;font:15px/1.5 Arial,sans-serif;color:#c9d6d9">Lo importante del coche eléctrico en España, del ${fecha(desde)} al ${fecha(objetivo < ahora ? ahora : objetivo)}.</p>
   </td></tr>
   <tr><td style="background:#ffffff;padding:28px 20px 8px;border-radius:0 0 16px 16px">
     <p style="margin:0 0 22px;font:16px/1.6 Arial,sans-serif;color:${C.suave}">Hola. Esta semana hay ${total} novedad${total === 1 ? '' : 'es'} sobre el coche eléctrico en España${noticias.length ? `, y la más destacada es esta: ${esc(principal.titulo.charAt(0).toLowerCase() + principal.titulo.slice(1))}` : ''}. Aquí tienes el resumen, con enlace a cada artículo y sus fuentes.</p>
@@ -140,10 +163,11 @@ fs.writeFileSync('dist-boletin/resumen.html', html.replace('{{ mirror }}', ''));
 console.log(`Asunto: ${asunto}\nNoticias ${noticias.length} · publicaciones ${pubs.length} · vídeos ${videos.length} · guías ${guias.length} · tesla ${tesla.length} · desde ${desde.toISOString()}`);
 if (DRY || !KEY) { console.log('DRY_RUN: no se envía.'); process.exit(0); }
 
-const hoy = madrid.toISOString().slice(0, 10);
+const programar = process.env.PRUEBA !== '1' && objetivo - ahora > 10 * 60e3;
 const camp = await brevo('/emailCampaigns', { method: 'POST', body: JSON.stringify({
-  name: `${process.env.PRUEBA === '1' ? 'Prueba' : 'Resumen'} ${hoy} (${nombreDia})`, subject: (process.env.PRUEBA === '1' ? '[Prueba] ' : '') + asunto, previewText: previa, sender: REMITENTE, replyTo: RESPONDER,
+  name: `${process.env.PRUEBA === '1' ? 'Prueba' : 'Resumen'} ${fechaObjetivo} (${nombreDia})`,
+  ...(programar ? { scheduledAt: objetivo.toISOString() } : {}), subject: (process.env.PRUEBA === '1' ? '[Prueba] ' : '') + asunto, previewText: previa, sender: REMITENTE, replyTo: RESPONDER,
   htmlContent: html.replace('{{ mirror }}', ''), recipients: { listIds: [LISTA] },
 }) });
-await brevo(`/emailCampaigns/${camp.id}/sendNow`, { method: 'POST' });
-console.log('Enviada la campaña', camp.id);
+if (programar) console.log(`Programada la campaña ${camp.id} para ${objetivo.toISOString()}`);
+else { await brevo(`/emailCampaigns/${camp.id}/sendNow`, { method: 'POST' }); console.log('Enviada la campaña', camp.id); }
