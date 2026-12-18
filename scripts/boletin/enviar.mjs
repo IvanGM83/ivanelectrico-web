@@ -28,10 +28,10 @@ function diaQueToca(fecha) {
   if (fecha < FIN_PRUEBA) return semana % 2 === 0 ? 0 : 4;
   return DIA_FIJO === 'jueves' ? 4 : 0;
 }
-// Próximo envío: el primer día (de hoy a 7 días) que coincide con el que toca esa semana, a las 9:00.
+// Próximo envío: el primer día (de hoy a 14 días; con la alternancia puede haber 10 días entre envíos) que coincide con el que toca esa semana, a las 9:00.
 // GitHub retrasa los cron horas, así que el workflow corre cada pocas horas y Brevo programa el envío exacto.
 let objetivo = null;
-for (let i = -1; i <= 7 && !objetivo; i++) {
+for (let i = -1; i <= 14 && !objetivo; i++) {
   const d = new Date(ahora.toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
   d.setDate(d.getDate() + i);
   const t = madridAUtc(d.getFullYear(), d.getMonth(), d.getDate(), 9);
