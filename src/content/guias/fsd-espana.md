@@ -2,7 +2,7 @@
 titulo: "FSD en España: estado actualizado"
 resumen: "Dónde está la conducción supervisada de Tesla (FSD, en Europa «Tesla Assisted Driving») para los coches matriculados en España: quién lo ha aprobado, qué decidió la UE el 15 de diciembre de 2026 y qué falta para activarlo."
 publicado: 2026-12-07
-actualizado: 2026-12-16
+actualizado: 2026-12-20
 orden: 1
 claves:
   - "El 15 de diciembre de 2026, los países de la UE (comité TCMV) aprobaron por mayoría cualificada extender a toda la Unión la homologación neerlandesa de Tesla Assisted Driving."
@@ -20,8 +20,9 @@ faq:
   - p: "¿Es conducción autónoma?"
     r: "No. Es un sistema de nivel 2 supervisado: el conductor sigue siendo responsable y debe vigilar en todo momento."
   - p: "¿Funcionará en mi Tesla con HW3?"
-    r: "La aprobación de la autoridad neerlandesa RDW cubre coches con HW4 (AI4) o superior. Los HW3 quedan fuera de esta homologación."
+    r: "La aprobación de la autoridad neerlandesa RDW cubre coches con HW4 (AI4) o superior. Los HW3 quedan fuera de esta homologación. Tesla lanzó el 18 de diciembre de 2026 una versión recortada, FSD v14 Lite, para los HW3 de Australia y Nueva Zelanda, pero no ha dicho si la presentará en Europa."
 fuentes:
+  - { nombre: "techAU: FSD v14 Lite llega a los Model 3 y Model Y con AI3 en Australia (18/12/2026)", url: "https://techau.com.au/tesla-is-finally-rolling-out-fsd-v14-lite-to-ai3-model-3-and-model-y-owners-in-australia-and-new-zealand/" }
   - { nombre: "Electrek: Tesla gana la votación de la UE para Assisted Driving (15/12/2026)", url: "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/" }
   - { nombre: "EVXL: la UE aprueba Tesla Assisted Driving; 15 países esperan a enero (15/12/2026)", url: "https://evxl.co/2026/12/15/eu-approves-tesla-assisted-driving-fsd-27-countries-january/" }
   - { nombre: "Somos Eléctricos: el FSD recibe luz verde en Europa (15/12/2026)", url: "https://www.somoselectricos.com/noticias-tesla/fsd-tesla-recibe-luz-verde-europa-cuando-podras-utilizarlo-espana-que-necesitas-activarlo/20261215200522066178.html" }
@@ -34,6 +35,7 @@ fuentes:
   - { nombre: "Reuters vía MarketScreener: Alemania espera un acuerdo de la UE en los próximos días (09/12/2026)", url: "https://www.marketscreener.com/news/germany-expects-eu-agreement-on-tesla-assisted-driving-tech-in-coming-days-ce7850dbd880f626" }
   - { nombre: "DGT: marco de pruebas de vehículos automatizados", url: "https://www.dgt.es/muevete-con-seguridad/vehiculos-seguros/conduccion-automatizada/marco-pruebas-vehiculos-automatizados/" }
 cambios:
+  - { fecha: 2026-12-20, texto: "Tesla lanza FSD v14 Lite para HW3 en Australia y Nueva Zelanda; en Europa la aprobación sigue limitada a HW4." }
   - { fecha: 2026-12-16, texto: "La UE aprueba el 15 de diciembre extender Tesla Assisted Driving a los 27 países. Falta la decisión formal de la Comisión (enero de 2027) y el despliegue de Tesla en España." }
   - { fecha: 2026-12-12, texto: "Alemania, por boca de su ministro de Transportes, ve buenas opciones de acuerdo europeo antes del voto del 15 de diciembre." }
   - { fecha: 2026-12-07, texto: "Creación de la guía. Votación europea fijada para el 15 de diciembre; Francia anuncia su voto a favor." }
