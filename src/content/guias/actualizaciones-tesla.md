@@ -2,7 +2,7 @@
 titulo: "Actualizaciones de Tesla: qué trae cada versión y qué llega a España"
 resumen: "Las últimas actualizaciones de software de Tesla explicadas en español: novedades de cada versión, cuáles funcionan en los coches matriculados en España y qué trae la actualización de Navidad de 2026 (versión 2026.44.25), que empezó a llegar el 12 de diciembre."
 publicado: 2026-12-08
-actualizado: 2026-12-23
+actualizado: 2026-12-24
 orden: 2
 claves:
   - "La actualización de Navidad de 2026 es la versión 2026.44.25: empezó a desplegarse el 12 de diciembre y, según TeslaFi, hay coches europeos (Reino Unido, Portugal) en la primera tanda."
@@ -40,6 +40,9 @@ fuentes:
   - { nombre: "Not a Tesla App: cambios detectados en la versión 2026.44.100 (21/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.100/release-notes" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.11 (FSD 15.1.4, 22/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.11/release-notes" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.3 (23/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.3/release-notes" }
+  - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.12 (FSD 15.1.6, 23/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.12/release-notes" }
+  - { nombre: "TeslaNorth: Model S y X reciben FSD v15.1.6 y la actualización de Navidad (23/12/2026)", url: "https://teslanorth.com/2026/12/23/tesla-model-s-x-fsd-v15-1-6-holiday-update/" }
+  - { nombre: "Not a Tesla App: listado de versiones de software", url: "https://www.notateslaapp.com/software-updates/" }
   - { nombre: "TeslaFi: versiones de software y despliegue en la flota", url: "https://www.teslafi.com/firmware.php" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.6 (FSD 15.1.1, 13/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.6/release-notes" }
   - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.7 (FSD 15.1.2, 15/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.7/release-notes" }
@@ -48,6 +51,7 @@ fuentes:
   - { nombre: "Not a Tesla App: notas de la versión 2026.38.300 (12/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.38.300/release-notes" }
   - { nombre: "Tesla España: actualizaciones de software", url: "https://www.tesla.com/es_es/support/software-updates" }
 cambios:
+  - { fecha: 2026-12-24, texto: "Nuevas 2026.44.25.12 (Navidad + FSD v15.1.6, Norteamérica, acceso anticipado; llega también a Model S, según TeslaNorth) y 2026.45.100 (etiquetada en Not a Tesla App como FSD 14.3.13 para Europa, sin notas legibles), ambas del 23 de diciembre. TeslaFi no cargó (redirige a otra dirección)." }
   - { fecha: 2026-12-23, texto: "Nuevas 2026.44.25.11 (Navidad + FSD v15.1.4, Norteamérica, 22 de diciembre) y 2026.44.25.3 (correcciones sobre la rama de Navidad, 23 de diciembre); la 2026.44.25.2 sube a más del 30 % de la flota, según Not a Tesla App; TeslaFi no cargó (redirige a otra dirección). Alemania aprueba Tesla Assisted Driving el 22 de diciembre." }
   - { fecha: 2026-12-22, texto: "Nueva 2026.44.100 (21 de diciembre, sin notas oficiales ni despliegue) y notas completas de la 2026.44.25.2, que ya llega a más del 14 % de la flota, según Not a Tesla App; TeslaFi no cargó." }
   - { fecha: 2026-12-21, texto: "Nueva 2026.44.25.2 (20 de diciembre, correcciones sobre la rama de Navidad, 0,8 % de la flota), según Not a Tesla App; TeslaFi no cargó." }
@@ -68,7 +72,7 @@ cambios:
 |---|---|---|
 | Actualización de Navidad 2026 | **2026.44.25** (desde el 12 de diciembre; 291 coches y 78 pendientes en TeslaFi a 14 de diciembre) | Sí, por tandas; coches europeos en la primera oleada |
 | Rama general anterior | **2026.44.3.x** (desde el 26 de noviembre) | Sí |
-| Conducción supervisada más reciente | **FSD v15.1.4** (2026.44.25.11, desde el 22 de diciembre, en primeras tandas, según Not a Tesla App) | No: solo Norteamérica y HW4. En Europa, Tesla Assisted Driving (FSD v14) ya está aprobado en 13 países de la UE, Alemania incluida desde el 22 de diciembre, pero aún no en España |
+| Conducción supervisada más reciente | **FSD v15.1.6** (2026.44.25.12, desde el 23 de diciembre, en acceso anticipado según Not a Tesla App; TeslaNorth la ve ya en un Model S Plaid) | No: solo Norteamérica y HW4. En Europa, Tesla Assisted Driving (FSD v14) ya está aprobado en 13 países de la UE, Alemania incluida desde el 22 de diciembre, pero aún no en España |
 
 ## Lo nuevo que sí llega a España
 
@@ -120,6 +124,8 @@ TeslAnt indica que los coches europeos que van por la versión 2026.45.3.1 neces
 
 | Versión | Fecha | Lo más importante | ¿En España? |
 |---|---|---|---|
+| 2026.45.100 | 23 dic 2026 | Not a Tesla App la etiqueta como «FSD 14.3.13 Europe» (1,5 % de su flota), pero su página de notas no se pudo leer: sin funciones confirmadas. Solo en Not a Tesla App; TeslaFi no cargó | Sin confirmar: en España el FSD sigue sin aprobar |
+| 2026.44.25.12 | 23 dic 2026 | Actualización de Navidad + FSD (Supervised) v15.1.6 para Norteamérica, en acceso anticipado: nieve en el modo Papá Noel (HW4), trineo y minimapa en Reality View. TeslaNorth la ve ya instalada en un Model S Plaid. Solo en Not a Tesla App; TeslaFi no cargó | Solo las funciones de Navidad; el FSD, no |
 | 2026.44.25.3 | 23 dic 2026 | Correcciones sobre la rama de Navidad: mismas funciones mundiales que la 2026.44.25.2, sin FSD. Primeros coches (2 en el listado de Not a Tesla App). Solo en Not a Tesla App; TeslaFi no cargó | Sí, las funciones de Navidad, por tandas |
 | 2026.44.25.11 | 22 dic 2026 | Actualización de Navidad + FSD (Supervised) v15.1.4 para Norteamérica (HW4); Not a Tesla App mantiene las mismas notas de FSD que la versión anterior (Reality View, frenado ante radares, modo portabicicletas). 0,2 % de la flota. Solo en Not a Tesla App; TeslaFi no cargó | Solo las funciones de Navidad; el FSD, no |
 | 2026.44.100 | 21 dic 2026 | Sin notas oficiales: Not a Tesla App solo detecta cambios no documentados (nieve en el modo Papá Noel, minimapa en Reality View, Grok en coches Intel). Aún sin despliegue en la flota. Solo en Not a Tesla App; TeslaFi no cargó | Sin confirmar |
