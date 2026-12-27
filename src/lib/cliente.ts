@@ -1,12 +1,12 @@
 type Item = { t: string; d: string; u: string; k: string; i: string; x: string };
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-let indice: Item[] | null = null;
+let indice: Promise<Item[]> | null = null;
 let globalListo = false;
 
 async function cargarIndice() {
-  if (!indice) indice = await fetch('/buscar.json').then((r) => r.json()).catch(() => []);
-  return indice!;
+  indice ??= fetch('/buscar.json').then((r) => r.json()).catch(() => { indice = null; return []; });
+  return indice;
 }
 
 function busqueda() {
@@ -14,10 +14,12 @@ function busqueda() {
   if (!dlg) return;
   const input = dlg.querySelector('input')!;
   const lista = dlg.querySelector('.busca-res')!;
-  let sel = 0;
+  let sel = 0, turno = 0;
   const pintar = async () => {
+    const mio = ++turno;
     const q = norm(input.value.trim());
     const todo = await cargarIndice();
+    if (mio !== turno) return; // ya se ha escrito otra cosa
     const palabras = q.split(/\s+/).filter(Boolean);
     const res = (palabras.length
       ? todo.map((it) => {
