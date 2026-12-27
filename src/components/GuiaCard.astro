@@ -1,0 +1,6 @@
+---
+interface Props { url: string; titulo: string; respuesta?: string; act: string; h?: string; }
+const { url, titulo, respuesta, act, h = 'h3' } = Astro.props;
+const H = h as any;
+---
+<a class="guia" href={url}><span class="act">{act}</span><H class="tit">{titulo}</H>{respuesta && <p>{respuesta}</p>}<span class="ir" aria-hidden="true">Abrir la guía</span></a>

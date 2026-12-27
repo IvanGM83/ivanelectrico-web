@@ -6,15 +6,15 @@ const nots = (await getCollection('noticias')).sort((a, b) => +b.data.fecha - +a
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Noticias de Iván Eléctrico', url: 'https://ivanelectrico.com/noticias/', inLanguage: 'es-ES', mainEntity: { '@type': 'ItemList', itemListElement: nots.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://ivanelectrico.com/noticias/${x.id}/`, name: x.data.titulo })) } }];
 const cats = [...new Set(nots.map((n) => n.data.categoria))];
 ---
-<Base jsonld={jsonld} titulo="Noticias" descripcion="Noticias de Tesla, ayudas, recarga y conducción autónoma en España y Europa, con fuentes enlazadas.">
+<Base jsonld={jsonld} titulo="Noticias de Tesla y coche eléctrico en España" descripcion="La noticia del día sobre Tesla, ayudas, recarga, mercado y conducción autónoma en España y Europa, verificada y con sus fuentes enlazadas.">
   <div class="wrap pag-cab">
     <h1>Noticias</h1>
     <p class="sub">Tesla, ayudas, recarga y conducción autónoma en España y Europa. Una al día, fechada y con sus fuentes.</p>
   </div>
   <section class="sec wrap" style="padding-top:32px">
-    {cats.length > 1 && <div class="filtros" data-filtros="#lista" role="group" aria-label="Filtrar por tema" style="margin-bottom:28px">
+    {cats.length > 1 && <div class="filtros" data-filtros="#lista" data-url role="group" aria-label="Filtrar por tema" style="margin-bottom:28px">
       <button type="button" aria-pressed="true">Todo</button>{cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
     </div>}
-    {nots.length ? <div class="noticias" id="lista">{nots.map((n) => <ItemNoticia n={n} />)}</div> : <p class="vacio">Todavía no hay noticias. La primera llega mañana a primera hora.</p>}
+    {nots.length ? <div class="noticias" id="lista" data-tandas="12">{nots.map((n, i) => <ItemNoticia n={n} h="h2" prioridad={i === 0} />)}</div> : <p class="vacio">Todavía no hay noticias. La primera llega mañana a primera hora.</p>}
   </section>
 </Base>

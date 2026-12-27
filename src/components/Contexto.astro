@@ -1,0 +1,7 @@
+---
+import { I } from '../lib/iconos';
+import { guiasDe, tituloGuia } from '../lib/relacion';
+interface Props { d: { titulo: string; resumen: string }; }
+const gs = await Promise.all(guiasDe(Astro.props.d).map(async (g) => ({ id: g.id, titulo: await tituloGuia(g.id) })));
+---
+{gs.length > 0 && <nav class="contexto" aria-label="Guías relacionadas"><span class="contexto-t"><Fragment set:html={I.rayo} />La guía completa, siempre al día</span>{gs.map((g) => <a href={`/guias/${g.id}/`}>{g.titulo}</a>)}</nav>}

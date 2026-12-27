@@ -4,13 +4,31 @@ import { ClientRouter } from 'astro:transitions';
 import { SITE } from '../lib/site';
 import { I, T, TEMA } from '../lib/iconos';
 import { organizacion, persona, sitio, grafo } from '../lib/schema';
-interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; publicado?: Date; modificado?: Date; seccion?: string; etiquetas?: string[]; markdown?: string; }
-const { titulo, descripcion = SITE.descripcion, imagen = '/img/og-default.jpg', tipo = 'website', jsonld = [], publicado, modificado, seccion, etiquetas = [], markdown } = Astro.props;
-const t = titulo ? `${titulo} | ${SITE.nombre}` : `${SITE.nombre}: Tesla y coche eléctrico en España, con datos reales`;
+interface Props { titulo?: string; descripcion?: string; imagen?: string; tipo?: 'website' | 'article'; jsonld?: object[]; publicado?: Date; modificado?: Date; seccion?: string; etiquetas?: string[]; markdown?: string; noindex?: boolean; }
+const { titulo, descripcion: desc = SITE.descripcion, imagen = '/img/og-default.jpg', tipo = 'website', jsonld = [], publicado, modificado, seccion, etiquetas = [], markdown, noindex = false } = Astro.props;
+// Google corta el título hacia 60 caracteres y la descripción hacia 155: se ajustan aquí, no en cada pieza.
+const recortar = (s: string, n = 158) => {
+  if (s.length <= n) return s;
+  const c = s.slice(0, n - 1), f = Math.max(c.lastIndexOf('. '), c.lastIndexOf('? '));
+  return f > 85 ? c.slice(0, f + 1) : c.slice(0, c.lastIndexOf(' ')).replace(/[,;:(]$/, '') + '…';
+};
+const descripcion = recortar(desc);
+const t = titulo ? (titulo.length + SITE.nombre.length + 3 <= 62 ? `${titulo} | ${SITE.nombre}` : titulo) : `${SITE.nombre}: Tesla y coche eléctrico en España, con datos reales`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const img = new URL(imagen, SITE.url).href;
 const ruta = Astro.url.pathname;
-const nav: [string, string][] = [['/noticias/', 'Noticias'], ['/guias/', 'Guías'], ['/publicaciones/', 'Publicaciones'], ['/videos/', 'Vídeos'], ['/calculadora/', 'Calculadora'], ['/ventajas/', 'Ventajas'], ['/servicios/voltregist/', 'VoltRegist']];
+const nav: [string, string][] = [['/noticias/', 'Noticias'], ['/guias/', 'Guías'], ['/calculadora/', 'Calculadora'], ['/publicaciones/', 'Publicaciones'], ['/videos/', 'Vídeos'], ['/ventajas/', 'Ventajas'], ['/servicios/voltregist/', 'VoltRegist']];
+const menu: [string, string, string][] = [
+  ['/noticias/', 'Noticias', 'Una al día, con fuentes'],
+  ['/guias/', 'Guías', 'FSD, ayudas, precios de carga'],
+  ['/calculadora/', 'Calculadora', 'Cuánto ahorras tú'],
+  ['/publicaciones/', 'Publicaciones', 'Los vídeos, por escrito'],
+  ['/videos/', 'Vídeos', 'Todo el canal'],
+  ['/ventajas/', 'Ventajas', 'Códigos para recargar'],
+  ['/servicios/voltregist/', 'VoltRegist', 'La app para apuntar cargas'],
+  ['/newsletter/', 'Boletín', 'Lo importante, por correo'],
+  ['/sobre/', 'Sobre', 'Quién está detrás'],
+];
 const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 'page' : undefined;
 ---
 <!doctype html>
@@ -23,12 +41,11 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang="es-ES" href={canonical} />
   <link rel="alternate" hreflang="x-default" href={canonical} />
-  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+  <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
   <meta name="author" content="Iván Eléctrico" />
   <meta name="msvalidate.01" content="6DE802FA877CE9E307FF1E0FC3E44839" />
   {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Versión en Markdown" />}
   <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-  <meta name="theme-color" content="#0E1F23" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title="Iván Eléctrico" href="/rss.xml" />
@@ -64,7 +81,7 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
       <a class="logo" href="/" aria-label="Iván Eléctrico, inicio"><img class="solo-oscuro" src="/brand/bloque-transparente.svg" alt="Iván Eléctrico" width="124" height="34" /><img class="solo-claro" src="/brand/bloque-claro.svg" alt="" width="124" height="34" /></a>
       <nav class="nav" aria-label="Principal">{nav.map(([h, l]) => <a href={h} aria-current={activo(h)}>{l}</a>)}</nav>
       <div class="acc">
-        <button class="buscar-btn" data-abrir-busca type="button"><Fragment set:html={I.buscar} />Buscar en la web<kbd>⌘K</kbd></button>
+        <button class="buscar-btn" data-abrir-busca type="button" aria-label="Buscar en la web" title="Buscar (⌘K o Ctrl+K)"><Fragment set:html={I.buscar} /><span aria-hidden="true">Buscar</span></button>
         <button class="tema-btn" type="button" data-tema-btn aria-label="Tema: según el sistema"><span data-i="sistema"><Fragment set:html={TEMA.sistema} /></span><span data-i="claro" hidden><Fragment set:html={TEMA.claro} /></span><span data-i="oscuro" hidden><Fragment set:html={TEMA.oscuro} /></span></button>
         <a class="btn btn-p" href={SITE.newsletter ? '/newsletter/' : SITE.redes.youtube} rel={SITE.newsletter ? undefined : 'noopener'}>Suscríbete</a>
       </div>
@@ -79,7 +96,8 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
           <p style="max-width:44ch;margin:0">Tesla y coche eléctrico en España con datos reales. Los vídeos los presenta PULSE, el copiloto de IA del canal, con voz sintética. Cada cifra lleva su fuente.</p>
         </div>
         <div><h2>Leer</h2><ul><li><a href="/noticias/">Noticias</a></li><li><a href="/guias/">Guías</a></li><li><a href="/publicaciones/">Publicaciones</a></li><li><a href="/videos/">Vídeos</a></li><li><a href="/rss.xml">RSS</a></li></ul></div>
-        <div><h2>Herramientas</h2><ul><li><a href="/calculadora/">Calculadora de ahorro</a></li><li><a href="/ventajas/">Ventajas al cargar</a></li><li><a href="/servicios/voltregist/">VoltRegist</a></li><li><a href="/sobre/">Sobre el proyecto</a></li><li><a href={`mailto:${SITE.email}`}>Colaboraciones</a></li><li><a href="/newsletter/">Boletín</a></li><li><a href="/privacidad/">Privacidad</a></li></ul></div>
+        <div><h2>Herramientas</h2><ul><li><a href="/calculadora/">Calculadora de ahorro</a></li><li><a href="/ventajas/">Ventajas al cargar</a></li><li><a href="/servicios/voltregist/">VoltRegist</a></li><li><a href="/newsletter/">Boletín</a></li></ul></div>
+        <div><h2>El proyecto</h2><ul><li><a href="/sobre/">Sobre Iván Eléctrico</a></li><li><a href="/sobre/#como-se-trabajan-los-datos">Cómo trabajamos los datos</a></li><li><a href={`mailto:${SITE.email}`}>Colaboraciones</a></li><li><a href="/privacidad/">Privacidad</a></li></ul></div>
         <div><h2>Síguenos</h2><ul><li><a href={SITE.redes.youtube} rel="me noopener">YouTube</a></li><li><a href={SITE.redes.tiktok} rel="me noopener">TikTok</a></li><li><a href={SITE.redes.instagram} rel="me noopener">Instagram</a></li><li><a href={SITE.redes.x} rel="me noopener">X</a></li></ul></div>
       </div>
       <div class="legal"><span>© {new Date().getFullYear()} Iván Eléctrico</span><div class="tema-sel" role="group" aria-label="Apariencia"><button type="button" data-tema-op="claro" aria-pressed="false">Claro</button><button type="button" data-tema-op="oscuro" aria-pressed="false">Oscuro</button><button type="button" data-tema-op="sistema" aria-pressed="true">Sistema</button></div><span>Web independiente, sin relación con Tesla, Inc.</span></div>
@@ -88,13 +106,23 @@ const activo = (h: string) => (h === '/' ? ruta === '/' : ruta.startsWith(h)) ? 
   <nav class="tabbar" aria-label="Navegación rápida">
     <a href="/" aria-current={activo('/')}><Fragment set:html={T.inicio} /><span>Inicio</span></a>
     <a href="/noticias/" aria-current={activo('/noticias/')}><Fragment set:html={T.noticias} /><span>Noticias</span></a>
-    <a href="/videos/" aria-current={activo('/videos/')}><Fragment set:html={T.videos} /><span>Vídeos</span></a>
+    <a href="/guias/" aria-current={activo('/guias/')}><Fragment set:html={T.guias} /><span>Guías</span></a>
     <a href="/calculadora/" aria-current={activo('/calculadora/')}><Fragment set:html={T.ahorro} /><span>Ahorro</span></a>
-    <button type="button" data-abrir-busca><Fragment set:html={T.buscar} /><span>Buscar</span></button>
+    <button type="button" data-abrir-menu aria-haspopup="dialog"><Fragment set:html={T.menu} /><span>Menú</span></button>
   </nav>
+  <dialog class="menu" id="menu" aria-label="Menú">
+    <div class="menu-cab"><strong>Menú</strong><button type="button" data-cerrar-menu aria-label="Cerrar el menú"><Fragment set:html={T.cerrar} /></button></div>
+    <nav aria-label="Todas las secciones"><ul>
+      {menu.map(([h, l, d]) => <li><a href={h} aria-current={activo(h)}><b>{l}</b><small>{d}</small></a></li>)}
+    </ul></nav>
+    <div class="menu-pie">
+      <div class="tema-sel" role="group" aria-label="Apariencia"><button type="button" data-tema-op="claro" aria-pressed="false">Claro</button><button type="button" data-tema-op="oscuro" aria-pressed="false">Oscuro</button><button type="button" data-tema-op="sistema" aria-pressed="true">Sistema</button></div>
+      <p><a href={SITE.redes.youtube} rel="me noopener">YouTube</a><a href={SITE.redes.tiktok} rel="me noopener">TikTok</a><a href={SITE.redes.instagram} rel="me noopener">Instagram</a><a href={SITE.redes.x} rel="me noopener">X</a></p>
+    </div>
+  </dialog>
   <dialog class="busca" id="busca" aria-label="Buscar">
     <div class="busca-in"><Fragment set:html={I.buscar} /><input type="search" placeholder="Busca FSD, ayudas, invierno, Supercharger…" aria-label="Buscar" autocomplete="off" /><kbd>Esc</kbd></div>
-    <ul class="busca-res" role="listbox"></ul>
+    <ul class="busca-res" aria-label="Resultados"></ul>
   </dialog>
   <script>
     import { initGlobal } from '../lib/cliente';

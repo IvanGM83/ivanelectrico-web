@@ -5,14 +5,14 @@ import { videos } from '../lib/youtube';
 import { SITE } from '../lib/site';
 const { largos, shorts } = await videos();
 ---
-<Base titulo="Vídeos" descripcion="Todos los vídeos del canal Iván Eléctrico en YouTube: Tesla, FSD, costes reales, ayudas y movilidad eléctrica en España.">
+<Base titulo="Vídeos sobre Tesla y coche eléctrico" descripcion="Todos los vídeos del canal Iván Eléctrico en YouTube: Tesla, FSD, costes reales, ayudas y movilidad eléctrica en España.">
   <div class="wrap pag-cab">
     <h1>Vídeos</h1>
     <p class="sub">Todo el canal de YouTube en un sitio. <a class="enlace" href={SITE.redes.youtube} rel="noopener">Suscríbete</a> para ver los nuevos el primer día.</p>
   </div>
   <section class="sec wrap" style="padding-top:32px">
-    <Rail titulo="Lo más reciente" videos={largos.slice(0, 10)} />
-    {shorts.length > 0 && <div style="margin-top:48px"><Rail titulo="Shorts" videos={shorts} cortos /></div>}
-    {largos.length > 10 && <div style="margin-top:48px"><Rail titulo="Archivo del canal" videos={largos.slice(10)} /></div>}
+    <Rail h="h2" rejilla titulo="Lo más reciente" videos={largos.slice(0, 8)} />
+    {shorts.length > 0 && <div style="margin-top:48px"><Rail h="h2" titulo="Shorts" videos={shorts} cortos /></div>}
+    {largos.length > 8 && <div style="margin-top:48px"><Rail h="h2" rejilla titulo="Archivo del canal" videos={largos.slice(8)} /></div>}
   </section>
 </Base>

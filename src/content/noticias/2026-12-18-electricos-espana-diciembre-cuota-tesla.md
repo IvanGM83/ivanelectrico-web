@@ -60,6 +60,6 @@ Diciembre llega tras un noviembre fuerte: ANFAC contó **18.641 turismos eléctr
 
 ## ¿Qué cambia para ti y qué falta por saber?
 
-Para quien compra ahora, el contexto pesa: los fondos del [Plan Auto+ para particulares están agotados](/publicaciones/plan-auto-agotado-ayudas-diciembre-2026/), así que parte de estas matriculaciones responde a pedidos anteriores y a la deducción del 15 % en el IRPF, que según ANFAC sigue disponible hasta final de año. Confirma siempre las condiciones en la fuente oficial antes de decidir.
+Para quien compra ahora, el contexto pesa: los fondos del [Plan Auto+ para particulares están agotados](/noticias/plan-auto-agotado-ayudas-diciembre-2026/), así que parte de estas matriculaciones responde a pedidos anteriores y a la deducción del 15 % en el IRPF, que según ANFAC sigue disponible hasta final de año. Confirma siempre las condiciones en la fuente oficial antes de decidir.
 
 Faltan por conocer los datos oficiales de cierre de mes de ANFAC (a principios de enero), si la cuota eléctrica pasará del 20 % en el mes completo y quién se queda con el liderato anual entre Tesla y BYD. Los datos diarios de la DGT son provisionales y pueden variar ligeramente entre registros.

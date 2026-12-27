@@ -1,4 +1,5 @@
 type Item = { t: string; d: string; u: string; k: string; i: string; x: string };
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 let indice: Item[] | null = null;
 let globalListo = false;
@@ -27,18 +28,19 @@ function busqueda() {
       : todo).slice(0, 8);
     sel = 0;
     lista.innerHTML = res.length
-      ? res.map((r, n) => `<li><a href="${r.u}" role="option" aria-selected="${n === 0}"${r.u.startsWith('http') ? ' rel="noopener"' : ''}>${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : '<span></span>'}<span><b>${r.t}</b><small>${r.k}</small></span></a></li>`).join('')
-      : `<li class="busca-vacio">No hay resultados para «${input.value}». Prueba con FSD, ayudas, invierno o Supercharger.</li>`;
+      ? res.map((r, n) => `<li><a href="${r.u}" ${n === 0 ? 'data-sel ' : ''}${r.u.startsWith('http') ? ' rel="noopener"' : ''}>${r.i ? `<img src="${r.i}" alt="" loading="lazy">` : '<span></span>'}<span><b>${esc(r.t)}</b><small>${esc(r.k)}</small></span></a></li>`).join('')
+      : `<li class="busca-vacio">No hay resultados para «${esc(input.value)}». Prueba con FSD, ayudas, invierno o Supercharger.</li>`;
   };
   const abrir = () => { if (!dlg.open) { dlg.showModal(); input.value = ''; pintar(); input.focus(); } };
   document.querySelectorAll('[data-abrir-busca]').forEach((b) => b.addEventListener('click', abrir));
   input.oninput = pintar;
   input.onkeydown = (e) => {
     const as = [...lista.querySelectorAll('a')];
+    if (!as.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length;
-      as.forEach((a, n) => a.setAttribute('aria-selected', String(n === sel)));
+      as.forEach((a, n) => a.toggleAttribute('data-sel', n === sel));
       as[sel]?.scrollIntoView({ block: 'nearest' });
     } else if (e.key === 'Enter' && as[sel]) { e.preventDefault(); as[sel].click(); }
   };
@@ -56,17 +58,71 @@ function busqueda() {
   }
 }
 
+const TANDA_ATTR = 'data-tanda';
+/** Listas largas: muestra N y un botón para ver más. El HTML lleva todo, así que sin JS se ve completo. */
+function tanda(lista: HTMLElement, reiniciar = true) {
+  const paso = Number(lista.dataset.tandas); if (!paso) return;
+  if (reiniciar) lista.dataset.vistas = String(paso);
+  const vistas = Number(lista.dataset.vistas);
+  const items = [...lista.children].filter((el) => !el.hasAttribute('data-oculto')) as HTMLElement[];
+  items.forEach((el, n) => el.toggleAttribute(TANDA_ATTR, n >= vistas));
+  let b = lista.nextElementSibling as HTMLButtonElement | null;
+  if (!b?.matches('.ver-mas')) {
+    b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-s ver-mas';
+    b.addEventListener('click', () => {
+      const desde = Number(lista.dataset.vistas); lista.dataset.vistas = String(desde + paso); tanda(lista, false);
+      ([...lista.children].filter((el) => !el.hasAttribute('data-oculto'))[desde] as HTMLElement | undefined)?.focus({ preventScroll: true });
+    });
+    lista.after(b);
+  }
+  b.hidden = items.length <= vistas;
+  b.textContent = `Ver ${Math.min(paso, items.length - vistas)} más`;
+}
+
 function filtros() {
+  document.querySelectorAll<HTMLElement>('[data-tandas]').forEach((l) => tanda(l));
   document.querySelectorAll<HTMLElement>('[data-filtros]').forEach((grupo) => {
-    const objetivo = document.querySelector(grupo.dataset.filtros!);
+    const objetivo = document.querySelector<HTMLElement>(grupo.dataset.filtros!);
     if (!objetivo) return;
-    grupo.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-      grupo.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const botones = [...grupo.querySelectorAll('button')];
+    const elegir = (b: HTMLButtonElement, animar = true) => {
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       const c = b.dataset.cat;
-      const aplicar = () => objetivo.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => el.toggleAttribute('data-oculto', !!c && el.dataset.cat !== c));
-      (document as any).startViewTransition ? (document as any).startViewTransition(aplicar) : aplicar();
-    }));
+      const aplicar = () => { objetivo.querySelectorAll<HTMLElement>('[data-cat]').forEach((el) => el.toggleAttribute('data-oculto', !!c && el.dataset.cat !== c)); tanda(objetivo); };
+      animar && (document as any).startViewTransition ? (document as any).startViewTransition(aplicar) : aplicar();
+      if (animar && 'url' in grupo.dataset) history.replaceState(history.state, '', c ? `?tema=${encodeURIComponent(c)}` : location.pathname);
+    };
+    botones.forEach((b) => b.addEventListener('click', () => elegir(b)));
+    const tema = new URLSearchParams(location.search).get('tema');
+    const ini = 'url' in grupo.dataset && tema && botones.find((b) => b.dataset.cat === tema);
+    if (ini) elegir(ini, false);
   });
+}
+
+function historiales() {
+  document.querySelectorAll<HTMLTableElement>('table[data-filas]').forEach((t) => {
+    if (t.dataset.listo) return; t.dataset.listo = '1';
+    t.classList.add('plegada');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-s ver-mas';
+    b.textContent = `Ver las ${Number(t.dataset.filas) - 8} anteriores`;
+    b.addEventListener('click', () => { t.classList.remove('plegada'); b.remove(); });
+    t.after(b);
+  });
+}
+
+/** «Hoy», «Ayer»… se recalculan en el navegador: la web es estática y el texto envejece. */
+function hace() {
+  const dia = (d: Date) => Math.floor((+d - d.getTimezoneOffset() * 6e4) / 864e5);
+  document.querySelectorAll<HTMLTimeElement>('time[data-hace]').forEach((el) => {
+    const f = new Date(el.dateTime), n = dia(new Date()) - dia(f);
+    el.textContent = n <= 0 ? 'Hoy' : n === 1 ? 'Ayer' : n < 7 ? `Hace ${n} días` : f.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  });
+}
+
+function menu() {
+  const m = document.getElementById('menu') as HTMLDialogElement | null; if (!m) return;
+  document.querySelectorAll('[data-abrir-menu]').forEach((b) => b.addEventListener('click', () => { if (!m.open) m.showModal(); }));
+  m.addEventListener('click', (e) => { const t = e.target as Element; if (t === m || t.closest('a,[data-cerrar-menu]')) m.close(); });
 }
 
 function railes() {
@@ -83,8 +139,7 @@ function lectura() {
   if (!art || !barra) return;
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.indice a')];
   const titulos = enlaces.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean) as HTMLElement[];
-  const cuerpo = art.querySelector('.art-cuerpo') ?? art;
-  const total = Math.max(1, Math.round((cuerpo.textContent ?? '').trim().split(/\s+/).length / 210));
+  const total = Number(art.dataset.min) || 1;
   const chip = document.createElement('div');
   chip.className = 'autonomia'; chip.setAttribute('aria-hidden', 'true');
   chip.innerHTML = '<span class="bat"><i></i></span><b></b>';
@@ -109,10 +164,14 @@ function lectura() {
   addEventListener('scroll', alScroll, { passive: true });
   document.addEventListener('astro:before-swap', () => removeEventListener('scroll', alScroll), { once: true });
   alScroll();
-  document.querySelector('[data-copiar]')?.addEventListener('click', async (e) => {
-    const b = e.currentTarget as HTMLElement;
-    try { await navigator.clipboard.writeText(location.href); b.setAttribute('aria-label', 'Enlace copiado'); b.style.color = 'var(--menta)'; } catch {}
-  });
+}
+
+function copiarEnlace() {
+  document.querySelectorAll<HTMLElement>('[data-copiar]').forEach((b) => b.addEventListener('click', async () => {
+    const aviso = b.parentElement!.querySelector('.copiado')!;
+    try { await navigator.clipboard.writeText(location.origin + location.pathname); aviso.textContent = 'Enlace copiado'; } catch { aviso.textContent = 'No se ha podido copiar'; }
+    setTimeout(() => (aviso.textContent = ''), 2500);
+  }));
 }
 
 const eur = (n: number, d = 0) => {
@@ -131,19 +190,35 @@ function calculadora() {
     f.querySelector<HTMLElement>('.carretera')!.style.setProperty('--p', ((km - +rango.min) / (+rango.max - +rango.min)) * 100 + '%');
     const gE = (km * ce / 100) * pe, gC = (km * cc / 100) * pc, ah = gC - gE;
     set('[data-o=km]', eur(km) + ' km');
-    set('[data-o=ahorro]', eur(Math.max(0, ah)));
+    // Si el eléctrico sale más caro, se dice.
+    set('[data-o=frase]', ah >= 0 ? 'Te ahorrarías al año' : 'Gastarías de más al año');
+    f.querySelector('.resultado')!.classList.toggle('peor', ah < 0);
+    set('[data-o=ahorro]', eur(Math.abs(ah)));
     set('[data-o=gE]', eur(gE) + ' €');
     set('[data-o=gC]', eur(gC) + ' €');
     set('[data-o=kmE]', eur(km ? gE / km * 100 : 0, 1) + ' c€/km');
     set('[data-o=kmC]', eur(km ? gC / km * 100 : 0, 1) + ' c€/km');
-    set('[data-o=cinco]', eur(Math.max(0, ah) * 5) + ' €');
-    set('[data-o=mes]', eur(Math.max(0, ah) / 12) + ' €');
+    set('[data-o=cinco]', eur(Math.abs(ah) * 5) + ' €');
+    set('[data-o=mes]', eur(Math.abs(ah) / 12) + ' €');
     const max = Math.max(gE, gC, 1);
     f.querySelector<HTMLElement>('.barra.e i')!.style.width = (gE / max) * 100 + '%';
     f.querySelector<HTMLElement>('.barra.c i')!.style.width = (gC / max) * 100 + '%';
   };
-  f.addEventListener('input', calc);
-  calc();
+  const CAMPOS = ['km', 'consumoE', 'precioE', 'consumoC', 'precioC'];
+  const campo = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  const luces = [...f.querySelectorAll<HTMLButtonElement>('[data-luz]')];
+  const marcar = () => luces.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.luz! === v('precioE'))));
+  luces.forEach((b) => b.addEventListener('click', () => { campo('precioE').value = b.dataset.luz!; marcar(); calc(); }));
+  const q = new URLSearchParams(location.search);
+  CAMPOS.forEach((n) => { const x = q.get(n), c = campo(n); if (x !== null && +x >= +c.min && +x <= +c.max) c.value = x; });
+  f.querySelector<HTMLElement>('[data-compartir-calc]')?.addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLElement, txt = b.textContent!;
+    const p = new URLSearchParams(CAMPOS.map((n) => [n, String(v(n))]));
+    try { await navigator.clipboard.writeText(`${location.origin}/calculadora/?${p}`); b.textContent = 'Enlace copiado'; } catch { b.textContent = 'No se ha podido copiar'; }
+    setTimeout(() => (b.textContent = txt), 2500);
+  });
+  f.addEventListener('input', () => { marcar(); calc(); });
+  marcar(); calc();
 }
 
 function copiarCodigos() {
@@ -161,7 +236,7 @@ function boletin() {
       b.disabled = true; est.className = 'boletin-estado'; est.textContent = 'Enviando…';
       try {
         await fetch(f.action, { method: 'POST', body: new FormData(f), mode: 'no-cors' });
-        f.reset(); est.textContent = 'Listo. Revisa tu correo y confirma la suscripción.';
+        f.reset(); est.textContent = 'Listo. Te hemos enviado un correo: ábrelo y confirma la suscripción. Si no lo ves en unos minutos, mira en spam.';
       } catch { est.className = 'boletin-estado mal'; est.textContent = 'No se ha podido enviar. Inténtalo de nuevo en un momento.'; }
       b.disabled = false;
     });
@@ -246,6 +321,6 @@ function tema() {
 export function initGlobal() {
   tabbar();
   document.addEventListener('astro:page-load', () => {
-    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin(); contar(); brillo(); tema();
+    busqueda(); filtros(); railes(); lectura(); calculadora(); copiarCodigos(); boletin(); contar(); brillo(); tema(); menu(); historiales(); hace(); copiarEnlace();
   });
 }

@@ -1,0 +1,10 @@
+---
+interface Props { fuentes: { nombre: string; url?: string }[]; }
+const { fuentes } = Astro.props;
+const largo = fuentes.length > 8;
+const vis = largo ? fuentes.slice(0, 5) : fuentes;
+---
+{fuentes.length > 0 && <section class="fuentes"><h2>Fuentes</h2>
+  <ol>{vis.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ol>
+  {largo && <details class="mas-det"><summary>Ver las otras {fuentes.length - 5} fuentes</summary><ol start="6">{fuentes.slice(5).map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ol></details>}
+</section>}

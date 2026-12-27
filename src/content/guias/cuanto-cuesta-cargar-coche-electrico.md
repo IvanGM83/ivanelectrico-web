@@ -1,9 +1,13 @@
 ---
 titulo: "Cuánto cuesta cargar un coche eléctrico en España"
 resumen: "Precio por kWh y por cada 100 km cargando en casa, en un Supercharger o en otras redes rápidas, con datos actualizados y el coste real de un Model 3 en Galicia tras 85 cargas."
+tituloSeo: "Cuánto cuesta cargar un coche eléctrico: casa y Supercharger"
+descripcion: "Unos 3,2 € cada 100 km en casa (más impuestos) y 5,3-6,3 € en Supercharger con un Tesla. Precios por kWh en España y un caso real de 85 cargas."
+respuesta: "Unos 3,2 € cada 100 km en casa, más impuestos, y entre 5,3 y 6,3 € en Supercharger con un Tesla."
+imagen: /img/guias/cuanto-cuesta-cargar-coche-electrico.jpg
 publicado: 2026-12-07
 actualizado: 2026-12-07
-orden: 2
+orden: 3
 claves:
   - "En casa con PVPC, la energía costó de media 21,09 céntimos/kWh sin impuestos en noviembre de 2026."
   - "En Supercharger, los Tesla pagan entre 0,35 y 0,42 €/kWh según estación; el resto de eléctricos, entre 0,47 y 0,52 €/kWh sin suscripción."

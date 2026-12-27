@@ -10,7 +10,7 @@ const faq = [
 ];
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.p, acceptedAnswer: { '@type': 'Answer', text: f.r } })) }];
 ---
-<Base titulo="Ventajas para ahorrar con tu coche eléctrico" descripcion="Códigos de recomendación de operadoras de recarga y marcas que usamos, con lo que consigues, cómo se usan y sus condiciones." jsonld={jsonld}>
+<Base titulo="Códigos y ventajas para recargar tu eléctrico" descripcion="Códigos de recomendación de operadoras de recarga y marcas que usamos, con lo que consigues, cómo se usan y sus condiciones." jsonld={jsonld}>
   <div class="wrap pag-cab">
     <h1>Ventajas</h1>
     <p class="sub">Códigos de servicios que usamos con nuestro eléctrico y que a ti te dan algo por empezar. Te contamos qué consigues, qué recibimos nosotros y la letra pequeña.</p>

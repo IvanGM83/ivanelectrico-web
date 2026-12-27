@@ -1,15 +1,22 @@
 ---
-interface Props { titulo: string; videos: { id: string; title: string }[]; cortos?: boolean; }
-const { titulo, videos, cortos = false } = Astro.props;
+import { getCollection } from 'astro:content';
+interface Props { titulo: string; videos: { id: string; title: string }[]; cortos?: boolean; h?: string; rejilla?: boolean; }
+const { titulo, videos, cortos = false, h = 'h3', rejilla = false } = Astro.props;
+const H = h as any;
+const T = (h === 'h2' ? 'h3' : 'h4') as any;
+const escritos = new Map((await getCollection('publicaciones')).flatMap((p) => [p.data.youtube, p.data.short].filter(Boolean).map((v) => [v, p.id] as [string, string])));
 ---
 <div data-rail>
-  <div class="rail-cab"><h3>{titulo}</h3><div class="flechas"><button type="button" data-dir="-1" aria-label="Anteriores">‹</button><button type="button" data-dir="1" aria-label="Siguientes">›</button></div></div>
-  <div class:list={['rail', { cortos }]}>
+  <div class="rail-cab"><H class="rail-t">{titulo}</H>{!rejilla && <div class="flechas"><button type="button" data-dir="-1" aria-label="Anteriores">‹</button><button type="button" data-dir="1" aria-label="Siguientes">›</button></div>}</div>
+  <div class:list={[rejilla ? 'rejilla-v' : 'rail', { cortos }]}>
     {videos.map((v) => (
-      <a href={cortos ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`} rel="noopener">
-        <img src={`https://i.ytimg.com/vi/${v.id}/${cortos ? 'hq2' : 'hqdefault'}.jpg`} alt="" loading="lazy" width="480" height="360" />
-        <h3>{v.title.replace(/#shorts/i, '').trim()}</h3>
-      </a>
+      <div class="vid">
+        <a href={cortos ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`} rel="noopener">
+          <img src={`https://i.ytimg.com/vi/${v.id}/${cortos ? 'hq2' : 'hqdefault'}.jpg`} alt="" loading="lazy" width="480" height="360" />
+          <T class="tit">{v.title.replace(/#shorts/i, '').trim()}</T>
+        </a>
+        {escritos.has(v.id) && <a class="enlace leer" href={`/publicaciones/${escritos.get(v.id)}/`}>Leerlo por escrito<span class="vh">: {v.title}</span></a>}
+      </div>
     ))}
   </div>
 </div>

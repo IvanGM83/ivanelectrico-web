@@ -4,6 +4,12 @@ import Base from '../../layouts/Base.astro';
 import YouTube from '../../components/YouTube.astro';
 import ItemNoticia from '../../components/ItemNoticia.astro';
 import Lateral from '../../components/Lateral.astro';
+import IndiceMovil from '../../components/IndiceMovil.astro';
+import Compartir from '../../components/Compartir.astro';
+import Vigencia from '../../components/Vigencia.astro';
+import Contexto from '../../components/Contexto.astro';
+import Fuentes from '../../components/Fuentes.astro';
+import { parecidas } from '../../lib/relacion';
 import Newsletter from '../../components/Newsletter.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE, fmtFecha } from '../../lib/site';
@@ -28,16 +34,17 @@ const jsonld = [{
   speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.entradilla', '.claves'] },
   citation: d.fuentes.filter((f) => f.url).map((f) => f.url),
 }, { '@context': 'https://schema.org', ...migas([['Inicio', '/'], ['Noticias', '/noticias/'], [d.titulo, url]]) }];
-const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
+const otras = parecidas(n, todas, 4);
 ---
-<Base titulo={d.titulo} descripcion={d.resumen} imagen={d.imagen} tipo="article" jsonld={jsonld} publicado={d.fecha} modificado={d.actualizado} seccion={d.categoria} markdown={`/noticias/${n.id}.md`}>
+<Base titulo={d.tituloSeo ?? d.titulo} descripcion={d.descripcion ?? d.resumen} imagen={d.imagen} tipo="article" jsonld={jsonld} publicado={d.fecha} modificado={d.actualizado} seccion={d.categoria} markdown={`/noticias/${n.id}.md`}>
   <div class="carga-lectura" aria-hidden="true"><i></i></div>
-  <article data-lectura>
+  <article data-lectura data-min={min}>
     <header class="wrap art-cab">
-      <nav class="migas" aria-label="Migas de pan"><a href="/noticias/">Noticias</a><span aria-hidden="true">/</span><span class="cat">{d.categoria}</span></nav>
+      <nav class="migas" aria-label="Migas de pan"><a href="/noticias/">Noticias</a><span aria-hidden="true">/</span><a class="cat" href={`/noticias/?tema=${encodeURIComponent(d.categoria)}`}>{d.categoria}</a></nav>
       <h1>{d.titulo}</h1>
       <p class="entradilla">{d.resumen}</p>
       <div class="art-meta">
+        <span>Por <a href="/sobre/">Iván Eléctrico</a></span>
         <time datetime={d.fecha.toISOString()}>{fmtFecha(d.fecha)}</time>
         {d.actualizado && <span>Actualizado el {fmtFecha(d.actualizado)}</span>}
         <span class="bateria"><span><i style={`width:${Math.min(100, min * 12)}%`}></i></span>{min} min de lectura</span>
@@ -47,17 +54,21 @@ const otras = todas.filter((x) => x.id !== n.id).sort((a, b) => +b.data.fecha - 
       {d.imagen && <div class="art-media"><Foto src={d.imagen} alt={d.imagenAlt ?? ''} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 860px" nombre={`img-${n.id}`} />{d.imagenCredito && <p class="art-credito">{d.imagenCreditoUrl ? <a href={d.imagenCreditoUrl} rel="noopener license">{d.imagenCredito}</a> : d.imagenCredito}</p>}</div>}
       <div class="art-grid">
         <div class="art-cuerpo">
+          <Vigencia d={d} />
           {d.claves.length > 0 && <aside class="claves"><h2>En 30 segundos</h2><ul>{d.claves.map((c) => <li>{c}</li>)}</ul></aside>}
+          <IndiceMovil indice={headings} />
           <div class="prosa"><Content /></div>
+          <Contexto d={d} />
           {d.video && <div style="margin-top:40px"><h2 style="font-size:22px;margin-bottom:14px">Te lo explicamos en vídeo</h2><YouTube id={d.video} titulo={d.titulo} /></div>}
           {['Recarga', 'Ayudas'].includes(d.categoria) && <a class="pista" href="/ventajas/"><Fragment set:html={I.rayo} /><span>¿Cargas fuera de casa? Hay operadoras que dan saldo o puntos por empezar. <span class="enlace">Ver ventajas al cargar</span></span></a>}
-          <section class="fuentes"><h2>Fuentes</h2><ol>{d.fuentes.map((f) => <li>{f.url ? <a href={f.url} rel="noopener nofollow">{f.nombre}</a> : f.nombre}</li>)}</ol></section>
+          <Fuentes fuentes={d.fuentes} />
           <p class="aviso">Información a la fecha indicada. En ayudas, impuestos y normativa, confirma siempre en la fuente oficial.</p>
+          <div class="comparte-m"><h2>¿Le sirve a alguien?</h2><Compartir titulo={d.titulo} url={url} /></div>
         </div>
         <Lateral titulo={d.titulo} url={url} indice={headings} />
       </div>
     </div>
   </article>
   <div class="wrap" style="padding-top:48px"><Newsletter /></div>
-  {otras.length > 0 && <section class="sec wrap"><div class="sec-cab"><h2 class="t-sec">Más noticias</h2></div><div class="noticias">{otras.map((o) => <ItemNoticia n={o} />)}</div></section>}
+  {otras.length > 0 && <section class="sec wrap"><div class="sec-cab"><h2 class="t-sec">Sigue con esto</h2><a class="btn btn-s" href="/noticias/">Todas las noticias</a></div><div class="noticias">{otras.map((o) => <ItemNoticia n={o} />)}</div></section>}
 </Base>

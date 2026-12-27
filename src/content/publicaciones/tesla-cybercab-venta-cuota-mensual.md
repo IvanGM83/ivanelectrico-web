@@ -1,5 +1,6 @@
 ---
 titulo: "Tesla vende el Cybercab: 29.990 $ y una cuota obligatoria para que se mueva"
+tituloSeo: "Tesla Cybercab: precio de 29.990 $ y cuota obligatoria"
 resumen: "Tesla ya vende el Cybercab a particulares en EE. UU., solo por invitación: 29.990 $ más 299 $ al mes obligatorios. Qué dice el contrato, si el volante de las redes es real y cuánto cuesta a cinco años en euros."
 fecha: 2026-11-14
 youtube: wg8M3d6eVEk

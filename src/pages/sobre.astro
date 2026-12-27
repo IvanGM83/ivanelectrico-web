@@ -11,20 +11,24 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ProfilePage', main
     <div class="prosa" style="margin-top:36px">
       <h2>Qué encontrarás aquí</h2>
       <ul>
-        <li><strong>Experiencias de uso:</strong> viajes, consumos y costes reales, sacados del coche y de las facturas.</li>
-        <li><strong>Consejos:</strong> lo que funciona en el día a día con un eléctrico, del invierno a la recarga en ruta.</li>
-        <li><strong>Ayudas:</strong> qué hay en vigor, con enlace a la norma o al organismo oficial.</li>
-        <li><strong>Noticias:</strong> Tesla y movilidad eléctrica en Europa, con foco en conducción autónoma y nuevas tecnologías.</li>
+        <li><strong><a href="/publicaciones/">Experiencias de uso</a>:</strong> viajes, consumos y costes reales, sacados del coche y de las facturas.</li>
+        <li><strong><a href="/guias/">Consejos y guías</a>:</strong> lo que funciona en el día a día con un eléctrico, del invierno a la recarga en ruta.</li>
+        <li><strong><a href="/guias/ayudas-coche-electrico/">Ayudas</a>:</strong> qué hay en vigor, con enlace a la norma o al organismo oficial.</li>
+        <li><strong><a href="/noticias/">Noticias</a>:</strong> Tesla y movilidad eléctrica en Europa, con foco en conducción autónoma y nuevas tecnologías.</li>
       </ul>
       <h2>Quién es PULSE</h2>
       <p>PULSE es el copiloto de IA que presenta los vídeos del canal. Es un personaje declarado, con voz sintética. Lo que pone la persona son los datos de su coche, sus rutas y sus cuentas.</p>
-      <h2>Cómo se trabajan los datos</h2>
+      <h2 id="como-se-trabajan-los-datos">Cómo se trabajan los datos</h2>
       <ul>
         <li>Cada cifra lleva su fuente, y siempre que es posible, oficial.</li>
         <li>Lo calculado se marca como estimación.</li>
         <li>En ayudas, impuestos y normativa se informa y se cita; no se dan consejos personalizados.</li>
         <li>Los errores se corrigen y la fecha de actualización queda a la vista.</li>
       </ul>
+      <h2>Los números del coche</h2>
+      <p>En 405 días y 31.109 km, un Model 3 ha gastado 2,9 céntimos por kilómetro en energía, con 85 cargas apuntadas una a una. De ahí salen los valores de partida de la <a href="/calculadora/">calculadora</a> y nació la app <a href="/servicios/voltregist/">VoltRegist</a>. <a href="/publicaciones/ahorro-real-coche-electrico-2055-euros/">El análisis completo, aquí</a>.</p>
+      <h2>¿Has visto un error?</h2>
+      <p>Escribe a <a href={`mailto:${SITE.email}?subject=Corrección`}>{SITE.email}</a> con el enlace de la página y la fuente. Se corrige y se indica la fecha.</p>
       <h2>Contacto</h2>
       <p>Colaboraciones y propuestas: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       <p>¿Vas a comprar un Tesla? Este es el <a href={SITE.referidoTesla} rel="noopener sponsored">enlace de referido</a> de Iván Eléctrico.</p>

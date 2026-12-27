@@ -23,8 +23,9 @@ Archivo `src/content/noticias/AAAA-MM-DD-slug-corto.md` (slug en minúsculas, si
 
 ```markdown
 ---
-titulo: "Titular claro con la palabra clave al principio (≤ 75 caracteres)"
-resumen: "Dos frases: qué ha pasado y por qué importa en España."
+titulo: "Titular claro con la palabra clave al principio (ideal ≤ 60 caracteres, máximo 75)"
+tituloSeo: "Solo si el titular pasa de 60: versión de ≤ 60 para Google"
+resumen: "Dos frases: qué ha pasado y por qué importa en España. La primera, de ≤ 150 caracteres: es la que sale en Google."
 fecha: AAAA-MM-DD
 categoria: Tesla | Ayudas | Mercado | Conducción autónoma | Recarga | Tecnología
 imagen: /img/noticias/AAAA-MM-DD-slug-corto.jpg
@@ -110,6 +111,8 @@ Las guías son páginas de referencia que deben estar siempre al día: `fsd-espa
 
 - Si la noticia del día cambia algo de una guía (votación del FSD, nuevas ayudas o su prórroga, cambios de precio de la luz o de la carga…), **actualiza esa guía en el mismo commit**: `claves`, el cuerpo afectado, `actualizado:` con la fecha de hoy, una línea nueva en `cambios:` y las fuentes.
 - **Actualizaciones de Tesla (cada día):** consulta **las dos fuentes**: Not a Tesla App (https://www.notateslaapp.com/software-updates/), para las notas oficiales de cada versión, y TeslaFi (https://www.teslafi.com/firmware.php), para detectar versiones nuevas y su porcentaje de despliegue en la flota. Contrasta una con otra: una versión solo se da por publicada si aparece en al menos una de las dos, y si solo está en una se indica así. Si una de las dos no carga, usa la otra y déjalo anotado en el commit. Si las hay: añade una fila al principio del «Historial de versiones», actualiza la tabla de estado, las `claves` y los apartados «Lo nuevo que sí llega a España» / «Lo que no llega», `actualizado:` y `cambios:`. Distingue siempre qué funciones son mundiales (llegan a España) y cuáles dependen del FSD o son solo de Norteamérica. Las previsiones se etiquetan como tales; nada de rumores como hechos. Cuando salga la actualización de Navidad, sustituye la sección de previsiones por las notas oficiales y considera la noticia del día.
+- **Campos que se ven en portada, en `/guias/` y en Google.** Cada vez que cambies una guía, revisa también `respuesta` (≤ 170 caracteres: la respuesta corta, que encabeza la guía), `descripcion` (≤ 155, para Google), `tituloSeo` (≤ 60), las `faq` y el título «Estado a…». En `actualizaciones-tesla`, `respuesta`, `descripcion`, la primera de las `claves` y la primera `faq` tienen que nombrar **la versión que se está desplegando hoy en Europa**. Ninguna fecha de esos campos puede ser anterior a `actualizado`.
+- Los enlaces entre noticias y guías se generan solos a partir del titular y el resumen (`src/lib/relacion.ts`), y las piezas antiguas muestran un aviso hacia la guía cuando esta es posterior. Las tablas de más de 12 filas se pliegan solas: añade las filas nuevas arriba, como siempre.
 - Una vez al mes, revisa el precio medio del PVPC del mes anterior y actualiza la guía de coste de carga.
 - **Aunque no publiques noticia**, haz un commit vacío para que la web se regenere y se refresquen los vídeos y los datos de Superchargers:
   `git commit --allow-empty -m "Actualización diaria de datos" && git push origin main`

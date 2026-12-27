@@ -1,0 +1,12 @@
+---
+// Si la guía del tema es posterior a la pieza, se avisa arriba: el lector llega de Google a textos que ya han cambiado.
+import { getCollection } from 'astro:content';
+import { GUIAS } from '../lib/relacion';
+import { fmtFecha } from '../lib/site';
+interface Props { d: { titulo: string; fecha: Date; actualizado?: Date }; }
+const { d } = Astro.props;
+const tema = ['actualizaciones-tesla', 'fsd-espana', 'ayudas-coche-electrico'].map((id) => GUIAS.find((g) => g.id === id)!).find((g) => g.re.test(d.titulo));
+const guia = tema && (await getCollection('guias')).find((g) => g.id === tema.id);
+const ver = guia && +guia.data.actualizado - +(d.actualizado ?? d.fecha) >= 3 * 864e5;
+---
+{ver && <p class="vigencia"><strong>Esto es del {fmtFecha(d.actualizado ?? d.fecha)}.</strong> Cómo está ahora: <a href={`/guias/${guia.id}/`}>{guia.data.titulo}</a>, actualizada el {fmtFecha(guia.data.actualizado)}.</p>}

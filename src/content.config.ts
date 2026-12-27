@@ -8,6 +8,9 @@ const publicaciones = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
+    // SEO: título (≤ 60) y descripción (≤ 155) para Google cuando los de la página son largos.
+    tituloSeo: z.string().max(65).optional(),
+    descripcion: z.string().max(165).optional(),
     fecha: z.coerce.date(),
     actualizado: z.coerce.date().optional(),
     youtube: z.string().optional(),
@@ -27,6 +30,9 @@ const noticias = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
+    // SEO: título (≤ 60) y descripción (≤ 155) para Google cuando los de la página son largos.
+    tituloSeo: z.string().max(65).optional(),
+    descripcion: z.string().max(165).optional(),
     fecha: z.coerce.date(),
     actualizado: z.coerce.date().optional(),
     categoria: z.enum(['Ayudas', 'Tesla', 'Mercado', 'Conducción autónoma', 'Recarga', 'Tecnología']),
@@ -45,8 +51,13 @@ const guias = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
+    // SEO: título (≤ 60) y descripción (≤ 155) para Google cuando los de la página son largos.
+    tituloSeo: z.string().max(65).optional(),
+    descripcion: z.string().max(165).optional(),
     publicado: z.coerce.date(),
     actualizado: z.coerce.date(),
+    respuesta: z.string().max(170).optional(), // La respuesta corta que se ve en portada y en /guias/
+    imagen: z.string().optional(), // Imagen al compartir
     orden: z.number().default(9),
     icono: z.string().default('rayo'),
     claves: z.array(z.string()).default([]),

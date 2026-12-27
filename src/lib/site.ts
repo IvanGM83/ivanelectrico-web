@@ -19,5 +19,8 @@ export const SITE = {
   },
 };
 
+export const fmtCorta = (d: Date) =>
+  d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Madrid' });
+
 export const fmtFecha = (d: Date) =>
   d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });

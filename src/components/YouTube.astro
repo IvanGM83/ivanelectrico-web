@@ -1,10 +1,10 @@
 ---
-interface Props { id: string; titulo: string; }
-const { id, titulo } = Astro.props;
+interface Props { id: string; titulo: string; prioridad?: boolean; }
+const { id, titulo, prioridad = false } = Astro.props;
 ---
 <div class="yt">
-  <button type="button" aria-label={`Reproducir el vídeo: ${titulo}`} data-yt={id}>
-    <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'`} alt="" loading="lazy" width="1280" height="720" />
+  <button type="button" aria-label={`Ver el vídeo: ${titulo}`} data-yt={id}>
+    <img src={`https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp`} onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'`} alt="" loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : undefined} width="1280" height="720" />
     <span>Ver el vídeo</span>
   </button>
 </div>

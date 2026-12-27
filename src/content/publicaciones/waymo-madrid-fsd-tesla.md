@@ -1,5 +1,6 @@
 ---
 titulo: "Waymo ya prueba en Madrid… y el FSD de Tesla sigue sin permiso en España"
+tituloSeo: "Waymo ya prueba en Madrid y el FSD sigue sin permiso"
 resumen: "Google tiene permiso de la DGT para probar 16 coches sin conductor en Madrid, Alcobendas y Getafe hasta 2028. El FSD de Tesla, en cambio, depende de una homologación europea. Dos caminos distintos hacia la conducción autónoma."
 fecha: 2026-11-10
 youtube: ZDUEFyCIbAc

@@ -1,5 +1,6 @@
 ---
 titulo: "Plan Auto+ agotado para particulares: qué ayudas quedan en diciembre de 2026"
+tituloSeo: "Plan Auto+ agotado: qué ayudas quedan en diciembre de 2026"
 resumen: "Los 350 millones del Plan Auto+ para particulares están comprometidos e Industria descarta ampliarlos este año. Lo que sigue vigente hasta el 31 de diciembre es la deducción del 15 % en el IRPF, de hasta 3.000 €."
 fecha: 2026-12-07
 categoria: Ayudas

@@ -16,19 +16,19 @@ const jsonld = [{
   url: SITE.voltregist.web, screenshot: capturas.map(([c]) => `${SITE.url}/img/voltregist/${c}.jpg`), publisher: { '@type': 'Organization', name: SITE.nombre, url: SITE.url },
 }];
 ---
-<Base titulo="VoltRegist, la app para saber lo que te cuesta tu coche eléctrico" descripcion="VoltRegist registra tus recargas y calcula tu consumo real, el coste por kilómetro y el ahorro frente a gasolina o gasóleo. Gratis, sin publicidad ni rastreadores." jsonld={jsonld}>
+<Base titulo="VoltRegist: app gratis para registrar tus recargas" descripcion="VoltRegist registra tus recargas y calcula tu consumo real, el coste por kilómetro y el ahorro frente a gasolina o gasóleo. Gratis, sin publicidad ni rastreadores." jsonld={jsonld}>
   <article class="wrap art-cab" style="max-width:860px">
     <header>
       <span class="etiqueta">Una app de Iván Eléctrico</span>
       <h1 style="margin-top:12px">VoltRegist: el coste real de tu coche eléctrico</h1>
       <p class="entradilla">No lo que dice el fabricante ni una media de internet: lo tuyo, con tu consumo, tus cargas y los precios que pagas.</p>
     </header>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 28px">
       <a class="btn btn-p" href={SITE.voltregist.ios} rel="noopener">Descargar para iPhone</a>
       <a class="btn btn-s" href={SITE.voltregist.android} rel="noopener">Descargar para Android</a>
     </div>
-    <ul class="capturas" aria-label="Capturas de VoltRegist en el iPhone">
-      {capturas.map(([c, t]) => <li><figure><Foto src={`/img/voltregist/${c}.jpg`} alt={t} width={800} height={1734} sizes="(max-width: 700px) 62vw, 170px" /><figcaption>{t}</figcaption></figure></li>)}
+    <ul class="capturas" tabindex="0" aria-label="Capturas de VoltRegist en el iPhone">
+      {capturas.map(([c, t]) => <li><figure><Foto src={`/img/voltregist/${c}.jpg`} alt="" width={800} height={1734} sizes="(max-width: 700px) 62vw, 170px" /><figcaption>{t}</figcaption></figure></li>)}
     </ul>
     <div class="prosa" style="margin-top:36px">
       <h2>Cómo funciona</h2>

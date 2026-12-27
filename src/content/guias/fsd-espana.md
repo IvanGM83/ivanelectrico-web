@@ -1,6 +1,10 @@
 ---
 titulo: "FSD en España: estado actualizado"
 resumen: "Dónde está la conducción supervisada de Tesla (FSD, en Europa «Tesla Assisted Driving») para los coches matriculados en España: quién lo ha aprobado, qué decidió la UE el 15 de diciembre de 2026 y qué falta para activarlo."
+tituloSeo: "FSD en España: ¿ya está disponible? Estado y fechas"
+descripcion: "Todavía no se puede activar. La UE lo aprobó el 15 de diciembre de 2026; qué falta, qué coches lo tendrán, precio de referencia y fecha prevista."
+respuesta: "Todavía no. La UE lo aprobó el 15 de diciembre y falta la decisión formal de la Comisión, prevista para enero de 2027."
+imagen: /img/guias/fsd-espana.jpg
 publicado: 2026-12-07
 actualizado: 2026-12-23
 orden: 1

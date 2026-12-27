@@ -1,9 +1,13 @@
 ---
 titulo: "Ayudas al coche eléctrico en España: qué hay en vigor"
 resumen: "Qué ayudas existen ahora para comprar un coche eléctrico o instalar un cargador en España: estado del Plan Auto+, la deducción del 15 % en el IRPF y qué pasa a partir de 2027."
+tituloSeo: "Ayudas al coche eléctrico en España: qué queda en vigor"
+descripcion: "Plan Auto+ agotado y deducción del 15 % en el IRPF, hasta 3.000 €, con plazo el 31 de diciembre de 2026. Qué puedes pedir y qué pasa en 2027."
+respuesta: "El Plan Auto+ está agotado. Queda la deducción del 15 % en el IRPF, de hasta 3.000 €, con plazo el 31 de diciembre de 2026."
+imagen: /img/guias/ayudas-coche-electrico.jpg
 publicado: 2026-12-07
 actualizado: 2026-12-25
-orden: 3
+orden: 4
 claves:
   - "Plan Auto+ para particulares: fondos agotados desde mediados de noviembre de 2026; las nuevas solicitudes van a lista de espera hasta el 31/12/2026 a las 14:00."
   - "Deducción del 15 % en el IRPF por comprar un eléctrico nuevo, con base máxima de 20.000 € (hasta 3.000 €), si se matricula antes del 31/12/2026."
@@ -13,7 +17,7 @@ claves:
   - "Desde el 22 de diciembre de 2026, un ciberataque a la DGT tiene paradas las matriculaciones; la DGT amplía sus plazos, pero las fuentes consultadas no recogen ninguna aclaración de Hacienda sobre la deducción."
 faq:
   - p: "¿Sigue habiendo ayudas para comprar un coche eléctrico?"
-    r: "A 7 de diciembre de 2026, el Plan Auto+ para particulares está agotado, pero sigue vigente hasta el 31 de diciembre de 2026 la deducción del 15 % en el IRPF, de hasta 3.000 €."
+    r: "A 25 de diciembre de 2026, el Plan Auto+ para particulares está agotado, pero sigue vigente hasta el 31 de diciembre de 2026 la deducción del 15 % en el IRPF, de hasta 3.000 €."
   - p: "¿Puedo deducirme el coche si lo compro en 2027?"
     r: "Solo si se aprueba una prórroga, que a esta fecha no existe, o si antes de que acabe 2026 has pagado al menos el 25 % del precio; en ese caso la deducción se mantiene si la compra se completa hasta 2028. Confírmalo con la Agencia Tributaria."
   - p: "¿Hay deducción por instalar un cargador en casa?"
@@ -34,7 +38,7 @@ cambios:
   - { fecha: 2026-12-07, texto: "Creación de la guía. Plan Auto+ agotado; deducción del IRPF vigente hasta el 31 de diciembre de 2026." }
 ---
 
-## Resumen a 7 de diciembre de 2026
+## Resumen a 25 de diciembre de 2026
 
 | Ayuda | Estado | Hasta |
 |---|---|---|

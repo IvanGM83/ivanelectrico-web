@@ -2,27 +2,32 @@
 import Foto from '../components/Foto.astro';
 import Base from '../layouts/Base.astro';
 import Pieza from '../components/Pieza.astro';
-import ItemNoticia from '../components/ItemNoticia.astro';
+import GuiaCard from '../components/GuiaCard.astro';
 import Rail from '../components/Rail.astro';
 import Calculadora from '../components/Calculadora.astro';
 import BandaVoltRegist from '../components/BandaVoltRegist.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { getCollection } from 'astro:content';
+import { listaGuias } from '../lib/guias';
 import { videos } from '../lib/youtube';
 import { todo, haceCuanto } from '../lib/contenido';
-const guias = (await getCollection('guias')).sort((a, b) => a.data.orden - b.data.orden);
+const guias = await listaGuias();
 const entradas = await todo();
 const [prin, ...resto] = entradas;
 const pubs = (await getCollection('publicaciones')).sort((a, b) => +b.data.fecha - +a.data.fecha);
-const nots = (await getCollection('noticias')).sort((a, b) => +b.data.fecha - +a.data.fecha).filter((n) => `/noticias/${n.id}/` !== prin.url);
-const cats = [...new Set(pubs.map((p) => p.data.categoria))];
 const { largos, shorts } = await videos();
-const cinta = entradas.slice(0, 8);
 ---
 <Base>
-  <div class="cinta" aria-label="Últimos titulares">
-    <div class="cinta-in">{[...cinta, ...cinta].map((e, n) => <a href={e.url} tabindex={n >= cinta.length ? -1 : undefined} aria-hidden={n >= cinta.length ? 'true' : undefined}><b>{haceCuanto(e.fecha)}</b>{e.titulo}</a>)}</div>
-  </div>
+  <section class="intro wrap">
+    <h1>Tesla y coche eléctrico en España, <span>con datos reales</span></h1>
+    <nav class="atajos" aria-label="Lo que más se busca">
+      <a href="/guias/fsd-espana/">¿Hay FSD en España?</a>
+      <a href="/guias/actualizaciones-tesla/">Última actualización de Tesla</a>
+      <a href="/guias/cuanto-cuesta-cargar-coche-electrico/">Cuánto cuesta cargar</a>
+      <a href="/guias/ayudas-coche-electrico/">Ayudas en vigor</a>
+      <a href="/calculadora/">Calcula tu ahorro</a>
+    </nav>
+  </section>
 
   <section class="hoy wrap" aria-labelledby="titular">
     <div class="hoy-grid">
@@ -30,57 +35,50 @@ const cinta = entradas.slice(0, 8);
         <Foto src={prin.imagen} width={1280} height={720} loading="eager" prioridad sizes="(max-width: 900px) 100vw, 760px" nombre={`img-${prin.id}`} />
         <div class="cuerpo">
           <span class="etiqueta"><span class="dot"></span>{prin.tipo === 'noticia' ? 'La noticia del día' : 'Lo último del canal'}</span>
-          <h1 id="titular">{prin.titulo}</h1>
+          <h2 id="titular">{prin.titulo}</h2>
           <p>{prin.resumen}</p>
+          {prin.claves.length > 1 && <ul class="princ-claves">{prin.claves.slice(1, 4).map((c) => <li>{c}</li>)}</ul>}
         </div>
       </a>
       <div class="ultimo">
         <h2>Lo último</h2>
         <ol>{resto.slice(0, 7).map((e) => (
-          <li><a href={e.url}><Foto src={e.imagen} width={320} height={180} sizes="(min-width: 1200px) 156px, 88px" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;{haceCuanto(e.fecha)}</div></div></a></li>
+          <li><a href={e.url}><Foto src={e.imagen} width={320} height={180} sizes="(min-width: 1200px) 156px, 88px" /><div><h3>{e.titulo}</h3><div class="meta"><span class="cat">{e.categoria}</span>&ensp;<time datetime={e.fecha.toISOString()} data-hace>{haceCuanto(e.fecha)}</time></div></div></a></li>
         ))}</ol>
+        <a class="enlace todas" href="/noticias/">Todas las noticias</a>
       </div>
     </div>
   </section>
 
   <section class="sec wrap" aria-labelledby="t-guias" style="padding-top:8px;padding-bottom:24px">
-    <div class="sec-cab"><div><h2 class="t-sec" id="t-guias">Guías al día</h2><p class="sub">Lo que necesitas saber ahora mismo, actualizado cuando cambia algo.</p></div><a class="btn btn-s" href="/guias/">Todas las guías</a></div>
-    <div class="guias">
-      {guias.map((g) => <a class="guia" href={`/guias/${g.id}/`}><span class="act">Actualizada el {g.data.actualizado.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })}</span><h2>{g.data.titulo}</h2></a>)}
-      <a class="guia" href="/guias/superchargers-espana/"><span class="act">Se actualiza cada día</span><h2>Superchargers en España: abiertos, en obra y últimas aperturas</h2></a>
+    <div class="sec-cab"><div><h2 class="t-sec" id="t-guias">Guías al día</h2><p class="sub">La respuesta corta, y dentro el detalle con sus fuentes.</p></div><a class="btn btn-s" href="/guias/">Todas las guías</a></div>
+    <div class="guias cinco">
+      {guias.map((g) => <GuiaCard url={g.url} titulo={g.titulo} respuesta={g.respuesta} act={`Actualizada el ${g.act.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' })}`} />)}
     </div>
-  </section>
-
-  <section class="sec wrap" aria-labelledby="t-pubs" style="padding-top:24px">
-    <div class="sec-cab">
-      <div><h2 class="t-sec" id="t-pubs">Lo que contamos en el canal</h2><p class="sub">Cada vídeo, desarrollado por escrito: datos, fuentes y respuestas a lo que más se pregunta.</p></div>
-      <div class="filtros" data-filtros="#rejilla" role="group" aria-label="Filtrar por tema">
-        <button type="button" aria-pressed="true">Todo</button>
-        {cats.map((c) => <button type="button" aria-pressed="false" data-cat={c}>{c}</button>)}
-      </div>
-    </div>
-    <div class="edit" id="rejilla">{pubs.slice(0, 6).map((p, n) => <Pieza p={p} xl={n === 0} />)}</div>
-    <p style="margin-top:32px"><a class="btn btn-s" href="/publicaciones/">Ver todas las publicaciones</a></p>
   </section>
 
   <section class="sec plata" aria-labelledby="t-calc">
     <div class="wrap">
-      <div class="sec-cab"><div><h2 class="t-sec" id="t-calc">¿Cuánto te ahorrarías con un eléctrico?</h2><p class="sub">Mueve el coche por la carretera hasta tus kilómetros al año. Los valores de partida son los de un Model 3 real en Galicia; cámbialos por los tuyos.</p></div></div>
+      <div class="sec-cab"><div><h2 class="t-sec" id="t-calc">¿Cuánto te ahorrarías con un eléctrico?</h2><p class="sub">Mueve el coche hasta tus kilómetros al año. Partimos de un Model 3 real en Galicia; cámbialo por lo tuyo.</p></div></div>
       <Calculadora />
     </div>
   </section>
 
+  <section class="sec wrap" aria-labelledby="t-pubs">
+    <div class="sec-cab">
+      <div><h2 class="t-sec" id="t-pubs">Lo que contamos en el canal</h2><p class="sub">Los vídeos, desarrollados por escrito: datos, fuentes y respuestas.</p></div>
+      <a class="btn btn-s" href="/publicaciones/">Todas las publicaciones</a>
+    </div>
+    <div class="edit" id="rejilla">{pubs.slice(0, 3).map((p, n) => <Pieza p={p} xl={n === 0} />)}</div>
+  </section>
+
+  <div class="wrap"><Newsletter /></div>
+
   <section class="sec wrap" aria-labelledby="t-vid">
     <div class="sec-cab"><div><h2 class="t-sec" id="t-vid">En vídeo</h2><p class="sub">Presentados por PULSE, el copiloto de IA del canal, con datos y pantallas reales.</p></div><a class="btn btn-s" href="/videos/">Todos los vídeos</a></div>
     <Rail titulo="Últimos vídeos" videos={largos.slice(0, 12)} />
-    {shorts.length > 0 && <div style="margin-top:40px"><Rail titulo="Shorts" videos={shorts.slice(0, 12)} cortos /></div>}
+    {shorts.length > 0 && <div  style="margin-top:40px"><Rail titulo="Shorts" videos={shorts.slice(0, 12)} cortos /></div>}
   </section>
 
-  {nots.length > 0 && <section class="sec wrap" aria-labelledby="t-not" style="padding-top:0">
-    <div class="sec-cab"><div><h2 class="t-sec" id="t-not">Noticias</h2><p class="sub">Tesla y movilidad eléctrica, una al día y con fuentes.</p></div><a class="btn btn-s" href="/noticias/">Todas las noticias</a></div>
-    <div class="noticias">{nots.slice(0, 6).map((n) => <ItemNoticia n={n} />)}</div>
-  </section>}
-
-  <div class="sec wrap" style="padding-top:0"><Newsletter /></div>
   <section class="sec wrap" aria-label="VoltRegist" style="padding-top:0"><BandaVoltRegist /></section>
 </Base>

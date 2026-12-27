@@ -17,6 +17,9 @@ const t = (d: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 export const T = {
   inicio: t('<path class="d" d="M12 3.2 4.4 9.1a1.6 1.6 0 0 0-.6 1.3v8.2c0 .9.7 1.6 1.6 1.6h13.2c.9 0 1.6-.7 1.6-1.6v-8.2c0-.5-.2-1-.6-1.3L12 3.2Z"/><path d="M12 3.2 4.4 9.1a1.6 1.6 0 0 0-.6 1.3v8.2c0 .9.7 1.6 1.6 1.6h13.2c.9 0 1.6-.7 1.6-1.6v-8.2c0-.5-.2-1-.6-1.3L12 3.2Z"/><path class="r" d="m12.9 9.6-2.6 3.7h2.4l-.9 3.3 2.7-3.9h-2.4l.8-3.1Z"/>'),
   noticias: t('<rect class="d" x="6.5" y="3.5" width="13" height="17" rx="2.6"/><path d="M6.5 7.5H5.2A1.7 1.7 0 0 0 3.5 9.2v8.7a2.6 2.6 0 0 0 2.6 2.6"/><rect x="6.5" y="3.5" width="13" height="17" rx="2.6"/><path d="M10 8h6"/><path class="r" d="M10 12h6M10 15.6h3.6"/>'),
+  guias: t('<path class="d" d="M5 5.6A2.1 2.1 0 0 1 7.100 3.500H19v13.200H7.100A2.100 2.100 0 0 0 5 18.800Z"/><path d="M5 18.800V5.600a2.100 2.100 0 0 1 2.100-2.100H19v17H6.700A1.700 1.700 0 0 1 5 18.800a2.100 2.100 0 0 1 2.100-2.100H19"/><path class="r" d="m12.700 6.600-2.200 3.200h2.100l-.8 2.800 2.400-3.400h-2.100l.6-2.600Z"/>'),
+  menu: t('<path d="M4.500 7.500h15M4.500 12h15"/><path class="r" d="M4.500 16.500h9"/>'),
+  cerrar: t('<path d="m6 6 12 12M18 6 6 18"/>'),
   videos: t('<rect class="d" x="2.8" y="5.2" width="18.4" height="13.6" rx="4"/><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="4"/><path class="r" d="M10.3 9.4v5.2a.6.6 0 0 0 .9.5l4.2-2.6a.6.6 0 0 0 0-1l-4.2-2.6a.6.6 0 0 0-.9.5Z"/>'),
   ahorro: t('<circle class="d" cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v1.6M12 19v1.6M3.4 12H5M19 12h1.6" opacity=".55"/><path class="r" d="m12.9 7.6-3.4 4.9h3l-1.1 3.9 3.6-5.2h-3l.9-3.6Z"/>'),
   buscar: t('<circle class="d" cx="10.6" cy="10.6" r="6.6"/><circle cx="10.6" cy="10.6" r="6.6"/><path d="m15.6 15.6 4.6 4.6"/><path class="r" d="M8.2 8.6a3.2 3.2 0 0 1 2.4-1.3"/>'),

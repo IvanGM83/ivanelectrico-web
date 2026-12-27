@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { superchargers } from '../../lib/superchargers';
 import { SITE, fmtFecha } from '../../lib/site';
 import { migas, autor, editor } from '../../lib/schema';
+import Newsletter from '../../components/Newsletter.astro';
+import ItemNoticia from '../../components/ItemNoticia.astro';
+import { noticiasDeGuia } from '../../lib/relacion';
+const nots = await noticiasDeGuia('superchargers-espana');
 const sc = await superchargers();
 const f = (n: number) => n.toLocaleString('es-ES', { useGrouping: true });
 const hoy = new Date(sc.consultado);
@@ -24,7 +28,7 @@ const jsonld = [{
 { '@context': 'https://schema.org', '@type': 'Dataset', name: 'Red Supercharger de Tesla en España', description: resumen, dateModified: hoy.toISOString(), isBasedOn: 'https://supercharge.info', creator: editor, license: 'https://creativecommons.org/licenses/by/4.0/' },
 ...(faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }] : [])];
 ---
-<Base titulo={titulo} descripcion={resumen} tipo="article" jsonld={jsonld} modificado={hoy} seccion="Guías">
+<Base titulo="Superchargers en España: cuántos hay y próximas aperturas" descripcion={resumen} imagen="/img/guias/superchargers-espana.jpg" tipo="article" jsonld={jsonld} modificado={hoy} seccion="Guías">
   <article>
     <header class="wrap art-cab">
       <nav class="migas" aria-label="Migas de pan"><a href="/guias/">Guías</a></nav>
@@ -63,4 +67,6 @@ const jsonld = [{
       </> : <p class="vacio">No se han podido cargar los datos en esta actualización. Vuelve a intentarlo mañana.</p>}
     </div>
   </article>
+  <div class="wrap" style="padding-top:56px"><Newsletter /></div>
+  {nots.length > 0 && <section class="sec wrap"><div class="sec-cab"><h2 class="t-sec">Noticias del tema</h2></div><div class="noticias">{nots.map((n) => <ItemNoticia n={n} />)}</div></section>}
 </Base>
