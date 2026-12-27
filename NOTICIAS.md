@@ -117,6 +117,16 @@ Las guías son páginas de referencia que deben estar siempre al día: `fsd-espa
 - **Aunque no publiques noticia**, haz un commit vacío para que la web se regenere y se refresquen los vídeos y los datos de Superchargers:
   `git commit --allow-empty -m "Actualización diaria de datos" && git push origin main`
 
-## 7. Informe final
+## 7. Publicaciones: un artículo por cada vídeo largo (todos los días)
+
+Aunque no haya noticia, comprueba el feed `https://www.youtube.com/feeds/videos.xml?channel_id=UC-09YB1AzkUn4bueV3ITHaQ`. Si hay un vídeo **largo** (sin `#shorts` en el título) cuyo ID no aparece en `src/content/publicaciones/`, crea su publicación en la misma ejecución (máximo 2 al día, el más reciente primero):
+
+- Punto de partida: la descripción del vídeo en el feed (resumen, capítulos y fuentes). Abre cada fuente citada y **verifica ahí las cifras**; lo que no puedas verificar se deja fuera. No inventes datos propios de Iván: solo los que diga la descripción.
+- Archivo `src/content/publicaciones/<slug>.md`, con el mismo formato que `tarifas-recarga-2027.md`: `fecha` del vídeo, `youtube`, `short` si hay un Short del mismo tema, `claves`, `faq`, `fuentes`, `categoria` y 400-700 palabras útiles por sí solas, sin tener que ver el vídeo. Si la descripción enlaza a `ivanelectrico.com/publicaciones/<slug>/`, usa ese slug.
+- Imagen: la miniatura `https://i.ytimg.com/vi/<ID>/maxresdefault.jpg`, guardada en `public/img/pub/<slug>.jpg`.
+- Si el vídeo trae datos más nuevos que una guía, actualiza la guía en el mismo commit.
+- Menciónalo en el informe final con su enlace.
+
+## 8. Informe final
 
 Titular, enlace publicado, por qué se eligió (señales de viralidad) y fuentes. Si no se publicó, el motivo.
