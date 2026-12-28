@@ -2,6 +2,8 @@
 
 Cada ejecución publica **una** noticia: la más viral del momento sobre **Tesla o movilidad eléctrica**, con portada propia. Español de España.
 
+**Permiso de consulta (Iván, 28/12/2026):** Iván ha dado permiso total y permanente para consultar cualquier página web, documento o cuenta de X que haga falta (UNECE, ONU, BOE, Not a Tesla App, TeslaFi —también `beta.teslafi.com`—, YouTube…), sin pedirle permiso cada vez. Si el feed de YouTube no se puede leer directamente, compruébalo en `https://ivanelectrico.com/videos/` después de publicar: el build lo regenera con el feed.
+
 ## 1. Elegir la noticia
 
 1. Lee los títulos ya publicados en `src/content/noticias/` y `src/content/publicaciones/`: no se repite un tema salvo que haya un hecho nuevo (se cita como actualización).
