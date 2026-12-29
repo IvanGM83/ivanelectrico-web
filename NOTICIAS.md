@@ -2,14 +2,16 @@
 
 Este archivo es la única referencia del procedimiento; si la tarea programada dice otra cosa sobre cómo elegir o cuántas publicar, manda la instrucción más reciente de Iván.
 
-**Para quién se escribe:** alguien en España que conduce, compra, usa o trabaja con transporte eléctrico o autónomo y quiere datos comprobados, sin propaganda de ninguna marca. **Prueba de cada noticia:** si no puedes terminar la frase «esto le importa al lector porque…» con algo concreto, no se publica.
+**Para quién se escribe:** alguien que conduce, compra, usa o trabaja con transporte eléctrico o autónomo, en España sobre todo, y quiere datos comprobados, sin propaganda de ninguna marca. **Prueba de cada noticia:** si no puedes terminar la frase «esto le importa al lector porque…» con algo concreto, no se publica.
+
+**Ámbito:** Europa en general, con especial relevancia para España. Una noticia europea no necesita ocurrir en España, pero siempre se explica qué significa aquí. Del resto del mundo, solo lo que tenga mucho peso o anticipe algo que llegará a Europa.
 
 **Cada día hay dos huecos, y los dos pueden quedar vacíos:**
 
 | Hueco | Tema | Cuándo se publica |
 |---|---|---|
-| **Movilidad** (el principal) | Transporte eléctrico o autónomo y su industria, sin Tesla | Si una candidata llega al mínimo (1.3) |
-| **Tesla** | Tesla en cualquier faceta | Solo si es nueva e importante (1.2) |
+| **Movilidad** | Transporte eléctrico o autónomo y su industria, sin Tesla | Si una candidata llega al mínimo (1.3) |
+| **Tesla** | Tesla en cualquier faceta | Si es de interés y tiene peso para hacerse viral (1.2) |
 
 Dos es el máximo, no un objetivo. Una noticia floja resta más de lo que suma un día sin publicar. El hueco vacío de uno no se rellena con otra del otro.
 
@@ -26,26 +28,26 @@ Dos es el máximo, no un objetivo. Una noticia floja resta más de lo que suma u
 
 1. Lee los títulos de `src/content/noticias/` y `src/content/publicaciones/`. No se repite un tema salvo que haya un **hecho nuevo**. Si el hecho nuevo es pequeño, se actualiza la noticia existente (`actualizado:` y el párrafo afectado) en vez de crear otra.
 2. Busca lo publicado en las **últimas 24 h** (hasta 48 h si no hay nada sólido) con **al menos una búsqueda por bloque**, en español y en inglés; una búsqueda genérica de «coche eléctrico» no basta:
-   - **España:** ayudas, normativa, DGT, matriculaciones, recarga, precios.
+   - **España y Europa:** ayudas, normativa, DGT, matriculaciones, recarga, precios.
    - **Transporte de personas:** coches, motos, bicis y patinetes, autobuses, taxis y VTC, barcos y ferris, aviación eléctrica y aerotaxis.
    - **Transporte de mercancías:** camiones, furgonetas y última milla, puertos, barcos de carga, drones y robots de reparto, maquinaria eléctrica o autónoma.
-   - **Conducción autónoma:** robotaxis, camiones sin conductor, permisos y normas en España y la UE.
+   - **Conducción autónoma:** robotaxis, camiones sin conductor, permisos y normas en España, la UE y el resto de Europa.
    - **Industria:** apertura, cierre o reconversión de fábricas, gigafactorías, grandes inversiones, alianzas, empleo, materias primas y reciclaje de baterías.
    - **Investigación:** baterías, carga, motores, sensores, seguridad.
    - **Tesla.**
 3. **Fuera siempre:** transporte ferroviario (tren, metro, tranvía y su infraestructura); motor de combustión sin relación con la electrificación; bolsa, resultados trimestrales y opiniones de analistas; declaraciones, promesas o polémicas personales de directivos; rumores; contenido de pago; notas de prensa sin hecho nuevo.
 
-### 1.2 Hueco Tesla: ¿es importante?
+### 1.2 Hueco Tesla: ¿tiene peso?
 
-Cuenta como Tesla **toda noticia cuyo protagonista sea Tesla** (FSD, Cybercab, Superchargers, Optimus, Musk), lleve la categoría que lleve. Se publica solo si cumple al menos una:
+Tesla tiene un papel principal en la web, pero cada noticia tiene que ganarse el sitio: **interés real y peso para hacerse viral**. Cuenta como Tesla toda noticia cuyo protagonista sea Tesla (FSD, Cybercab, Superchargers, Optimus), lleve la categoría que lleve. Se publica si cumple al menos una:
 
-- **a)** Cambia algo para quien conduce o compra un Tesla en España: precio, función que llega aquí, llamada a revisión, garantía, recarga, legalidad.
-- **b)** Es una decisión oficial que afecta directamente a España o a toda la UE.
-- **c)** Es un hecho consumado de alcance mundial (primera vez, lanzamiento, accidente con investigación oficial) contado por cinco o más medios independientes, y al menos uno de ellos generalista o económico.
+- **a)** Cambia algo para quien conduce o compra un Tesla en España o en Europa: precio, función que llega, llamada a revisión, garantía, recarga, legalidad.
+- **b)** Es una decisión oficial que afecta a España, a la UE o a un gran mercado europeo.
+- **c)** Es un hecho consumado de alcance mundial (primera vez, lanzamiento, accidente con investigación oficial) contado por cinco o más medios independientes.
 
-**No basta** con: otro país que aprueba el FSD, una versión menor de software, un vídeo o anuncio de Tesla, o una función que solo existe en Norteamérica. Eso se recoge en la guía correspondiente (sección 6), sin noticia.
+**No basta** con una versión menor de software, un vídeo promocional, una promesa o una función que solo existe en Norteamérica: eso va a la guía correspondiente (sección 6).
 
-**Tope: 3 noticias de Tesla en 7 días naturales**, contadas por protagonista. Solo lo supera una del tipo a) o b). Las noticias malas para Tesla (fallos, revisiones, ventas a la baja, sentencias) pasan exactamente el mismo filtro que las buenas.
+**Agrupar en vez de gotear.** Los avances del mismo tipo (otro país que aprueba el FSD, otra ciudad con robotaxi) no dan una noticia cada uno: se juntan en una sola pieza de conjunto, como mucho una por semana, con la lista completa, las fechas y qué significa para España. Mientras tanto se actualiza la guía. Las noticias malas para Tesla pasan exactamente el mismo filtro que las buenas.
 
 ### 1.3 Hueco Movilidad: puntuar
 
@@ -53,13 +55,13 @@ Puntúa cada candidata de 0 a 3 en:
 
 | Criterio | 3 puntos | 0 puntos |
 |---|---|---|
-| **Utilidad** | Cambia una decisión, un coste o un derecho del lector en España | No le afecta ni le explica nada |
+| **Utilidad** | Cambia una decisión, un coste o un derecho del lector en España, o de muchos europeos | No le afecta ni le explica nada |
 | **Trascendencia** | Cambia un sector, una comarca industrial o una norma | Anécdota |
 | **Novedad** | Hecho consumado de las últimas 24 h | Refrito o dato ya conocido |
 | **Interés público** | Cinco o más medios independientes | Un solo medio |
 
 - **Mínimo 7 de 12**, sin ningún 0. Si nada llega, el hueco queda vacío.
-- A igualdad: España > UE > resto del mundo. Fuera de Europa, solo si es una primicia mundial o anticipa algo que llegará aquí.
+- A igualdad, gana la que más afecte a España; después, la de mayor alcance europeo.
 - **Variedad:** si dos de las cinco últimas noticias de este hueco son del mismo bloque, ese bloque necesita 9. Los coches son un bloque más, no el tema por defecto.
 - El número de medios se cuenta con lo que has encontrado de verdad. No estimes conversación en redes que no puedas ver.
 
@@ -103,7 +105,7 @@ Desarrolla cada apartado con 2-3 párrafos: cifras con su fuente, comparación c
 - **Categoría:** si el protagonista es Tesla, es `Tesla`, también en FSD y robotaxis. `Transporte` es para lo que no es coche (autobuses, camiones, motos, bicis, barcos, aviación, reparto); `Industria`, para fábricas, inversiones, empleo y cadena de suministro; `Tecnología`, para investigación.
 - El titular dice el hecho, sin exagerarlo. No metas «Tesla» ni «¿y España?» en el titular si la noticia no va de eso.
 - Todo con palabras propias: nada de copiar párrafos; como mucho una cita textual de menos de 15 palabras por fuente.
-- Tono informativo y directo. No atribuir opiniones a Iván. Si hay valoración, que sea del medio o de PULSE y quede claro.
+- Tono informativo y directo. Si hay valoración, que sea del medio o de PULSE y quede claro. **Opinión de Iván:** solo cuando él la haya dado expresamente para esa noticia; va en un apartado propio («La opinión de Iván»), separada de los hechos, sin añadirle argumentos ni datos que él no haya dicho o que no estén verificados. En las ejecuciones automáticas nunca se inventa ni se reutiliza.
 - Sin fotos de prensa ni de agencias: la única imagen es la portada (sección 4), con foto libre de Wikimedia Commons acreditada o generada con IA.
 - Enlaza, si existe, una publicación relacionada de `/publicaciones/`.
 
@@ -194,5 +196,4 @@ Corto. Para cada hueco:
 
 - **Si se publicó:** titular, enlace, por qué se eligió (criterio a/b/c en Tesla; puntos sobre 12 en Movilidad) y fuentes.
 - **Si quedó vacío:** la mejor candidata descartada y el motivo, en una línea.
-- Noticias de Tesla de los últimos 7 días, contadas por protagonista (tope 3).
 - Lo que no se pudo abrir o comprobar.
