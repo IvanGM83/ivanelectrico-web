@@ -13,7 +13,12 @@ Este archivo es la única referencia del procedimiento; si la tarea programada d
 
 Dos es el máximo, no un objetivo. Una noticia floja resta más de lo que suma un día sin publicar. El hueco vacío de uno no se rellena con otra del otro.
 
-**Permiso de consulta (Iván, 28/12/2026):** Iván ha dado permiso total y permanente para consultar cualquier página web, documento o cuenta de X que haga falta (UNECE, ONU, BOE, Not a Tesla App, TeslaFi —también `beta.teslafi.com`—, YouTube…), sin pedirle permiso cada vez. Si la herramienta de lectura rechaza una dirección, localízala antes con una búsqueda web y vuelve a intentarlo una vez; si sigue sin abrirse, usa otra fuente y dilo en el informe. Si el feed de YouTube no se puede leer directamente, compruébalo en `https://ivanelectrico.com/videos/` después de publicar: el build lo regenera con el feed.
+## Norma inquebrantable: permiso total de consulta
+
+**Iván da permiso total y permanente para consultar cualquier página web, red social (X, Reddit, YouTube, Instagram, TikTok, LinkedIn…), documento o fuente que haga falta. Nunca se le pide permiso para consultar.** (Dado el 28/12/2026 y reafirmado el 29/12/2026. Esta norma no se quita ni se recorta al editar este archivo.)
+
+- Si la herramienta de lectura rechaza una dirección, no te pares ni preguntes: localízala con una búsqueda web y reinténtalo una vez; si sigue sin abrirse, usa otra fuente y anótalo en el informe.
+- Si el feed de YouTube no se puede leer, compruébalo en `https://ivanelectrico.com/videos/` después de publicar: el build lo regenera con el feed.
 
 ## 1. Elegir
 
