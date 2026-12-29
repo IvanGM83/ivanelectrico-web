@@ -31,7 +31,6 @@ faq:
 fuentes:
   - { nombre: "Electric Vehicles: Tesla empieza el despliegue del FSD en Suecia antes de la decisión de la UE (28/12/2026)", url: "https://eletric-vehicles.com/tesla/tesla-fsd-cleared-in-sweden-ahead-of-eu-with-path-for-existing-cars/" }
   - { nombre: "TeslAnt: Suecia aprueba Tesla Assisted Driving (28/12/2026)", url: "https://teslant.com/en/news/sweden-approves-tesla-assisted-driving-existing-cars-inspection-exemption-2026-12" }
-  - { nombre: "Transportstyrelsen: el sistema de asistencia de Tesla (TAD)", url: "https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/forskning-och-innovation/automatiserade-vagtransporter/teslas-forarassistanssystem-tad/" }
   - { nombre: "Not an FSD Tracker: por qué Tesla Assisted Driving no puede aparcar solo (27/12/2026)", url: "https://notanfsdtracker.com/tesla-assisted-driving-un-r79-parking-end-of-drive" }
   - { nombre: "TeslAnt: el cambio del Reglamento 79 de la ONU previsto para el 27 de diciembre (27/12/2026)", url: "https://teslant.com/en/news/un-r79-supplement-11-dcas-parking-27-december-tesla-assisted-driving-2026-12" }
   - { nombre: "BMV (Ministerio Federal de Transportes de Alemania): nota de prensa 118/2026, actualizada el 22/12/2026", url: "https://www.bmv.de/SharedDocs/DE/Pressemitteilungen/2026/118-bilger-wichtiger-schritt-fuer-die-mobilitaet-der-zukunft-in-europa.html" }

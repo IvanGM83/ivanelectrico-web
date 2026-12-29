@@ -3,7 +3,7 @@ titulo: "Suecia aprueba el FSD de Tesla sin esperar a la UE: ya son 14 países"
 tituloSeo: "Suecia aprueba el FSD de Tesla: ya son 14 países de la UE"
 resumen: "Suecia autorizó el 28 de diciembre Tesla Assisted Driving, la versión europea del FSD, sin esperar a la Comisión Europea. Con ella son 14 los países de la UE que lo permiten; España sigue esperando a la decisión europea de enero."
 fecha: 2026-12-29
-categoria: Conducción autónoma
+categoria: Tesla
 imagen: /img/noticias/2026-12-29-suecia-aprueba-fsd-tesla-espana.jpg
 imagenAlt: "Suecia aprueba el FSD de Tesla sin esperar a la UE: ya son 14 países. Un Tesla Model Y oscuro circula por una carretera nevada entre abetos, con casas rojas de madera al fondo, al anochecer (imagen generada con IA)"
 video: eYdHy6-10TQ
@@ -14,8 +14,6 @@ claves:
   - "Los coches ya matriculados necesitan que Tesla pida una exención de la inspección de registro; la homologación cubre solo coches con HW4 (AI4) o superior."
   - "A 29 de diciembre de 2026, España sigue sin reconocimiento propio y espera la decisión formal de la Comisión, prevista para enero."
 fuentes:
-  - { nombre: "Transportstyrelsen: el sistema de asistencia de Tesla (TAD)", url: "https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/forskning-och-innovation/automatiserade-vagtransporter/teslas-forarassistanssystem-tad/" }
-  - { nombre: "Tesla Europe en X: «Rollout starts now» (28/12/2026)", url: "https://x.com/teslaeurope/status/2137576896334627071" }
   - { nombre: "Electric Vehicles: Tesla empieza el despliegue del FSD en Suecia antes de la decisión de la UE (28/12/2026)", url: "https://eletric-vehicles.com/tesla/tesla-fsd-cleared-in-sweden-ahead-of-eu-with-path-for-existing-cars/" }
   - { nombre: "TeslAnt: Suecia aprueba Tesla Assisted Driving y abre la puerta a los coches ya matriculados (28/12/2026)", url: "https://teslant.com/en/news/sweden-approves-tesla-assisted-driving-existing-cars-inspection-exemption-2026-12" }
   - { nombre: "Allt om Elbil: Suecia aprueba el sistema TAD de Tesla (28/12/2026)", url: "https://alltomelbil.se/klart-sverige-godkanner-teslas-avancerade-forarassistanssystem-tad/" }
@@ -50,7 +48,7 @@ El precio de referencia es de 990 coronas al mes, que Electric Vehicles da como 
 
 De momento, nada. España no ha hecho un reconocimiento nacional como Alemania o Suecia y figura entre los países que esperan a la Comisión Europea, según TeslAnt. La decisión formal está prevista para enero, según Electric Vehicles y TeslAnt; después, Tesla tendría que activar la función en los coches matriculados aquí.
 
-Lo que sí cambia es el mapa: con Suecia, el sistema ya funciona en 14 países de la UE, y los que esperan son cada vez menos. Todo el estado actualizado está en nuestra [guía del FSD en España](/guias/fsd-espana/), y el contexto de la votación europea en la publicación sobre [Francia y el 15 de diciembre](/publicaciones/fsd-espana-francia-15-diciembre/) y en la [noticia de Alemania](/noticias/2026-12-23-alemania-aprueba-fsd-tesla-espana/).
+Lo que sí cambia es el mapa: con Suecia, el sistema ya está autorizado en 14 países de la UE, y los que esperan son cada vez menos. Todo el estado actualizado está en nuestra [guía del FSD en España](/guias/fsd-espana/), y el contexto de la votación europea en la publicación sobre [Francia y el 15 de diciembre](/publicaciones/fsd-espana-francia-15-diciembre/) y en la [noticia de Alemania](/noticias/2026-12-23-alemania-aprueba-fsd-tesla-espana/).
 
 ## Qué falta por saber
 

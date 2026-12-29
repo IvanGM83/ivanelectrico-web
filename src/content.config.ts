@@ -35,7 +35,7 @@ const noticias = defineCollection({
     descripcion: z.string().max(165).optional(),
     fecha: z.coerce.date(),
     actualizado: z.coerce.date().optional(),
-    categoria: z.enum(['Ayudas', 'Tesla', 'Mercado', 'Conducción autónoma', 'Recarga', 'Tecnología']),
+    categoria: z.enum(['Ayudas', 'Tesla', 'Mercado', 'Conducción autónoma', 'Recarga', 'Tecnología', 'Transporte', 'Industria']),
     claves: z.array(z.string()).default([]),
     fuentes: z.array(fuente).min(1),
     video: z.string().optional(),

@@ -1,21 +1,71 @@
-# Noticia diaria de ivanelectrico.com — procedimiento
+# Noticias diarias de ivanelectrico.com — procedimiento
 
-Cada ejecución publica **una** noticia: la más viral del momento sobre **Tesla o movilidad eléctrica**, con portada propia. Español de España.
+Este archivo es la única referencia del procedimiento; si la tarea programada dice otra cosa sobre cómo elegir o cuántas publicar, manda la instrucción más reciente de Iván.
 
-**Permiso de consulta (Iván, 28/12/2026):** Iván ha dado permiso total y permanente para consultar cualquier página web, documento o cuenta de X que haga falta (UNECE, ONU, BOE, Not a Tesla App, TeslaFi —también `beta.teslafi.com`—, YouTube…), sin pedirle permiso cada vez. Si el feed de YouTube no se puede leer directamente, compruébalo en `https://ivanelectrico.com/videos/` después de publicar: el build lo regenera con el feed.
+**Para quién se escribe:** alguien en España que conduce, compra, usa o trabaja con transporte eléctrico o autónomo y quiere datos comprobados, sin propaganda de ninguna marca. **Prueba de cada noticia:** si no puedes terminar la frase «esto le importa al lector porque…» con algo concreto, no se publica.
 
-## 1. Elegir la noticia
+**Cada día hay dos huecos, y los dos pueden quedar vacíos:**
 
-1. Lee los títulos ya publicados en `src/content/noticias/` y `src/content/publicaciones/`: no se repite un tema salvo que haya un hecho nuevo (se cita como actualización).
-2. Busca lo publicado en las **últimas 24 h** (si no hay nada sólido, hasta 48 h) sobre: Tesla (producto, FSD/Assisted Driving en Europa, software, precios, ventas, Supercharger), coche eléctrico en España y Europa (ayudas, matriculaciones, recarga, normativa, nuevos modelos), conducción autónoma (Waymo, robotaxis, DGT, UE) y nuevas tecnologías (baterías, carga).
-3. **Viralidad**, en este orden: número de medios distintos que la cubren en 24 h · conversación en X, Reddit (r/teslamotors, r/electricvehicles, r/SpainEV) y YouTube · presencia en Google News España. A igualdad, gana la que más afecta a un conductor en España.
-4. Descarta rumores sin fuente primaria o con un solo medio, contenido de pago y notas de prensa sin hecho noticioso.
-5. **Variedad:** la web no es solo de Tesla. Mira las categorías de las 3 últimas noticias: si dos o más son de Tesla, prioriza movilidad eléctrica general (Mercado, Ayudas, Recarga, Conducción autónoma, Tecnología) siempre que haya una candidata con viralidad comparable.
-6. Si nada pasa el filtro, **no se publica** y se informa del motivo. No hay calendario que cumplir.
+| Hueco | Tema | Cuándo se publica |
+|---|---|---|
+| **Movilidad** (el principal) | Transporte eléctrico o autónomo y su industria, sin Tesla | Si una candidata llega al mínimo (1.3) |
+| **Tesla** | Tesla en cualquier faceta | Solo si es nueva e importante (1.2) |
+
+Dos es el máximo, no un objetivo. Una noticia floja resta más de lo que suma un día sin publicar. El hueco vacío de uno no se rellena con otra del otro.
+
+**Permiso de consulta (Iván, 28/12/2026):** Iván ha dado permiso total y permanente para consultar cualquier página web, documento o cuenta de X que haga falta (UNECE, ONU, BOE, Not a Tesla App, TeslaFi —también `beta.teslafi.com`—, YouTube…), sin pedirle permiso cada vez. Si la herramienta de lectura rechaza una dirección, localízala antes con una búsqueda web y vuelve a intentarlo una vez; si sigue sin abrirse, usa otra fuente y dilo en el informe. Si el feed de YouTube no se puede leer directamente, compruébalo en `https://ivanelectrico.com/videos/` después de publicar: el build lo regenera con el feed.
+
+## 1. Elegir
+
+### 1.1 Preparar
+
+1. Lee los títulos de `src/content/noticias/` y `src/content/publicaciones/`. No se repite un tema salvo que haya un **hecho nuevo**. Si el hecho nuevo es pequeño, se actualiza la noticia existente (`actualizado:` y el párrafo afectado) en vez de crear otra.
+2. Busca lo publicado en las **últimas 24 h** (hasta 48 h si no hay nada sólido) con **al menos una búsqueda por bloque**, en español y en inglés; una búsqueda genérica de «coche eléctrico» no basta:
+   - **España:** ayudas, normativa, DGT, matriculaciones, recarga, precios.
+   - **Transporte de personas:** coches, motos, bicis y patinetes, autobuses, taxis y VTC, barcos y ferris, aviación eléctrica y aerotaxis.
+   - **Transporte de mercancías:** camiones, furgonetas y última milla, puertos, barcos de carga, drones y robots de reparto, maquinaria eléctrica o autónoma.
+   - **Conducción autónoma:** robotaxis, camiones sin conductor, permisos y normas en España y la UE.
+   - **Industria:** apertura, cierre o reconversión de fábricas, gigafactorías, grandes inversiones, alianzas, empleo, materias primas y reciclaje de baterías.
+   - **Investigación:** baterías, carga, motores, sensores, seguridad.
+   - **Tesla.**
+3. **Fuera siempre:** transporte ferroviario (tren, metro, tranvía y su infraestructura); motor de combustión sin relación con la electrificación; bolsa, resultados trimestrales y opiniones de analistas; declaraciones, promesas o polémicas personales de directivos; rumores; contenido de pago; notas de prensa sin hecho nuevo.
+
+### 1.2 Hueco Tesla: ¿es importante?
+
+Cuenta como Tesla **toda noticia cuyo protagonista sea Tesla** (FSD, Cybercab, Superchargers, Optimus, Musk), lleve la categoría que lleve. Se publica solo si cumple al menos una:
+
+- **a)** Cambia algo para quien conduce o compra un Tesla en España: precio, función que llega aquí, llamada a revisión, garantía, recarga, legalidad.
+- **b)** Es una decisión oficial que afecta directamente a España o a toda la UE.
+- **c)** Es un hecho consumado de alcance mundial (primera vez, lanzamiento, accidente con investigación oficial) contado por cinco o más medios independientes, y al menos uno de ellos generalista o económico.
+
+**No basta** con: otro país que aprueba el FSD, una versión menor de software, un vídeo o anuncio de Tesla, o una función que solo existe en Norteamérica. Eso se recoge en la guía correspondiente (sección 6), sin noticia.
+
+**Tope: 3 noticias de Tesla en 7 días naturales**, contadas por protagonista. Solo lo supera una del tipo a) o b). Las noticias malas para Tesla (fallos, revisiones, ventas a la baja, sentencias) pasan exactamente el mismo filtro que las buenas.
+
+### 1.3 Hueco Movilidad: puntuar
+
+Puntúa cada candidata de 0 a 3 en:
+
+| Criterio | 3 puntos | 0 puntos |
+|---|---|---|
+| **Utilidad** | Cambia una decisión, un coste o un derecho del lector en España | No le afecta ni le explica nada |
+| **Trascendencia** | Cambia un sector, una comarca industrial o una norma | Anécdota |
+| **Novedad** | Hecho consumado de las últimas 24 h | Refrito o dato ya conocido |
+| **Interés público** | Cinco o más medios independientes | Un solo medio |
+
+- **Mínimo 7 de 12**, sin ningún 0. Si nada llega, el hueco queda vacío.
+- A igualdad: España > UE > resto del mundo. Fuera de Europa, solo si es una primicia mundial o anticipa algo que llegará aquí.
+- **Variedad:** si dos de las cinco últimas noticias de este hueco son del mismo bloque, ese bloque necesita 9. Los coches son un bloque más, no el tema por defecto.
+- El número de medios se cuenta con lo que has encontrado de verdad. No estimes conversación en redes que no puedas ver.
+
+**Industria:** tiene que tocar la electrificación, las baterías o la conducción autónoma. Distingue siempre **anunciado, aprobado, en obras y en producción**. Las cifras de inversión y empleo llevan quién las da. En cierres, despidos o conflictos, recoge la versión de la empresa y la de la plantilla.
+
+**Investigación:** solo con estudio publicado (enlazado), ensayo oficial o prototipo probado. Di la fase (**laboratorio, prototipo, preserie o serie**), quién lo financia si consta y qué falta para verlo en la calle. Nada de «batería milagro»: si el dato es de una celda de laboratorio, no se titula como si fuera un vehículo.
 
 ## 2. Verificar
 
-- Mínimo **dos fuentes independientes**, y la primaria siempre que exista (BOE, ministerio, DGT, UE, RDW, Tesla, ANFAC, comunicado oficial).
+- Mínimo **dos fuentes independientes**, y la primaria siempre que exista (BOE, ministerio, DGT, UE, RDW, fabricante, ANFAC, estudio, comunicado oficial). El mismo artículo redistribuido en varias webs cuenta como una.
+- **En `fuentes` solo va lo que has abierto y leído.** Si la primaria no se pudo abrir, no se lista como fuente: di en el texto qué medio la cita e infórmalo a Iván.
 - Cada cifra, fecha y precio en el texto debe aparecer en una fuente enlazada. Lo calculado se marca `[estimación]`.
 - Ayudas, impuestos, normativa y seguros: se informa y se cita; no se aconseja. Termina con la indicación de confirmar en la fuente oficial (ya la añade la plantilla).
 
@@ -29,7 +79,7 @@ titulo: "Titular claro con la palabra clave al principio (ideal ≤ 60 caractere
 tituloSeo: "Solo si el titular pasa de 60: versión de ≤ 60 para Google"
 resumen: "Dos frases: qué ha pasado y por qué importa en España. La primera, de ≤ 150 caracteres: es la que sale en Google."
 fecha: AAAA-MM-DD
-categoria: Tesla | Ayudas | Mercado | Conducción autónoma | Recarga | Tecnología
+categoria: Tesla | Ayudas | Mercado | Conducción autónoma | Recarga | Tecnología | Transporte | Industria
 imagen: /img/noticias/AAAA-MM-DD-slug-corto.jpg
 imagenAlt: "<titular>. <escena de la foto>"
 # imagenCredito / imagenCreditoUrl: solo si la foto es real (sección 4)
@@ -40,11 +90,13 @@ fuentes:
   - { nombre: "Medio u organismo: título (DD/MM/AAAA)", url: "https://..." }
 ---
 
-Cuerpo de 500 a 750 palabras con 4-6 subtítulos `##`:
-qué ha pasado · contexto y antecedentes · datos y detalles verificados · qué cambia para un conductor o comprador en España · qué falta por saber.
+Cuerpo de 350 a 750 palabras, según los hechos que haya, con 3-6 subtítulos `##`:
+qué ha pasado · contexto y antecedentes · datos y detalles verificados · qué cambia para el lector en España · qué falta por saber.
 Desarrolla cada apartado con 2-3 párrafos: cifras con su fuente, comparación con otros mercados o versiones anteriores y consecuencias prácticas. Más largo no es meter relleno: cada párrafo aporta un dato o una explicación nueva.
 ```
 
+- **Categoría:** si el protagonista es Tesla, es `Tesla`, también en FSD y robotaxis. `Transporte` es para lo que no es coche (autobuses, camiones, motos, bicis, barcos, aviación, reparto); `Industria`, para fábricas, inversiones, empleo y cadena de suministro; `Tecnología`, para investigación.
+- El titular dice el hecho, sin exagerarlo. No metas «Tesla» ni «¿y España?» en el titular si la noticia no va de eso.
 - Todo con palabras propias: nada de copiar párrafos; como mucho una cita textual de menos de 15 palabras por fuente.
 - Tono informativo y directo. No atribuir opiniones a Iván. Si hay valoración, que sea del medio o de PULSE y quede claro.
 - Sin fotos de prensa ni de agencias: la única imagen es la portada (sección 4), con foto libre de Wikimedia Commons acreditada o generada con IA.
@@ -91,6 +143,8 @@ npm ci && npm run build          # debe terminar sin errores
 git add -A && git commit -m "Noticia: <titular>" && git push origin main
 ```
 
+Si hay dos noticias, un commit por cada una y un solo push. Las dos portadas del día no pueden parecerse.
+
 Cloudflare Pages publica solo en 1-3 minutos. Comprueba que `https://ivanelectrico.com/noticias/<slug>/` responde 200 y muestra la portada.
 
 Después avisa a los buscadores (Bing y los asistentes que tiran de Bing):
@@ -111,12 +165,12 @@ scripts/indexnow.sh https://ivanelectrico.com/noticias/<slug>/ https://ivanelect
 
 Las guías son páginas de referencia que deben estar siempre al día: `fsd-espana`, `actualizaciones-tesla`, `cuanto-cuesta-cargar-coche-electrico`, `ayudas-coche-electrico`. Además, `/guias/superchargers-espana/` se genera sola con los datos de supercharge.info en cada publicación.
 
-- Si la noticia del día cambia algo de una guía (votación del FSD, nuevas ayudas o su prórroga, cambios de precio de la luz o de la carga…), **actualiza esa guía en el mismo commit**: `claves`, el cuerpo afectado, `actualizado:` con la fecha de hoy, una línea nueva en `cambios:` y las fuentes.
-- **Actualizaciones de Tesla (cada día):** consulta **las dos fuentes**: Not a Tesla App (https://www.notateslaapp.com/software-updates/), para las notas oficiales de cada versión, y TeslaFi (https://www.teslafi.com/firmware.php), para detectar versiones nuevas y su porcentaje de despliegue en la flota. Contrasta una con otra: una versión solo se da por publicada si aparece en al menos una de las dos, y si solo está en una se indica así. Si una de las dos no carga, usa la otra y déjalo anotado en el commit. Si las hay: añade una fila al principio del «Historial de versiones», actualiza la tabla de estado, las `claves` y los apartados «Lo nuevo que sí llega a España» / «Lo que no llega», `actualizado:` y `cambios:`. Distingue siempre qué funciones son mundiales (llegan a España) y cuáles dependen del FSD o son solo de Norteamérica. Las previsiones se etiquetan como tales; nada de rumores como hechos. Cuando salga la actualización de Navidad, sustituye la sección de previsiones por las notas oficiales y considera la noticia del día.
+- Si una noticia del día, **o un hecho que no ha dado para noticia**, cambia algo de una guía (votación del FSD, nuevas ayudas o su prórroga, cambios de precio de la luz o de la carga…), **actualiza esa guía en el mismo commit**: `claves`, el cuerpo afectado, `actualizado:` con la fecha de hoy, una línea nueva en `cambios:` y las fuentes.
+- **Actualizaciones de Tesla (cada día):** consulta **las dos fuentes**: Not a Tesla App (https://www.notateslaapp.com/software-updates/), para las notas oficiales de cada versión, y TeslaFi (https://www.teslafi.com/firmware.php), para detectar versiones nuevas y su porcentaje de despliegue en la flota. Contrasta una con otra: una versión solo se da por publicada si aparece en al menos una de las dos, y si solo está en una se indica así. Si una de las dos no carga, usa la otra y déjalo anotado en el commit. Si las hay: añade una fila al principio del «Historial de versiones», actualiza la tabla de estado, las `claves` y los apartados «Lo nuevo que sí llega a España» / «Lo que no llega», `actualizado:` y `cambios:`. Distingue siempre qué funciones son mundiales (llegan a España) y cuáles dependen del FSD o son solo de Norteamérica. Las previsiones se etiquetan como tales; nada de rumores como hechos. Una versión nueva es noticia solo si pasa el filtro de Tesla (1.2).
 - **Campos que se ven en portada, en `/guias/` y en Google.** Cada vez que cambies una guía, revisa también `respuesta` (≤ 170 caracteres: la respuesta corta, que encabeza la guía), `descripcion` (≤ 155, para Google), `tituloSeo` (≤ 60), las `faq` y el título «Estado a…». En `actualizaciones-tesla`, `respuesta`, `descripcion`, la primera de las `claves` y la primera `faq` tienen que nombrar **la versión que se está desplegando hoy en Europa**. Ninguna fecha de esos campos puede ser anterior a `actualizado`.
 - Los enlaces entre noticias y guías se generan solos a partir del titular y el resumen (`src/lib/relacion.ts`), y las piezas antiguas muestran un aviso hacia la guía cuando esta es posterior. Las tablas de más de 12 filas se pliegan solas: añade las filas nuevas arriba, como siempre.
 - Una vez al mes, revisa el precio medio del PVPC del mes anterior y actualiza la guía de coste de carga.
-- **Aunque no publiques noticia**, haz un commit vacío para que la web se regenere y se refresquen los vídeos y los datos de Superchargers:
+- **Si no hay ningún cambio que publicar**, haz un commit vacío para que la web se regenere y se refresquen los vídeos y los datos de Superchargers:
   `git commit --allow-empty -m "Actualización diaria de datos" && git push origin main`
 
 ## 7. Publicaciones: un artículo por cada vídeo largo (todos los días)
@@ -131,4 +185,9 @@ Aunque no haya noticia, comprueba el feed `https://www.youtube.com/feeds/videos.
 
 ## 8. Informe final
 
-Titular, enlace publicado, por qué se eligió (señales de viralidad) y fuentes. Si no se publicó, el motivo.
+Corto. Para cada hueco:
+
+- **Si se publicó:** titular, enlace, por qué se eligió (criterio a/b/c en Tesla; puntos sobre 12 en Movilidad) y fuentes.
+- **Si quedó vacío:** la mejor candidata descartada y el motivo, en una línea.
+- Noticias de Tesla de los últimos 7 días, contadas por protagonista (tope 3).
+- Lo que no se pudo abrir o comprobar.
