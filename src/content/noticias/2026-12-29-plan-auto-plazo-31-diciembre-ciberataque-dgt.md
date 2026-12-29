@@ -5,7 +5,7 @@ resumen: "Las solicitudes del Plan Auto+ se cierran el 31 de diciembre de 2026 a
 descripcion: "El Plan Auto+ cierra el 31 de diciembre a las 14:00 y la DGT sigue sin matricular. A quién afecta, qué se sabe de una prórroga y qué pasa con el IRPF."
 fecha: 2026-12-29
 categoria: Ayudas
-imagen: /img/noticias/2026-12-29-plan-auto-plazo-31-diciembre-ciberataque-dgt.jpg
+imagen: /img/noticias/2026-12-29-plan-auto-plazo-31-diciembre.jpg
 imagenAlt: "Plan Auto+: el plazo acaba el 31 a las 14:00 y no se puede matricular. Un coche eléctrico nuevo sin matrícula, parado en un concesionario al atardecer (imagen generada con IA)"
 claves:
   - "El plazo para pedir el Plan Auto+ termina el 31 de diciembre de 2026 a las 14:00, hora peninsular."
