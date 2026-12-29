@@ -14,6 +14,7 @@ claves:
   - "Los coches ya matriculados necesitan que Tesla pida una exención de la inspección de registro; la homologación cubre solo coches con HW4 (AI4) o superior."
   - "A 29 de diciembre de 2026, España sigue sin reconocimiento propio y espera la decisión formal de la Comisión, prevista para enero."
 fuentes:
+  - { nombre: "Transportstyrelsen (agencia sueca de transportes): el sistema TAD de Tesla (28/12/2026)", url: "https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/forskning-och-innovation/automatiserade-vagtransporter/teslas-forarassistanssystem-tad/" }
   - { nombre: "Electric Vehicles: Tesla empieza el despliegue del FSD en Suecia antes de la decisión de la UE (28/12/2026)", url: "https://eletric-vehicles.com/tesla/tesla-fsd-cleared-in-sweden-ahead-of-eu-with-path-for-existing-cars/" }
   - { nombre: "TeslAnt: Suecia aprueba Tesla Assisted Driving y abre la puerta a los coches ya matriculados (28/12/2026)", url: "https://teslant.com/en/news/sweden-approves-tesla-assisted-driving-existing-cars-inspection-exemption-2026-12" }
   - { nombre: "Allt om Elbil: Suecia aprueba el sistema TAD de Tesla (28/12/2026)", url: "https://alltomelbil.se/klart-sverige-godkanner-teslas-avancerade-forarassistanssystem-tad/" }

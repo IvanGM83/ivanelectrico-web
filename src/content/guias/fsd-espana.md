@@ -29,6 +29,7 @@ faq:
   - p: "¿Funcionará en mi Tesla con HW3?"
     r: "La aprobación de la autoridad neerlandesa RDW cubre coches con HW4 (AI4) o superior. Los HW3 quedan fuera de esta homologación. Tesla lanzó el 18 de diciembre de 2026 una versión recortada, FSD v14 Lite, para los HW3 de Australia y Nueva Zelanda, pero no ha dicho si la presentará en Europa."
 fuentes:
+  - { nombre: "Transportstyrelsen (agencia sueca de transportes): el sistema TAD de Tesla (28/12/2026)", url: "https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/forskning-och-innovation/automatiserade-vagtransporter/teslas-forarassistanssystem-tad/" }
   - { nombre: "Electric Vehicles: Tesla empieza el despliegue del FSD en Suecia antes de la decisión de la UE (28/12/2026)", url: "https://eletric-vehicles.com/tesla/tesla-fsd-cleared-in-sweden-ahead-of-eu-with-path-for-existing-cars/" }
   - { nombre: "TeslAnt: Suecia aprueba Tesla Assisted Driving (28/12/2026)", url: "https://teslant.com/en/news/sweden-approves-tesla-assisted-driving-existing-cars-inspection-exemption-2026-12" }
   - { nombre: "Not an FSD Tracker: por qué Tesla Assisted Driving no puede aparcar solo (27/12/2026)", url: "https://notanfsdtracker.com/tesla-assisted-driving-un-r79-parking-end-of-drive" }
