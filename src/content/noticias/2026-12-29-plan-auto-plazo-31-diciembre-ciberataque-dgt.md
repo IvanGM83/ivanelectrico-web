@@ -1,20 +1,21 @@
 ---
 titulo: "Plan Auto+: el plazo acaba el 31 a las 14:00 y no se puede matricular"
 tituloSeo: "Plan Auto+: el plazo acaba el 31 y no se puede matricular"
-resumen: "Las solicitudes del Plan Auto+ se cierran el 31 de diciembre de 2026 a las 14:00 y piden un permiso de circulación que la DGT no puede emitir por el ciberataque. No hay prórroga anunciada; la deducción del IRPF sí tiene una vía que no depende de la matrícula."
-descripcion: "El Plan Auto+ cierra el 31 de diciembre a las 14:00 y la DGT sigue sin matricular. A quién afecta, qué se sabe de una prórroga y qué pasa con el IRPF."
+resumen: "Las solicitudes del Plan Auto+ se cierran el 31 de diciembre de 2026 a las 14:00 y piden un permiso de circulación que la DGT solo ha vuelto a tramitar en parte tras el ciberataque. No hay prórroga anunciada; la deducción del IRPF sí tiene una vía que no depende de la matrícula."
+descripcion: "El Plan Auto+ cierra el 31 de diciembre a las 14:00 y la DGT solo matricula en parte. A quién afecta, qué se sabe de una prórroga y qué pasa con el IRPF."
 fecha: 2026-12-29
-actualizado: 2026-12-30
+actualizado: 2026-12-31
 categoria: Ayudas
 imagen: /img/noticias/2026-12-29-plan-auto-plazo-31-diciembre.jpg
 imagenAlt: "Plan Auto+: el plazo acaba el 31 a las 14:00 y no se puede matricular. Un coche eléctrico nuevo sin matrícula, parado en un concesionario al atardecer (imagen generada con IA)"
 claves:
   - "El plazo para pedir el Plan Auto+ termina el 31 de diciembre de 2026 a las 14:00, hora peninsular."
-  - "La solicitud exige el permiso de circulación definitivo, y la DGT no matricula coches desde el ciberataque comunicado el 21 de diciembre."
-  - "Los gestores de Madrid dan por suspendidas las matriculaciones al menos hasta el 7 de enero de 2027, inclusive; la DGT no da fecha."
+  - "La solicitud exige el permiso de circulación definitivo, y la DGT no volvió a matricular tras el ciberataque hasta el 29 de diciembre, solo en parte y con prioridad para los expedientes completos."
+  - "El resto de matriculaciones se incorporará «en días sucesivos»; la DGT no da fecha para la normalidad."
   - "La ampliación de plazos firmada por la DGT el 22 de diciembre solo cubre sus propios trámites, no las ayudas."
   - "Para la deducción del 15 % en el IRPF, pagar al menos el 25 % del coche hasta el 31 de diciembre de 2026 da margen para matricularlo hasta el 31 de diciembre de 2028, según la Agencia Tributaria."
 fuentes:
+  - { nombre: "Infobae (EFE): la DGT ya está matriculando vehículos (30/12/2026)", url: "https://www.infobae.com/espana/agencias/2026/12/30/la-dgt-retoma-poco-a-poco-sus-servicios-telematicos-y-ya-esta-matriculando-vehiculos/" }
   - { nombre: "Dirección General de Tráfico: resolución de ampliación de plazos (22/12/2026)", url: "https://www.interior.gob.es/opencms/pdf/servicios-al-ciudadano/Resolucion_ampliacion_plazos_ciberincidente.pdf.pdf" }
   - { nombre: "Agencia Tributaria: porcentaje de deducción y período en que se aplica", url: "https://sede.agenciatributaria.gob.es/Sede/vehiculos-embarcaciones/deduccion-irpf-adquisicion-vehiculos-electricos/deduccion-adquisicion-vehiculos-electricos-enchufables/porcentaje-deduccion-que-periodo-impositivo-aplica.html" }
   - { nombre: "Agencia Tributaria: base máxima de la deducción", url: "https://sede.agenciatributaria.gob.es/Sede/vehiculos-embarcaciones/deduccion-irpf-adquisicion-vehiculos-electricos/deduccion-adquisicion-vehiculos-electricos-enchufables/base-maxima-deduccion.html" }
@@ -26,7 +27,9 @@ fuentes:
   - { nombre: "Autonomía Coches Eléctricos: trámites parados y sin fecha (28/12/2026)", url: "https://autonomiacocheselectricos.es/articulos/ciberataque-dgt-tramites-parados-sin-fecha/" }
 ---
 
-**El plazo para pedir el Plan Auto+ termina el jueves 31 de diciembre de 2026 a las 14:00, pero la solicitud exige un permiso de circulación que hoy nadie puede conseguir: la DGT sigue sin matricular coches por el ciberataque.** A 30 de diciembre no hemos encontrado ninguna prórroga anunciada. Quien ha comprado un eléctrico y espera la matrícula tiene, eso sí, dos situaciones distintas: la ayuda directa y la deducción del IRPF.
+> **Actualización (31 de diciembre de 2026):** la DGT retomó la matriculación entre la tarde del 29 y la mañana del 30, empezando por los expedientes completos. Lo que sigue describe la situación anterior a esa reapertura; los detalles, en [La DGT vuelve a matricular coches](/noticias/2026-12-31-dgt-reanuda-matriculaciones-coche-electrico/). El plazo del Plan Auto+ no ha cambiado, según lo publicado hasta el día 30.
+
+**El plazo para pedir el Plan Auto+ termina el jueves 31 de diciembre de 2026 a las 14:00, pero la solicitud exige un permiso de circulación que, tras el ciberataque a la DGT, muchos compradores no tienen.** A 30 de diciembre no hemos encontrado ninguna prórroga anunciada. Quien ha comprado un eléctrico y espera la matrícula tiene, eso sí, dos situaciones distintas: la ayuda directa y la deducción del IRPF.
 
 ## ¿Por qué chocan los dos plazos?
 
