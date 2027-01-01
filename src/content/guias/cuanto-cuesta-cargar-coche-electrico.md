@@ -6,17 +6,17 @@ descripcion: "Unos 3,2 € cada 100 km en casa (más impuestos) y 5,3-6,3 € en
 respuesta: "Unos 3,2 € cada 100 km en casa, más impuestos, y entre 5,3 y 6,3 € en Supercharger con un Tesla."
 imagen: /img/guias/cuanto-cuesta-cargar-coche-electrico.jpg
 publicado: 2026-12-07
-actualizado: 2026-12-27
+actualizado: 2027-01-01
 orden: 3
 claves:
-  - "En casa con PVPC, la energía costó de media 21,09 céntimos/kWh sin impuestos en noviembre de 2026."
+  - "En casa con PVPC, la energía costó de media 21,3 céntimos/kWh sin impuestos en diciembre de 2026."
   - "En Supercharger, los Tesla pagan entre 0,35 y 0,42 €/kWh según estación; el resto de eléctricos, entre 0,47 y 0,52 €/kWh sin suscripción."
   - "En otras redes rápidas sin cuota, la mediana es de 0,60 €/kWh en cargadores de 150 kW o más, según el barómetro Kargit (14 de diciembre de 2026)."
   - "Con 15 kWh/100 km, eso son unos 3,2 € cada 100 km en casa y unos 5,3-6,3 € en Supercharger [estimación]."
   - "Coste real medido en un Model 3 tras 85 cargas mezclando casa, trabajo y Supercharger: 0,19 €/kWh y 2,9 céntimos/km."
 faq:
   - p: "¿Cuánto cuesta cargar un coche eléctrico en casa?"
-    r: "Depende de tu tarifa. Con la tarifa regulada PVPC, la energía costó de media 21,09 céntimos/kWh sin impuestos en noviembre de 2026; con 15 kWh/100 km son unos 3,2 € cada 100 km, más impuestos [estimación]."
+    r: "Depende de tu tarifa. Con la tarifa regulada PVPC, la energía costó de media 21,3 céntimos/kWh sin impuestos en diciembre de 2026; con 15 kWh/100 km son unos 3,2 € cada 100 km, más impuestos [estimación]."
   - p: "¿Cuánto cuesta cargar en un Supercharger de Tesla en España?"
     r: "En 2026, entre 0,35 y 0,42 €/kWh para coches Tesla según la estación, y entre 0,47 y 0,52 €/kWh para otras marcas sin suscripción. El precio exacto se ve en la app de Tesla antes de cargar."
   - p: "¿Cuánto cuesta el kilómetro en un coche eléctrico?"
@@ -24,6 +24,8 @@ faq:
   - p: "¿Cómo puedo saber mi coste real?"
     r: "Apuntando cada carga. La app gratuita VoltRegist calcula tu consumo, tu coste por kilómetro y lo que te habrías gastado con gasolina o gasóleo."
 fuentes:
+  - { nombre: "Wattino: precio de la luz en diciembre de 2026 (PVPC)", url: "https://wattino.es/precio-luz/mes/2026-12" }
+  - { nombre: "PVPC.es: histórico del PVPC por meses", url: "https://pvpc.es/historico" }
   - { nombre: "Selectra / Red Eléctrica: PVPC medio de noviembre de 2026", url: "https://tarifaluzhora.es/noticias/factura-luz-2026-noviembre-pvpc-coste-final" }
   - { nombre: "OCU: la factura eléctrica roza los 100 euros (02/12/2026)", url: "https://www.ocu.org/vivienda-y-energia/gas-luz/notas-de-prensa/luza100" }
   - { nombre: "Electromovilidad24: precio del kWh en Supercharger y otras redes en 2026", url: "https://www.electromovilidad24.com/articulos/precio-kwh-supercharger-tesla-redes-carga-espana-2026.html" }
@@ -31,6 +33,7 @@ fuentes:
   - { nombre: "ADSLZone: cambio de precios de Zunder (10/12/2026)", url: "https://www.adslzone.net/e-movilidad/noticias-marcas-modelos/zunder-cambio-precios-recargar-coche-electrico/" }
   - { nombre: "Datos propios: 85 cargas en 405 días registradas en VoltRegist" }
 cambios:
+  - { fecha: 2027-01-01, texto: "PVPC medio de diciembre de 2026 (21,3 céntimos/kWh sin impuestos), con las horas más baratas y más caras, y aviso de la norma nueva para cargadores domésticos." }
   - { fecha: 2026-12-27, texto: "Precios de Zunder, Atlante, IONITY e Iberdrola para 2027, con el barómetro Kargit, y enlace a la comparativa completa." }
   - { fecha: 2026-12-07, texto: "Creación de la guía con precios de noviembre de 2026." }
 ---
@@ -41,7 +44,7 @@ Cargar en casa es lo más barato y la carga rápida en ruta lo más caro. En un 
 
 | Dónde cargas | Precio de la energía | Coste cada 100 km [estimación con 15 kWh/100 km] |
 |---|---|---|
-| Casa, tarifa regulada PVPC (media de noviembre de 2026, sin impuestos) | 0,21 €/kWh | ~3,2 € + impuestos |
+| Casa, tarifa regulada PVPC (media de diciembre de 2026, sin impuestos) | 0,21 €/kWh | ~3,2 € + impuestos |
 | Supercharger, coche Tesla | 0,35–0,42 €/kWh | ~5,3–6,3 € |
 | Supercharger, otras marcas sin suscripción | 0,47–0,52 €/kWh | ~7,1–7,8 € |
 | Zunder sin cuota, según la hora | 0,55–0,69 €/kWh | ~8,3–10,4 € |
@@ -52,7 +55,9 @@ Calcula el tuyo con tus kilómetros y tus precios en la [calculadora de ahorro](
 
 ## En casa
 
-La electricidad de casa depende de tu contrato. Con la tarifa regulada PVPC, la energía costó de media **21,09 céntimos/kWh sin impuestos** en noviembre de 2026, el noviembre más caro desde 2021 según los datos de Red Eléctrica que recoge Selectra. Con tarifas de discriminación horaria y cargando de madrugada, el precio puede bajar bastante.
+La electricidad de casa depende de tu contrato. Con la tarifa regulada PVPC, la energía costó de media **21,3 céntimos/kWh sin impuestos** en diciembre de 2026, según Wattino. La hora importa mucho: de media, la franja más barata fue de 14:00 a 15:00 (15,6 céntimos) y la más cara, de 20:00 a 21:00 (30,8 céntimos). Los fines de semana salió a 16,8 céntimos, frente a 22,8 en laborables.
+
+Si aún no tienes cargador, ten en cuenta que los que se instalen desde el 1 de enero de 2027 deben cumplir una norma europea nueva: lo explicamos en [Cargador en casa: qué exige la UE](/noticias/2027-01-01-cargador-casa-norma-iso-15118-20/).
 
 ## En ruta
 

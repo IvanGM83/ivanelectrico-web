@@ -6,10 +6,10 @@ descripcion: "La versión 2026.45.100.1 se despliega en Europa. Qué trae cada a
 respuesta: "La 2026.45.100.1, del 29 de diciembre, corrige la versión europea de Navidad y ya se despliega. El FSD aún no se activa en España."
 imagen: /img/guias/actualizaciones-tesla.jpg
 publicado: 2026-12-08
-actualizado: 2026-12-31
+actualizado: 2027-01-01
 orden: 2
 claves:
-  - "La versión más nueva de la rama europea es la 2026.45.100.1, del 29 de diciembre: correcciones sobre la 2026.45.100 (23 de diciembre), que une la actualización de Navidad y Tesla Assisted Driving v14.3.13 para coches con HW4. En TeslaFi, a 31 de diciembre, 361 coches llevan ya la 2026.45.100.1 y 231 siguen en la 2026.45.100. En España las funciones de Navidad llegan, pero Tesla Assisted Driving aún no se puede activar."
+  - "La versión más nueva de la rama europea es la 2026.45.100.1, del 29 de diciembre: correcciones sobre la 2026.45.100 (23 de diciembre), que une la actualización de Navidad y Tesla Assisted Driving v14.3.13 para coches con HW4. En TeslaFi, a 1 de enero de 2027, 416 coches llevan ya la 2026.45.100.1 y 185 siguen en la 2026.45.100. En España las funciones de Navidad llegan, pero Tesla Assisted Driving aún no se puede activar."
   - "La actualización de Navidad de 2026 es la versión 2026.44.25: empezó a desplegarse el 12 de diciembre y, según TeslaFi, hay coches europeos (Reino Unido, Portugal) en la primera tanda."
   - "Trae mensajes con Grok, bots de Grok, cámara trasera en pantalla, mandos de asientos y retrovisores, editor de vinilos, HBO Max, Disney+ y modo Papá Noel; varias funciones son solo para coches con procesador AMD."
   - "La 2026.44.25 no incluye FSD v15. El 13 de diciembre apareció la 2026.44.25.6, que une la actualización de Navidad con FSD v15.1.1, pero solo para Norteamérica y con HW4 (2 coches en TeslaFi a 14 de diciembre); en España el FSD no está disponible."
@@ -17,7 +17,7 @@ claves:
   - "Cada coche recibe la actualización por tandas: que salga una versión no significa que llegue a todos el mismo día."
 faq:
   - p: "¿Cuál es la última actualización de Tesla?"
-    r: "A 31 de diciembre de 2026, la más nueva de la rama europea es la 2026.45.100.1, del 29 de diciembre: correcciones sobre la 2026.45.100, con las novedades de Navidad y Tesla Assisted Driving v14.3.13, que en España aún no se puede activar. La más extendida en la flota es la 2026.44.25.4 (44,6 % en TeslaFi). Llegan por tandas."
+    r: "A 1 de enero de 2027, la más nueva de la rama europea es la 2026.45.100.1, del 29 de diciembre: correcciones sobre la 2026.45.100, con las novedades de Navidad y Tesla Assisted Driving v14.3.13, que en España aún no se puede activar. La más extendida en la flota es la 2026.44.25.4 (45,3 % en TeslaFi). Llegan por tandas."
   - p: "¿Cuándo sale la actualización de Navidad de Tesla 2026?"
     r: "Tesla la anunció el 8 de diciembre de 2026 y empezó a enviarla el 12 de diciembre como versión 2026.44.25. Llega por tandas, con coches europeos en la primera oleada; Tesla no ha dado el ritmo del despliegue. No incluye el FSD v15, que sigue limitado a Norteamérica."
   - p: "¿Llegan a España todas las novedades?"
@@ -27,6 +27,10 @@ faq:
   - p: "¿Por qué mi Tesla no recibe la actualización?"
     r: "Tesla despliega por tandas, por región, modelo y hardware. Es normal que pasen días o semanas entre el primer coche y el resto, y algunas versiones solo salen en Norteamérica."
 fuentes:
+  - { nombre: "Not a Tesla App: notas de la versión 2026.46.25.4 (31/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.46.25.4/release-notes" }
+  - { nombre: "Not a Tesla App: notas de la versión 2026.44.25.16 (30/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25.16/release-notes" }
+  - { nombre: "TeslAnt: Vehicle-to-Load para Model 3 y Model Y en Europa (22/12/2026)", url: "https://teslant.com/es/news/tesla-v2l-model-3-model-y-europe-3-7-kw-outlet-adapter-late-2026-cars-2026-12" }
+  - { nombre: "Somos Eléctricos: la carga bidireccional de Tesla en Europa por 115 € (23/12/2026)", url: "https://www.somoselectricos.com/noticias-tesla/tesla-trae-carga-bidireccional-europa-115-euros-asi-puedes-saber-model-3-model-es-compatible/20261223084518066357.html" }
   - { nombre: "Not a Tesla App: notas oficiales de la versión 2026.44.25 (12/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.44.25/release-notes" }
   - { nombre: "TeslAnt: la 2026.44.25 inicia el despliegue de la actualización navideña sin FSD v15 (12/12/2026)", url: "https://teslant.com/es/changelog/tesla-2026-44-25-holiday-update-rollout-no-fsd-v15" }
   - { nombre: "Drive Tesla Canada: funciones de la 2026.44.25 que no llegan a los coches Intel (12/12/2026)", url: "https://driveteslacanada.ca/news/tesla-holiday-update-2026-44-25-intel-cars-grok-missing-features" }
@@ -63,6 +67,7 @@ fuentes:
   - { nombre: "Not a Tesla App: notas de la versión 2026.38.300 (12/12/2026)", url: "https://www.notateslaapp.com/software-updates/version/2026.38.300/release-notes" }
   - { nombre: "Tesla España: actualizaciones de software", url: "https://www.tesla.com/es_es/support/software-updates" }
 cambios:
+  - { fecha: 2027-01-01, texto: "Nueva 2026.46.25.4 (31 de diciembre, correcciones, Sudamérica, 1 coche en TeslaFi). La europea 2026.45.100.1 sube a 416 coches y la 2026.44.25.16, a 651. Se añade Powershare (sacar corriente del coche) en los Model 3 y Model Y fabricados desde finales de 2026. Contrastado en Not a Tesla App y TeslaFi." }
   - { fecha: 2026-12-31, texto: "Nueva 2026.44.25.16 (30 de diciembre, FSD v15.2.1, Norteamérica) y 2026.38.100.13, sin datos. La europea 2026.45.100.1 pasa de 51 a 361 coches en un día. Contrastado en Not a Tesla App y TeslaFi." }
   - { fecha: 2026-12-30, texto: "Nueva 2026.45.100.1 (29 de diciembre, correcciones de la rama europea). La 2026.44.25.15 ya se despliega con FSD v15.2, solo para Norteamérica, y la 2026.44.25.4 llega al 43,9 % de la flota. Contrastado en Not a Tesla App y TeslaFi, que vuelve a cargar en su nueva dirección." }
   - { fecha: 2026-12-27, texto: "Nueva 2026.45.25.2 (26 de diciembre, correcciones, Corea del Sur, 3 coches); la 2026.44.25.4 sube al 33,7 % de la flota, según Not a Tesla App. Solo Not a Tesla App: TeslaFi no cargó." }
@@ -82,14 +87,14 @@ cambios:
   - { fecha: 2026-12-08, texto: "Creación de la guía con las versiones 2026.44.3.x, FSD v15.0.2 y la previa de la actualización de Navidad." }
 ---
 
-## Estado a 31 de diciembre de 2026
+## Estado a 1 de enero de 2027
 
 | | Versión | ¿En España? |
 |---|---|---|
 | Actualización de Navidad 2026 | **2026.44.25** (desde el 12 de diciembre; 291 coches y 78 pendientes en TeslaFi a 14 de diciembre) | Sí, por tandas; coches europeos en la primera oleada |
 | Rama europea con Tesla Assisted Driving | **2026.45.100.1** (29 de diciembre; correcciones sobre la **2026.45.100**, del 23 de diciembre: Navidad + Tesla Assisted Driving v14.3.13 para HW4) | Las funciones de Navidad, sí; Tesla Assisted Driving, no: aún sin autorizar en España |
 | Rama general anterior | **2026.44.3.x** (desde el 26 de noviembre) | Sí |
-| Conducción supervisada más reciente | **FSD v15.2.1** (2026.44.25.16, del 30 de diciembre; 37 coches en TeslaFi a 31 de diciembre), sobre la **v15.2** (2026.44.25.15; 1.369 coches), que trajo Tap-to-Park y el arranque del FSD con Grok | No: solo Norteamérica y HW4. En Europa, Tesla Assisted Driving (FSD v14) ya está aprobado en 14 países de la UE, con Alemania y Suecia como últimos, pero aún no en España |
+| Conducción supervisada más reciente | **FSD v15.2.1** (2026.44.25.16, del 30 de diciembre; 651 coches en TeslaFi a 1 de enero), sobre la **v15.2** (2026.44.25.15; 901 coches), que trajo Tap-to-Park y el arranque del FSD con Grok | No: solo Norteamérica y HW4. En Europa, Tesla Assisted Driving (FSD v14) ya está aprobado en 14 países de la UE, con Alemania y Suecia como últimos, pero aún no en España |
 
 ## Lo nuevo que sí llega a España
 
@@ -100,6 +105,8 @@ Estas novedades de la rama **2026.44.3** están marcadas como disponibles en tod
 - **Detección de presencia en el habitáculo** (nuevo Model Y). El coche se mantiene encendido si quedan pasajeros dentro aunque te lleves la llave. Los datos se procesan en el coche.
 - **Menú de Servicio rediseñado**, con apartados de Salud y mantenimiento y Acciones.
 - **Grok en «Buscar en la ruta».** Un botón para pedirle a Grok paradas durante el viaje. Grok funciona en los Tesla españoles desde febrero de 2026.
+
+Aparte de esa rama, Tesla anunció el 22 de diciembre **Powershare** para Europa, que permite sacar corriente del coche. Los Model 3 y Model Y **fabricados desde finales de 2026** pueden alimentar aparatos con hasta 3,7 kW (16 A a 230 V). Hace falta un adaptador de Tesla de 115 €, anunciado para enero de 2027. Para saber si el tuyo es compatible, mira en Software > Información adicional del vehículo si aparece «Soporte de Powershare: Activado». A los coches anteriores no les llega con una actualización: les falta hardware.
 
 ## Lo que no llega a España (todavía)
 
@@ -142,9 +149,10 @@ TeslAnt indica que los coches europeos que van por la versión 2026.45.3.1 neces
 
 | Versión | Fecha | Lo más importante | ¿En España? |
 |---|---|---|---|
-| 2026.44.25.16 | 30 dic 2026 | FSD (Supervised) v15.2.1 (HW4), revisión de la v15.2. Primeras tandas: 37 coches (0,3 %) y 146 pendientes en TeslaFi a 31 de diciembre, en Estados Unidos. En Not a Tesla App y TeslaFi | No: rama de Norteamérica |
+| 2026.46.25.4 | 31 dic 2026 | Correcciones, con FSD v14.3.13 (HW4) y el paquete de Navidad, para Sudamérica según el listado de Not a Tesla App. 1 coche en TeslaFi a 1 de enero. En Not a Tesla App y TeslaFi | No: versión para Sudamérica |
+| 2026.44.25.16 | 30 dic 2026 | FSD (Supervised) v15.2.1 (HW4), revisión de la v15.2. 651 coches (5,3 %) y 344 pendientes en TeslaFi a 1 de enero. En Not a Tesla App y TeslaFi | No: rama de Norteamérica |
 | 2026.38.100.13 | 30 dic 2026 | Sin datos de contenido: solo aparece en el listado de Not a Tesla App | Sin confirmar |
-| 2026.45.100.1 | 29 dic 2026 | Correcciones sobre la 2026.45.100: actualización de Navidad para Europa con Tesla Assisted Driving v14.3.13 (HW4). Mismas funciones, sin novedades en las notas. En TeslaFi, 361 coches (2,9 %) y 110 pendientes a 31 de diciembre, con unidades en Alemania, Italia y Suiza, entre otros. En Not a Tesla App y TeslaFi | Las funciones de Navidad, sí; Tesla Assisted Driving, no hasta que se autorice en España |
+| 2026.45.100.1 | 29 dic 2026 | Correcciones sobre la 2026.45.100: actualización de Navidad para Europa con Tesla Assisted Driving v14.3.13 (HW4). Mismas funciones, sin novedades en las notas. En TeslaFi, 416 coches (3,4 %) y 111 pendientes a 1 de enero, con unidades en Alemania, Italia y Suiza, entre otros. En Not a Tesla App y TeslaFi | Las funciones de Navidad, sí; Tesla Assisted Driving, no hasta que se autorice en España |
 | 2026.45.25.2 | 26 dic 2026 | Correcciones sobre la rama 2026.45 con Tesla Assisted Driving v14.3.13, para Corea del Sur según el listado de Not a Tesla App; sin notas publicadas y con 3 coches (0,1 % de la muestra) el 26 de diciembre. Solo en Not a Tesla App; TeslaFi no cargó | No: versión para Corea del Sur |
 | 2026.44.25.15 | 24 dic 2026 | FSD (Supervised) v15.2 para Norteamérica (HW4): aparcar o parar tocando Reality View, por debajo de 25 km/h, y arrancar el FSD con Grok, más el paquete de Navidad. Casi todo el despliegue es del 28 y el 29 de diciembre: 1.269 coches, el 10,3 % de la muestra de TeslaFi. En Not a Tesla App y TeslaFi | No: rama de Norteamérica |
 | 2026.44.25.9 | 24 dic 2026 | Software del camión Tesla Semi, según Not a Tesla App. Solo en Not a Tesla App; TeslaFi no cargó | No aplica |
