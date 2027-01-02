@@ -9,7 +9,7 @@ publicado: 2026-12-07
 actualizado: 2027-01-02
 orden: 1
 claves:
-  - "El 15 de diciembre de 2026, los países de la UE (comité TCMV) aprobaron por mayoría cualificada extender a toda la Unión la homologación neerlandesa de Tesla Assisted Driving."
+  - "El 15 de diciembre de 2026, los países de la UE (comité TCMV) aprobaron extender a toda la Unión la homologación neerlandesa de Tesla Assisted Driving: 22 países a favor, con el 93,61 % de la población, según el Ministerio de Transportes de Austria."
   - "Alemania lo aprobó el 22 de diciembre de 2026 por su cuenta, reconociendo la homologación neerlandesa: ya son 13 países de la UE, con cerca del 47 % de la población."
   - "Suecia lo aprobó el 28 de diciembre de 2026 aceptando la homologación neerlandesa sin esperar a la Comisión: ya son 14 países de la UE, contando Países Bajos."
   - "A 2 de enero de 2027 sigue sin estar activo en coches matriculados en España: España no ha hecho un reconocimiento nacional y espera la decisión de la Comisión, prevista para mediados o finales de enero de 2027."
@@ -21,7 +21,7 @@ faq:
   - p: "¿Está el FSD de Tesla disponible en España?"
     r: "Todavía no a 2 de enero de 2027. La UE aprobó el 15 de diciembre extenderlo a todos los países; falta la decisión formal de la Comisión, prevista para enero de 2027, y que Tesla active la actualización en España. Alemania y Suecia no esperaron y lo aprobaron por su cuenta el 22 y el 28 de diciembre."
   - p: "¿Qué se votó el 15 de diciembre?"
-    r: "Si la homologación neerlandesa del sistema de Tesla se extendía a toda la UE. El Comité Técnico de Vehículos de Motor (TCMV) lo aprobó por mayoría cualificada; la Comisión no ha publicado el voto de cada país."
+    r: "Si la homologación neerlandesa del sistema de Tesla se extendía a toda la UE. El Comité Técnico de Vehículos de Motor (TCMV) lo aprobó con 22 países a favor, el 93,61 % de la población, según el Ministerio de Transportes de Austria. La Comisión no ha publicado el voto de cada país."
   - p: "¿Hace falta que España lo apruebe por su cuenta?"
     r: "No, según la prensa especializada: con la decisión de la Comisión, la RDW concede la homologación válida en toda la UE."
   - p: "¿Es conducción autónoma?"
@@ -29,6 +29,7 @@ faq:
   - p: "¿Funcionará en mi Tesla con HW3?"
     r: "La aprobación de la autoridad neerlandesa RDW cubre coches con HW4 (AI4) o superior. Los HW3 quedan fuera de esta homologación. Tesla lanzó el 18 de diciembre de 2026 una versión recortada, FSD v14 Lite, para los HW3 de Australia y Nueva Zelanda, pero no ha dicho si la presentará en Europa."
 fuentes:
+  - { nombre: "BMIMI (Ministerio de Transportes de Austria): novedades legales en sistemas de asistencia (consultado el 02/01/2027)", url: "https://infothek.bmimi.gv.at/neue-rechtliche-entwicklungen-bei-fahrerassistenzsystemen/" }
   - { nombre: "FSD Europe Tracker: estado por países y calendario previsto (01/01/2027)", url: "https://fsd-eu-tracker.de/en/" }
   - { nombre: "Transportstyrelsen (agencia sueca de transportes): el sistema TAD de Tesla (28/12/2026)", url: "https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/forskning-och-innovation/automatiserade-vagtransporter/teslas-forarassistanssystem-tad/" }
   - { nombre: "Electric Vehicles: Tesla empieza el despliegue del FSD en Suecia antes de la decisión de la UE (28/12/2026)", url: "https://eletric-vehicles.com/tesla/tesla-fsd-cleared-in-sweden-ahead-of-eu-with-path-for-existing-cars/" }
@@ -50,7 +51,7 @@ fuentes:
   - { nombre: "Reuters vía MarketScreener: Alemania espera un acuerdo de la UE en los próximos días (09/12/2026)", url: "https://www.marketscreener.com/news/germany-expects-eu-agreement-on-tesla-assisted-driving-tech-in-coming-days-ce7850dbd880f626" }
   - { nombre: "DGT: marco de pruebas de vehículos automatizados", url: "https://www.dgt.es/muevete-con-seguridad/vehiculos-seguros/conduccion-automatizada/marco-pruebas-vehiculos-automatizados/" }
 cambios:
-  - { fecha: 2027-01-02, texto: "La decisión de la Comisión se espera para mediados o finales de enero, según la página del ministerio austriaco actualizada el 29 de diciembre y citada por FSD Europe Tracker. Sin países nuevos: siguen siendo 14 en la UE." }
+  - { fecha: 2027-01-02, texto: "La decisión de la Comisión se espera para mediados o finales de enero, según el Ministerio de Transportes austriaco, que también da el resultado del voto del 15 de diciembre: 22 países a favor, con el 93,61 % de la población. Sin países nuevos: siguen siendo 14 en la UE." }
   - { fecha: 2026-12-29, texto: "Suecia aprueba Tesla Assisted Driving el 28 de diciembre aceptando la homologación neerlandesa (14 países de la UE). España sigue esperando a la Comisión." }
   - { fecha: 2026-12-28, texto: "Entra en vigor, a falta de confirmación oficial, el cambio del Reglamento 79 de la ONU que permite incluir el aparcamiento en sistemas como Tesla Assisted Driving. España sigue esperando a la Comisión." }
   - { fecha: 2026-12-23, texto: "Alemania aprueba Tesla Assisted Driving el 22 de diciembre reconociendo la homologación neerlandesa (13 países de la UE). España sigue esperando a la Comisión." }
@@ -69,13 +70,13 @@ El sistema de conducción supervisada de Tesla, conocido como **FSD (Supervised)
 | Aprobación en Países Bajos | Sí, desde el 10 de abril de 2026 |
 | Países que lo reconocen por su cuenta | 14 con Países Bajos; los últimos, Alemania (22 de diciembre de 2026) y Suecia (28 de diciembre de 2026) |
 | Votación en la UE (TCMV) | **Aprobado** el 15 de diciembre de 2026 por mayoría cualificada |
-| Decisión formal de la Comisión | Pendiente; prevista para mediados o finales de enero de 2027, según el Ministerio de Transportes austriaco, citado por FSD Europe Tracker |
+| Decisión formal de la Comisión | Pendiente; prevista para mediados o finales de enero de 2027, según el Ministerio de Transportes austriaco, que atribuye ese plazo a la Comisión y a la RDW |
 | España | No ha hecho un reconocimiento nacional; espera la decisión de la Comisión |
 | Precio en España | Sin confirmar; referencia europea de 99 € al mes |
 
 ## Qué se aprobó el 15 de diciembre
 
-El Comité Técnico de Vehículos de Motor, donde están los reguladores de los Veintisiete, aprobó por mayoría cualificada (al menos 15 países y el 65 % de la población) que la homologación neerlandesa valga para toda la Unión. La Comisión no ha publicado el voto de cada país. Antes, Tesla había cambiado el nombre a Assisted Driving por las objeciones de Alemania y la RDW había reducido el margen sobre el límite de velocidad del 50 % al 10 %, según Electrek. Todo el detalle en la [noticia del 16 de diciembre](/noticias/2026-12-16-fsd-tesla-aprobado-ue-espana/) y la previa en la [del 12 de diciembre](/noticias/2026-12-12-fsd-europa-alemania-votacion-15-diciembre/).
+El Comité Técnico de Vehículos de Motor, donde están los reguladores de los Veintisiete, aprobó por mayoría cualificada (al menos 15 países y el 65 % de la población) que la homologación neerlandesa valga para toda la Unión. Votaron a favor 22 países, que suman el 93,61 % de la población, según el Ministerio de Transportes de Austria. La Comisión no ha publicado el voto de cada país. Antes, Tesla había cambiado el nombre a Assisted Driving por las objeciones de Alemania y la RDW había reducido el margen sobre el límite de velocidad del 50 % al 10 %, según Electrek. Todo el detalle en la [noticia del 16 de diciembre](/noticias/2026-12-16-fsd-tesla-aprobado-ue-espana/) y la previa en la [del 12 de diciembre](/noticias/2026-12-12-fsd-europa-alemania-votacion-15-diciembre/).
 
 ## Alemania lo aprueba por su cuenta (22 de diciembre)
 
